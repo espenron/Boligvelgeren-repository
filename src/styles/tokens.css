@@ -13,6 +13,7 @@
   --color-border: #dddee6; /* border */
   --color-sun: #ffe29a; /* sunlight: only for sun */
   --color-brand-eier: #f26b1d; /* orange EIER line, read from screenshot */
+  --color-desktop-backdrop: #ececf1;
   --color-warning-bg: #fff3cd;
   --color-warning-text: #7a5b00;
   --color-warning-border: #f0d78c;
@@ -38,6 +39,7 @@
   --radius-md: 12px; /* buttons, chips */
   --radius-lg: 16px; /* cards, images */
   --radius-pill: 999px;
+  --radius-phone: 40px;
   --button-height: 52px;
   --top-bar-height: 64px;
   --screen-max-width: 430px;
