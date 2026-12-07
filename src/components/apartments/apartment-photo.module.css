@@ -1,0 +1,20 @@
+.photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card {
+  height: 204px;
+}
+
+.large {
+  height: 240px;
+  border-radius: var(--radius-lg);
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+}

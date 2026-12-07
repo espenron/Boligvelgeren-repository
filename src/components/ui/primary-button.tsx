@@ -6,11 +6,12 @@ interface PrimaryButtonProps {
   children: ReactNode
   to?: string // renders a link when set
   onClick?: () => void
+  disabled?: boolean
 }
 
 // Full-width purple main button from the Figma sketch.
-export function PrimaryButton({ children, to, onClick }: PrimaryButtonProps) {
-  if (to) {
+export function PrimaryButton({ children, to, onClick, disabled }: PrimaryButtonProps) {
+  if (to && !disabled) {
     return (
       <Link to={to} className={styles.button}>
         {children}
@@ -18,7 +19,7 @@ export function PrimaryButton({ children, to, onClick }: PrimaryButtonProps) {
     )
   }
   return (
-    <button type="button" className={styles.button} onClick={onClick}>
+    <button type="button" className={styles.button} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   )

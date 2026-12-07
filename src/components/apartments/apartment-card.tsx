@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { formatArea, formatPrice } from '../../lib/format'
 import type { Apartment } from '../../types/apartment'
-import { ApartmentIllustration } from './apartment-illustration'
+import { ApartmentPhoto } from './apartment-photo'
 import { FavoriteButton } from './favorite-button'
 import styles from './apartment-card.module.css'
 
@@ -14,7 +14,7 @@ export function ApartmentCard({ apartment }: ApartmentCardProps) {
   return (
     <Link to={`/boliger/${apartment.id}`} className={styles.card}>
       <div className={styles.imageWrap}>
-        <ApartmentIllustration apartmentId={apartment.id} sunHoursJune={apartment.sunHoursJune} />
+        <ApartmentPhoto apartment={apartment} />
         <FavoriteButton apartmentId={apartment.id} />
       </div>
       <div className={styles.body}>

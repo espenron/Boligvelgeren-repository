@@ -1,41 +1,42 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { ApartmentCard } from '../components/apartments/apartment-card'
+import { SortSheet } from '../components/filters/sort-sheet'
 import { apartments } from '../data/apartments'
-import { sortApartments, sortOptionLabels, type SortOption } from '../lib/sort'
+import { countActiveFilters, filterApartments } from '../lib/filter'
+import { sortApartments, sortOptionLabels } from '../lib/sort'
+import { useSearch } from '../state/use-search'
 import styles from './apartment-list-screen.module.css'
 
-// Step 3 (Figma frame 03): the list of apartments with sorting.
-// TODO: the filter screen (Figma frame 04) is a separate task.
+// Step 3 (Figma frames 03, 03b, 03c): the apartment list with filter and sorting.
 export function ApartmentListScreen() {
-  const [sortOption, setSortOption] = useState<SortOption>('priceLowHigh')
-  const sorted = sortApartments(apartments, sortOption)
+  const { filters, sortOption } = useSearch()
+  const [sortOpen, setSortOpen] = useState(false)
+  const shown = sortApartments(filterApartments(apartments, filters), sortOption)
+  const activeFilters = countActiveFilters(filters)
 
   return (
     <section>
       <h1>Finn din bolig</h1>
-      <p className={styles.count}>{sorted.length} boliger</p>
+      <p className={styles.count}>{shown.length} boliger</p>
       <div className={styles.controls}>
-        <button type="button" className={styles.control} disabled>
-          Filtrere
+        <Link to="/boliger/filter" className={styles.control}>
+          Filtrere{activeFilters > 0 ? ` (${activeFilters})` : ''}
+        </Link>
+        <button type="button" className={styles.control} onClick={() => setSortOpen(true)}>
+          {sortOptionLabels[sortOption]}
         </button>
-        <select
-          className={styles.control}
-          value={sortOption}
-          onChange={(event) => setSortOption(event.target.value as SortOption)}
-          aria-label="Sorter boliger"
-        >
-          {Object.entries(sortOptionLabels).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
+      </div>
+      {shown.length === 0 ? (
+        <p>Ingen boliger passer filteret. Prøv å nullstille noen av valgene.</p>
+      ) : (
+        <div className={styles.list}>
+          {shown.map((apartment) => (
+            <ApartmentCard key={apartment.id} apartment={apartment} />
           ))}
-        </select>
-      </div>
-      <div className={styles.list}>
-        {sorted.map((apartment) => (
-          <ApartmentCard key={apartment.id} apartment={apartment} />
-        ))}
-      </div>
+        </div>
+      )}
+      <SortSheet open={sortOpen} onClose={() => setSortOpen(false)} />
     </section>
   )
 }

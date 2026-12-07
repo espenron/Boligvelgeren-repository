@@ -1,0 +1,32 @@
+.screen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-top: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-light);
+  font-size: var(--font-size-xl);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.small {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.next {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}

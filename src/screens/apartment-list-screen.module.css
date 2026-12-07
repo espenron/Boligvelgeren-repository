@@ -10,6 +10,8 @@
 }
 
 .control {
+  display: flex;
+  align-items: center;
   height: var(--button-height);
   padding: 0 var(--space-4);
   border: none;
@@ -19,7 +21,8 @@
   font: inherit;
   font-size: var(--font-size-sm);
   font-weight: 600;
-  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .list {

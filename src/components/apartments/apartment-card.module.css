@@ -11,10 +11,6 @@
   position: relative;
 }
 
-.imageWrap svg {
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-}
-
 .body {
   display: grid;
   gap: var(--space-1);

@@ -1,0 +1,47 @@
+.screen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.muted,
+.note {
+  color: var(--color-text-muted);
+}
+
+.note {
+  font-size: var(--font-size-xs);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-sun);
+}
+
+.timeHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.status {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-light);
+}
