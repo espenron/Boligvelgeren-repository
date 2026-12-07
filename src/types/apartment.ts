@@ -9,6 +9,15 @@ export type ViewType = 'park' | 'fjord' | 'courtyard'
 
 export type EnergyClass = 'A' | 'B' | 'C'
 
+export type Facing =
+  'north' | 'northEast' | 'east' | 'southEast' | 'south' | 'southWest' | 'west' | 'northWest'
+
+export type Outdoor = 'none' | 'balcony' | 'roofTerrace'
+
+export type Room = 'livingRoom' | 'kitchen' | 'bedroom' | 'bathroom' | 'balcony'
+
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter'
+
 export interface Apartment {
   id: string // building + floor + number, e.g. "B-402"
   building: Building
@@ -23,4 +32,6 @@ export interface Apartment {
   sunHoursDecember: number
   view: ViewType
   energyClass: EnergyClass
+  facing: Facing // direction the living room faces
+  outdoor: Outdoor
 }

@@ -3,6 +3,7 @@ import { BottomNav } from '../components/layout/bottom-nav'
 import { TopBar } from '../components/layout/top-bar'
 import { PrototypeBadge } from '../components/ui/prototype-badge'
 import { FavoritesProvider } from '../state/favorites-provider'
+import { SearchProvider } from '../state/search-provider'
 import { routes } from './routes'
 import styles from './app.module.css'
 
@@ -12,18 +13,20 @@ export function App() {
   return (
     <HashRouter>
       <FavoritesProvider>
-        <div className={styles.phone}>
-          <TopBar />
-          <main className={styles.content}>
-            <PrototypeBadge />
-            <Routes>
-              {routes.map((route) => (
-                <Route key={route.path} path={route.path} element={route.element} />
-              ))}
-            </Routes>
-          </main>
-          <BottomNav />
-        </div>
+        <SearchProvider>
+          <div className={styles.phone}>
+            <TopBar />
+            <main className={styles.content}>
+              <PrototypeBadge />
+              <Routes>
+                {routes.map((route) => (
+                  <Route key={route.path} path={route.path} element={route.element} />
+                ))}
+              </Routes>
+            </main>
+            <BottomNav />
+          </div>
+        </SearchProvider>
       </FavoritesProvider>
     </HashRouter>
   )

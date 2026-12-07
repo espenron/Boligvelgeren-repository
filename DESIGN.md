@@ -21,7 +21,7 @@ Alle verdiene under ligger som variabler i [`src/styles/tokens.css`](src/styles/
 | Slik fordeles boligene (bunnpanel)   | `components/allocation/allocation-sheet.tsx` | –                  |
 | Sorter boliger (bunnpanel)           | `components/filters/sort-sheet.tsx`          | –                  |
 
-Navnene er forslag. Den som lager skjermen først, bestemmer navnet og legger det i `routes.tsx`.
+Alle skjermene finnes nå i koden. Bildene ligger i `src/assets/images/` og er foreløpig klippet ut av en eksport av skissen (ett bilde per bygg). De byttes til originalene fra Figma senere.
 
 ## Farger
 

@@ -1,0 +1,50 @@
+.screen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.screen h2 {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-md);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.reset {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lead,
+.note {
+  color: var(--color-text-muted);
+}
+
+.note {
+  font-size: var(--font-size-sm);
+}
+
+.slider {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.slider input {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

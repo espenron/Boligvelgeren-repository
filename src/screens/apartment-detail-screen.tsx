@@ -1,17 +1,24 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { ApartmentIllustration } from '../components/apartments/apartment-illustration'
+import { ApartmentPhoto } from '../components/apartments/apartment-photo'
+import { ChipGroup } from '../components/ui/chip-group'
 import { PrimaryButton } from '../components/ui/primary-button'
+import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
 import { formatArea, formatPrice } from '../lib/format'
+import { facingLabels, outdoorLabels, roomLabels } from '../lib/labels'
 import { useFavorites } from '../state/use-favorites'
+import type { Room } from '../types/apartment'
 import styles from './apartment-detail-screen.module.css'
 
-// Step 5 (Figma frame 05): the page for one apartment.
-// TODO: room chips (Stue/Kjøkken/Soverom/Bad) and the link to "Følg solen hjem" (frame 06).
+const photoRooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom']
+
+// Step 4 (Figma frame 05): the page for one apartment.
 export function ApartmentDetailScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
   const { isFavorite, toggleFavorite } = useFavorites()
+  const [room, setRoom] = useState<Room>('livingRoom')
 
   if (!apartment) {
     return (
@@ -33,10 +40,20 @@ export function ApartmentDetailScreen() {
 
   return (
     <section className={styles.screen}>
-      <ApartmentIllustration apartmentId={apartment.id} sunHoursJune={apartment.sunHoursJune} />
+      <ApartmentPhoto apartment={apartment} size="large" />
+      <ChipGroup
+        label="Velg rom"
+        value={room}
+        onChange={setRoom}
+        options={photoRooms.map((value) => ({ value, label: roomLabels[value] }))}
+      />
       <h1>{apartment.id}</h1>
       <p>
         {apartment.bedrooms} soverom · {formatArea(apartment.areaM2)} · {apartment.floor}. etasje
+      </p>
+      <p className={styles.muted}>
+        Stue mot {facingLabels[apartment.facing]}
+        {apartment.outdoor !== 'none' ? ` · ${outdoorLabels[apartment.outdoor]}` : ''}
       </p>
       <p className={styles.price}>{formatPrice(apartment.priceNok)}</p>
       <dl className={styles.facts}>
@@ -47,7 +64,8 @@ export function ApartmentDetailScreen() {
           </div>
         ))}
       </dl>
-      <p className={styles.note}>Sol og energi er eksempeldata.</p>
+      <p className={styles.muted}>Sol og energi er eksempeldata.</p>
+      <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
       <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
         {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
       </PrimaryButton>

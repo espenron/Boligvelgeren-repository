@@ -1,7 +1,7 @@
 import type { Apartment } from '../types/apartment'
 
 // Example data for Solhagen, matching the 10 apartments in the Figma sketch
-// (id, price, bedrooms, area, floor and sun hours in June). The rest is made up.
+// (id, price, bedrooms, area, floor, sun hours in June and December). The rest is made up.
 // Never fetch real data.
 export const apartments: Apartment[] = [
   {
@@ -18,6 +18,8 @@ export const apartments: Apartment[] = [
     sunHoursDecember: 0,
     view: 'courtyard',
     energyClass: 'B',
+    facing: 'northEast',
+    outdoor: 'none',
   },
   {
     id: 'A-304',
@@ -33,6 +35,8 @@ export const apartments: Apartment[] = [
     sunHoursDecember: 1,
     view: 'park',
     energyClass: 'B',
+    facing: 'east',
+    outdoor: 'none',
   },
   {
     id: 'A-502',
@@ -45,9 +49,11 @@ export const apartments: Apartment[] = [
     priceNok: 4_250_000,
     sunType: 'allDay',
     sunHoursJune: 7,
-    sunHoursDecember: 2,
+    sunHoursDecember: 1,
     view: 'park',
     energyClass: 'B',
+    facing: 'southEast',
+    outdoor: 'none',
   },
   {
     id: 'B-203',
@@ -63,6 +69,8 @@ export const apartments: Apartment[] = [
     sunHoursDecember: 1,
     view: 'courtyard',
     energyClass: 'B',
+    facing: 'southWest',
+    outdoor: 'none',
   },
   {
     id: 'B-405',
@@ -78,6 +86,8 @@ export const apartments: Apartment[] = [
     sunHoursDecember: 2,
     view: 'park',
     energyClass: 'B',
+    facing: 'west',
+    outdoor: 'balcony',
   },
   {
     id: 'B-601',
@@ -90,9 +100,11 @@ export const apartments: Apartment[] = [
     priceNok: 3_850_000,
     sunType: 'evening',
     sunHoursJune: 5,
-    sunHoursDecember: 1,
+    sunHoursDecember: 0,
     view: 'fjord',
     energyClass: 'B',
+    facing: 'northWest',
+    outdoor: 'none',
   },
   {
     id: 'C-302',
@@ -105,9 +117,11 @@ export const apartments: Apartment[] = [
     priceNok: 5_350_000,
     sunType: 'allDay',
     sunHoursJune: 6,
-    sunHoursDecember: 1,
+    sunHoursDecember: 0,
     view: 'courtyard',
     energyClass: 'B',
+    facing: 'south',
+    outdoor: 'none',
   },
   {
     id: 'C-503',
@@ -123,6 +137,8 @@ export const apartments: Apartment[] = [
     sunHoursDecember: 2,
     view: 'fjord',
     energyClass: 'B',
+    facing: 'south',
+    outdoor: 'none',
   },
   {
     id: 'C-603',
@@ -135,9 +151,11 @@ export const apartments: Apartment[] = [
     priceNok: 6_750_000,
     sunType: 'allDay',
     sunHoursJune: 9,
-    sunHoursDecember: 3,
+    sunHoursDecember: 2,
     view: 'fjord',
     energyClass: 'B',
+    facing: 'southWest',
+    outdoor: 'none',
   },
   {
     id: 'C-801',
@@ -150,12 +168,18 @@ export const apartments: Apartment[] = [
     priceNok: 8_950_000,
     sunType: 'allDay',
     sunHoursJune: 11,
-    sunHoursDecember: 4,
+    sunHoursDecember: 3,
     view: 'fjord',
     energyClass: 'B',
+    facing: 'south',
+    outdoor: 'roofTerrace',
   },
 ]
 
 export function getApartmentById(id: string): Apartment | undefined {
   return apartments.find((apartment) => apartment.id === id)
 }
+
+export const floors: number[] = [...new Set(apartments.map((apartment) => apartment.floor))].sort(
+  (a, b) => a - b,
+)

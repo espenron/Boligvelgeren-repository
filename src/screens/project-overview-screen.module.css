@@ -6,12 +6,21 @@
 .photo {
   position: relative;
   height: 272px;
+  overflow: hidden;
   border-radius: var(--radius-lg);
-  background: linear-gradient(to top, var(--color-border) 0 30%, transparent 30%), var(--color-primary-light);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .status {
   position: absolute;
+  z-index: 1;
   top: var(--space-4);
   left: var(--space-4);
   padding: var(--space-1) var(--space-3);
@@ -44,6 +53,9 @@
 
 .facts dt {
   font-weight: 700;
+}
+
+.facts div:first-child dt {
   font-size: var(--font-size-lg);
 }
 

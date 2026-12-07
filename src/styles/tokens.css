@@ -14,6 +14,9 @@
   --color-sun: #ffe29a; /* sunlight: only for sun */
   --color-brand-eier: #f26b1d; /* orange EIER line, read from screenshot */
   --color-desktop-backdrop: #ececf1;
+  --color-overlay: rgb(0 0 0 / 40%);
+  --color-best: #2e7d4f; /* best value in the comparison table */
+  --color-best-light: #e6f4ec;
   --color-warning-bg: #fff3cd;
   --color-warning-text: #7a5b00;
   --color-warning-border: #f0d78c;
