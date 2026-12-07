@@ -8,12 +8,12 @@ Boligvelgeren hjelper boligkjøpere å finne, sammenligne og rangere nye leiligh
 
 ## 1. Dette trenger du (én gang)
 
-| Verktøy | Hvorfor | Last ned |
-|---|---|---|
-| Git | Hente og sende kode | https://git-scm.com/downloads |
-| Node.js 22 (LTS) | Kjøre appen lokalt | https://nodejs.org |
-| En editor | Skrive kode | VS Code, Cursor eller lignende |
-| GitHub-konto | Du må være lagt til i repoet | Be Espen om invitasjon |
+| Verktøy          | Hvorfor                      | Last ned                       |
+| ---------------- | ---------------------------- | ------------------------------ |
+| Git              | Hente og sende kode          | https://git-scm.com/downloads  |
+| Node.js 22 (LTS) | Kjøre appen lokalt           | https://nodejs.org             |
+| En editor        | Skrive kode                  | VS Code, Cursor eller lignende |
+| GitHub-konto     | Du må være lagt til i repoet | Be Espen om invitasjon         |
 
 Sjekk at alt er på plass i en terminal:
 
@@ -45,14 +45,18 @@ git checkout main
 git pull
 
 # 2. Lag en branch. Navn: PBI-id + kort beskrivelse
-git checkout -b b1-soverom-filter
+git checkout -b b1-bedroom-filter
 
-# 3. Kod, lagre, test i nettleseren. Lagre underveis:
+# 3. Kod, test i nettleseren og kjør sjekkene:
+npm run format
+npm run check
+
+# 4. Lagre underveis:
 git add .
 git commit -m "Legg til filter for antall soverom"
 
-# 4. Send branchen til GitHub
-git push -u origin b1-soverom-filter
+# 5. Send branchen til GitHub
+git push -u origin b1-bedroom-filter
 ```
 
 5. Gå til repoet på GitHub. Trykk **Compare & pull request**, fyll ut malen og trykk **Create pull request**.
@@ -62,33 +66,30 @@ git push -u origin b1-soverom-filter
 
 **Fikk du en konflikt?** Kjør `git checkout main && git pull`, gå tilbake til branchen din med `git checkout <branch>` og kjør `git merge main`. Rydd opp i filene som er merket, commit og push igjen. Spør KI-verktøyet ditt eller teamet om hjelp.
 
-## 4. Mappestruktur
+## 4. Regler for koden
 
-```
-src/
-  App.tsx            Startpunktet. Bestemmer hvilken visning som vises.
-  components/        Én fil per komponent (BoligListe, BoligKort, BoligSide …)
-  data/boliger.ts    Eksempeldata for Solhagen. Legg til boliger her.
-  types/bolig.ts     Felles datatyper (Bolig, SolType …)
-  utils.ts           Små hjelpefunksjoner (f.eks. formaterPris)
-  index.css          Felles stil og farger
-public/              Bilder og ikoner som skal brukes som de er
-.github/workflows/   Sjekk av hver PR og publisering av testlenken
-AGENTS.md            Felles regler for alle KI-verktøy (hovedfila)
-CLAUDE.md, GEMINI.md Peker til AGENTS.md
-```
+**Alle reglene står i [AGENTS.md](AGENTS.md).** Den er skrevet både for oss og for KI-verktøyene, så les den én gang. Kortversjonen:
+
+- Koden skrives på engelsk, og alt brukeren ser skrives på norsk. Filnavn skrives i kebab-case (`apartment-card.tsx`).
+- Hver skjerm ligger i `src/screens/` og får én linje i `src/app/routes.tsx`. Komponenter ligger i `src/components/<tema>/`.
+- Data ligger i `src/data/`, typer i `src/types/` og hjelpefunksjoner i `src/lib/`.
+- Stil skrives i CSS Modules (`*.module.css`). Farger og avstander hentes bare fra `src/styles/tokens.css`.
+- Appen er kun frontend: ingen backend, ingen API-kall og ingen nye pakker uten avtale.
+- `npm run check` må gå uten feil før du lager en PR. GitHub kjører den samme sjekken på alle PR-er.
+
+**VS Code / Cursor:** installer de anbefalte utvidelsene når editoren spør (Prettier og Oxc). Da blir koden formatert likt hver gang du lagrer.
 
 ## 5. Koding med KI-verktøy (Claude, ChatGPT, Gemini, Copilot …)
 
 Alle bruker sitt eget KI-verktøy, men følger de samme reglene. Reglene står i **[AGENTS.md](AGENTS.md)**, som er hovedfila:
 
-| Verktøy | Hvordan det finner reglene |
-|---|---|
-| Claude Code | Leser `CLAUDE.md`, som peker til AGENTS.md |
+| Verktøy         | Hvordan det finner reglene                                                       |
+| --------------- | -------------------------------------------------------------------------------- |
+| Claude Code     | Leser `CLAUDE.md`, som peker til AGENTS.md                                       |
 | ChatGPT / Codex | Codex leser AGENTS.md selv. I vanlig ChatGPT: lim inn AGENTS.md først i samtalen |
-| Gemini CLI | Leser `GEMINI.md`, som peker til AGENTS.md |
-| GitHub Copilot | Leser `.github/copilot-instructions.md`, som peker til AGENTS.md |
-| Cursor og andre | Leser AGENTS.md selv, eller lim den inn |
+| Gemini CLI      | Leser `GEMINI.md`, som peker til AGENTS.md                                       |
+| GitHub Copilot  | Leser `.github/copilot-instructions.md`, som peker til AGENTS.md                 |
+| Cursor og andre | Leser AGENTS.md selv, eller lim den inn                                          |
 
 Endrer vi reglene, endrer vi bare AGENTS.md.
 
@@ -96,19 +97,20 @@ Endrer vi reglene, endrer vi bare AGENTS.md.
 
 - Kjør `git pull` (eller `git merge main` i branchen din) **hver gang du starter å jobbe**.
 - Små pull requests som merges samme dag. En branch som lever i flere dager gir konflikter.
-- Lag nye ting som **egne komponenter** i `src/components/` i stedet for å skrive mye inn i `App.tsx`. Da jobber vi oftere i hver vår fil.
-- Si fra i stand-up eller chatten hvis du må endre en felles fil (`App.tsx`, `types/bolig.ts`, `data/boliger.ts`, `index.css`).
+- Lag nye ting som **egne skjermer og komponenter** i `src/screens/` og `src/components/`. Da jobber vi oftere i hver vår fil.
+- Si fra i stand-up eller chatten hvis du må endre en felles fil (`routes.tsx`, `src/types/`, `src/data/`, `tokens.css`, `labels.ts`).
 - Be om én liten endring om gangen, test i nettleseren, og les `git diff` før du committer.
 - Hold deg til PBI-en du jobber med. Ikke la KI-verktøyet skrive om eller formatere andres kode.
 
 ## 6. Nyttige kommandoer
 
-| Kommando | Gjør |
-|---|---|
-| `npm run dev` | Starter appen lokalt |
-| `npm run build` | Bygger appen (samme som GitHub gjør) |
-| `npm run lint` | Finner vanlige feil i koden |
-| `npm run preview` | Viser den bygde appen lokalt |
+| Kommando                | Gjør                                                                |
+| ----------------------- | ------------------------------------------------------------------- |
+| `npm run dev`           | Starter appen lokalt                                                |
+| `npm run dev -- --host` | Starter appen slik at mobilen på samme nett kan åpne den            |
+| `npm run format`        | Rydder formateringen i alle filer                                   |
+| `npm run check`         | Sjekker typer, lint, formatering og konvensjoner (samme som GitHub) |
+| `npm run build`         | Bygger appen                                                        |
 
 ## 7. Avgrensning
 

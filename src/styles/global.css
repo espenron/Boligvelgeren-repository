@@ -1,0 +1,15 @@
+/* Global base styles only. Component styles go in a .module.css file next to the component. */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+}
+
+a {
+  color: inherit;
+}

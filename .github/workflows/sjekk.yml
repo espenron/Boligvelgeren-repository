@@ -1,11 +1,12 @@
-# Sjekker at appen bygger på hver pull request, slik at main aldri blir ødelagt.
-name: Sjekk at appen bygger
+# Sjekker hver pull request: typer, lint, formatering, konvensjoner og bygg.
+# Må være grønn før PR-en kan merges.
+name: Sjekk
 
 on:
   pull_request:
 
 jobs:
-  bygg:
+  sjekk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,5 +15,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
+      - run: npm run check
       - run: npm run build

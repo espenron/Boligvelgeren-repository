@@ -1,0 +1,23 @@
+// Shared types for apartments. Changing a type here affects many files:
+// tell the team in the stand-up before you change it.
+
+export type Building = 'A' | 'B' | 'C'
+
+export type SunType = 'morning' | 'allDay' | 'evening'
+
+export type ViewType = 'park' | 'fjord' | 'courtyard'
+
+export interface Apartment {
+  id: string // building + floor + number, e.g. "B-402"
+  building: Building
+  floor: number
+  areaM2: number
+  rooms: number
+  bedrooms: number
+  bathrooms: number
+  priceNok: number // whole kroner
+  sunType: SunType
+  sunHoursJune: number // hours of sun in the living room on a day in June
+  sunHoursDecember: number
+  view: ViewType
+}

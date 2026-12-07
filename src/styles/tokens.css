@@ -1,0 +1,32 @@
+/* Design tokens: the ONLY place colours, spacing, font sizes and radii are defined.
+   Components use var(--...). Need a new colour? Add it here in the same PR. */
+:root {
+  --color-text: #1d1d1f;
+  --color-text-muted: #6b6b70;
+  --color-background: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-border: #e3e0d8;
+  --color-sun: #c98f00;
+  --color-sun-light: #fff1c2;
+  --color-success: #2e7d4f;
+  --color-warning-bg: #fff3cd;
+  --color-warning-text: #7a5b00;
+  --color-warning-border: #f0d78c;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
