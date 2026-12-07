@@ -1,6 +1,5 @@
 import { Link } from 'react-router'
 import { formatArea, formatPrice } from '../../lib/format'
-import { sunTypeLabels } from '../../lib/labels'
 import type { Apartment } from '../../types/apartment'
 import styles from './apartment-card.module.css'
 
@@ -8,18 +7,21 @@ interface ApartmentCardProps {
   apartment: Apartment
 }
 
-// One row in the apartment list. Links to the apartment page.
+// One card in the apartment list (Figma frame 03). Links to the apartment page.
+// TODO: image and heart button from the sketch.
 export function ApartmentCard({ apartment }: ApartmentCardProps) {
   return (
     <Link to={`/boliger/${apartment.id}`} className={styles.card}>
-      <strong>{apartment.id}</strong>
+      <strong className={styles.title}>
+        {apartment.id} · {formatPrice(apartment.priceNok)}
+      </strong>
       <span>
-        {apartment.floor}. etasje · {formatArea(apartment.areaM2)} · {apartment.rooms} rom
+        {apartment.bedrooms} soverom · {formatArea(apartment.areaM2)} · {apartment.floor}. etasje
       </span>
-      <span>{formatPrice(apartment.priceNok)}</span>
-      <span className={styles.sun}>
-        {sunTypeLabels[apartment.sunType]} · {apartment.sunHoursJune} t i juni
+      <span>
+        {apartment.sunHoursJune} t direkte sol · Energi {apartment.energyClass}
       </span>
+      <span className={styles.note}>Stue, juni · sol og energi er eksempeldata</span>
     </Link>
   )
 }

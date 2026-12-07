@@ -68,7 +68,7 @@ git push -u origin b1-bedroom-filter
 
 ## 4. Regler for koden
 
-**Alle reglene står i [AGENTS.md](AGENTS.md).** Den er skrevet både for oss og for KI-verktøyene, så les den én gang. Kortversjonen:
+**Alle reglene står i [AGENTS.md](AGENTS.md).** Hva vi bygger og for hvem står i [PRODUCT.md](PRODUCT.md), og hvordan det skal se ut (fra Figma) står i [DESIGN.md](DESIGN.md). Den er skrevet både for oss og for KI-verktøyene, så les den én gang. Kortversjonen:
 
 - Koden skrives på engelsk, og alt brukeren ser skrives på norsk. Filnavn skrives i kebab-case (`apartment-card.tsx`).
 - Hver skjerm ligger i `src/screens/` og får én linje i `src/app/routes.tsx`. Komponenter ligger i `src/components/<tema>/`.

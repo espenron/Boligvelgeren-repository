@@ -8,7 +8,8 @@ export function ApartmentListScreen() {
 
   return (
     <section>
-      <h2>{sorted.length} boliger · mest sol først</h2>
+      <h2>Finn din bolig</h2>
+      <p>{sorted.length} boliger · mest sol først</p>
       <div className={styles.list}>
         {sorted.map((apartment) => (
           <ApartmentCard key={apartment.id} apartment={apartment} />

@@ -7,6 +7,8 @@ export type SunType = 'morning' | 'allDay' | 'evening'
 
 export type ViewType = 'park' | 'fjord' | 'courtyard'
 
+export type EnergyClass = 'A' | 'B' | 'C'
+
 export interface Apartment {
   id: string // building + floor + number, e.g. "B-402"
   building: Building
@@ -20,4 +22,5 @@ export interface Apartment {
   sunHoursJune: number // hours of sun in the living room on a day in June
   sunHoursDecember: number
   view: ViewType
+  energyClass: EnergyClass
 }

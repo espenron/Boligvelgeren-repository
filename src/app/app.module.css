@@ -1,5 +1,5 @@
 .shell {
-  max-width: 640px;
+  max-width: var(--screen-max-width);
   margin: 0 auto;
   padding: var(--space-6) var(--space-4);
 }

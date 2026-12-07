@@ -1,22 +1,14 @@
-## Hva er endret?
+## PBI-ID
 
-<!-- Kort, f.eks. «La til filter for antall soverom». -->
+<!-- F.eks. B1 -->
 
-## PBI / task
+## Hva
 
-<!-- F.eks. B1 i Scrumwise. -->
+<!-- Én eller to setninger: hva er endret? -->
 
-## Slik tester du
+## Test
 
-1. `npm run dev`
-2. Gå til ...
-
-## Sjekkliste
+<!-- Hvordan ser man endringen? F.eks. «npm run dev → /boliger → trykk Filtrere». -->
 
 - [ ] `npm run check` og `npm run build` går uten feil
-- [ ] Jeg har testet i nettleseren, også i mobilbredde
-- [ ] Tekst brukeren ser er på norsk, koden på engelsk
-- [ ] Nye filer ligger i riktig mappe og heter kebab-case
-- [ ] Farger og avstander bruker variablene i `tokens.css`
-- [ ] Ingen nye npm-pakker (eller: begrunnet her)
-- [ ] Endrer felles filer (`types/`, `data/`, `routes.tsx`, `tokens.css`)? Sagt fra i teamet
+- [ ] Testet i mobilbredde
