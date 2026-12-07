@@ -1,0 +1,28 @@
+/* Felles stil. Hold det enkelt: bruk variablene under i stedet for faste farger. */
+:root {
+  --farge-tekst: #1d1d1f;
+  --farge-bakgrunn: #f7f5f0;
+  --farge-kort: #ffffff;
+  --farge-sol: #e0a100;
+  --farge-kant: #e3e0d8;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--farge-tekst);
+  background: var(--farge-bakgrunn);
+}
+
+body { margin: 0; }
+main { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem; }
+h1 { font-size: 1.5rem; margin: 0; }
+h2 { font-size: 1.1rem; }
+.ansvar { font-size: 0.85rem; opacity: 0.7; }
+
+.bolig-liste { display: grid; gap: 0.5rem; }
+.bolig-kort {
+  display: grid; gap: 0.2rem; text-align: left; padding: 0.9rem 1rem;
+  background: var(--farge-kort); border: 1px solid var(--farge-kant); border-radius: 12px;
+  font: inherit; color: inherit; cursor: pointer;
+}
+.bolig-kort:hover { border-color: var(--farge-sol); }
+.sol { color: var(--farge-sol); font-weight: 600; }
+
+.bolig-side button { font: inherit; background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; }
