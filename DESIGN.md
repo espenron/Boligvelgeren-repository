@@ -37,6 +37,8 @@ Navnene er forslag. Den som lager skjermen først, bestemmer navnet og legger de
 | sunlight                         | `--color-sun`           | #ffe29a | Direkte sol i rommodellen. Bare til sol                                 |
 | (oransje linje under toppfeltet) | `--color-brand-eier`    | #f26b1d | EIER-linja og sol-ikonet. Fargen er lest av skjermbildet, sjekk i Figma |
 
+På datamaskin vises appen som en telefon midt på skjermen, på grå bakgrunn (`--color-desktop-backdrop`, `--radius-phone`).
+
 ## Form og avstand
 
 - **Mobil først:** rammene er 393 × 852 (iPhone). Innholdet har 16 px marg på sidene (`--space-4`). Test alltid i mobilbredde.

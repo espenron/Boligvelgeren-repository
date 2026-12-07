@@ -6,8 +6,23 @@ body {
   background: var(--color-background);
 }
 
+@media (min-width: 600px) {
+  body {
+    background: var(--color-desktop-backdrop);
+  }
+}
+
+h1 {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--font-size-xl);
+}
+
 h2 {
   font-size: var(--font-size-lg);
+}
+
+p {
+  margin: 0;
 }
 
 a {

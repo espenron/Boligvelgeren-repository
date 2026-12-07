@@ -1,0 +1,44 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  height: var(--top-bar-height);
+  padding: 0 var(--space-2);
+  background: var(--color-background);
+  border-bottom: 3px solid var(--color-brand-eier);
+}
+
+.front {
+  grid-template-columns: 1fr auto;
+  padding: 0 var(--space-5);
+}
+
+.appName {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.project {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.title {
+  text-align: center;
+  font-weight: 600;
+}
+
+.back {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  font-size: var(--font-size-lg);
+  color: var(--color-text);
+  cursor: pointer;
+}

@@ -1,25 +1,30 @@
 import { HashRouter, Route, Routes } from 'react-router'
+import { BottomNav } from '../components/layout/bottom-nav'
+import { TopBar } from '../components/layout/top-bar'
 import { PrototypeBadge } from '../components/ui/prototype-badge'
+import { FavoritesProvider } from '../state/favorites-provider'
 import { routes } from './routes'
 import styles from './app.module.css'
 
-// The app shell: the prototype badge, the header and the screen for the current URL.
+// The app shell: a phone-sized frame with top bar, the current screen and bottom navigation.
 // New screens are added in routes.tsx, not here.
 export function App() {
   return (
     <HashRouter>
-      <main className={styles.shell}>
-        <header className={styles.header}>
-          <PrototypeBadge />
-          <h1 className={styles.title}>Boligvelgeren · Solhagen</h1>
-          <p className={styles.disclaimer}>Studentprosjekt i PRO203. Ingenting du gjør her blir sendt.</p>
-        </header>
-        <Routes>
-          {routes.map((route) => (
-            <Route key={route.path} path={route.path} element={route.element} />
-          ))}
-        </Routes>
-      </main>
+      <FavoritesProvider>
+        <div className={styles.phone}>
+          <TopBar />
+          <main className={styles.content}>
+            <PrototypeBadge />
+            <Routes>
+              {routes.map((route) => (
+                <Route key={route.path} path={route.path} element={route.element} />
+              ))}
+            </Routes>
+          </main>
+          <BottomNav />
+        </div>
+      </FavoritesProvider>
     </HashRouter>
   )
 }
