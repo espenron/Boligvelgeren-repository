@@ -2,7 +2,7 @@
 
 Boligvelgeren hjelper boligkjøpere å finne, sammenligne og rangere nye leiligheter, med vekt på **hvor mye sol** hver bolig får. Dette er team Palladium sitt studentprosjekt i PRO203 Smidig prosjekt (Høyskolen Kristiania). Appen er kun frontend, og alle data er eksempeldata.
 
-**Ferdig app:** https://espenron.github.io/Boligvelgeren-repository/ (oppdateres automatisk etter hver merge til `main`).
+**Privat prototype.** Appen publiseres ikke på nettet. Alle kjører den lokalt i egen nettleser for å teste brukerflyten (se punkt 2).
 
 ---
 
@@ -33,6 +33,8 @@ npm run dev
 
 Åpne lenken som vises (vanligvis http://localhost:5173). Siden oppdateres av seg selv når du lagrer en fil.
 
+**Brukertest på mobil eller en annen PC på samme nett:** kjør `npm run dev -- --host` og åpne «Network»-adressen som vises (f.eks. http://192.168.1.23:5173). Adressen virker bare på det lokale nettet, og bare mens du kjører kommandoen.
+
 ## 3. Slik jobber vi: branch → pull request → merge
 
 Vi skriver **aldri rett på `main`**. Hver oppgave får sin egen branch.
@@ -56,7 +58,7 @@ git push -u origin b1-soverom-filter
 5. Gå til repoet på GitHub. Trykk **Compare & pull request**, fyll ut malen og trykk **Create pull request**.
 6. GitHub sjekker automatisk at appen bygger (grønn hake ✅).
 7. Be gjerne én annen på teamet se over. Er haken grønn, trykk **Squash and merge**.
-8. Etter et par minutter ligger endringen ute på https://espenron.github.io/Boligvelgeren-repository/.
+8. Alle andre får endringen neste gang de kjører `git pull` på `main`.
 
 **Fikk du en konflikt?** Kjør `git checkout main && git pull`, gå tilbake til branchen din med `git checkout <branch>` og kjør `git merge main`. Rydd opp i filene som er merket, commit og push igjen. Spør KI-verktøyet ditt eller teamet om hjelp.
 
@@ -71,7 +73,7 @@ src/
   utils.ts           Små hjelpefunksjoner (f.eks. formaterPris)
   index.css          Felles stil og farger
 public/              Bilder og ikoner som skal brukes som de er
-.github/workflows/   Automatisk sjekk av PR-er og publisering til GitHub Pages
+.github/workflows/   Automatisk sjekk av at appen bygger på hver PR
 AGENTS.md            Felles regler for alle KI-verktøy (hovedfila)
 CLAUDE.md, GEMINI.md Peker til AGENTS.md
 ```
@@ -111,5 +113,6 @@ Endrer vi reglene, endrer vi bare AGENTS.md.
 ## 7. Avgrensning
 
 - Kun frontend. Ingen innlogging, database eller ekte soldata.
+- Prototypen skal aldri publiseres på nettet. Repoet er privat.
 - Noen få boliger med troverdige, oppdiktede tall er nok.
 - All tekst i appen skal være på norsk.
