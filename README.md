@@ -2,7 +2,7 @@
 
 Boligvelgeren hjelper boligkjøpere å finne, sammenligne og rangere nye leiligheter, med vekt på **hvor mye sol** hver bolig får. Dette er team Palladium sitt studentprosjekt i PRO203 Smidig prosjekt (Høyskolen Kristiania). Appen er kun frontend, og alle data er eksempeldata.
 
-**Ferdig app:** https://espenron.github.io/boligvelgeren/ (oppdateres automatisk etter hver merge til `main`).
+**Ferdig app:** https://espenron.github.io/Boligvelgeren-repository/ (oppdateres automatisk etter hver merge til `main`).
 
 ---
 
@@ -25,8 +25,8 @@ node --version   # skal starte med v22 (v20 eller nyere går også)
 ## 2. Klone og starte appen
 
 ```bash
-git clone https://github.com/espenron/boligvelgeren.git
-cd boligvelgeren
+git clone https://github.com/espenron/Boligvelgeren-repository.git
+cd Boligvelgeren-repository
 npm install      # første gang, og når noen har lagt til nye pakker
 npm run dev
 ```
@@ -56,7 +56,7 @@ git push -u origin b1-soverom-filter
 5. Gå til repoet på GitHub. Trykk **Compare & pull request**, fyll ut malen og trykk **Create pull request**.
 6. GitHub sjekker automatisk at appen bygger (grønn hake ✅).
 7. Be gjerne én annen på teamet se over. Er haken grønn, trykk **Squash and merge**.
-8. Etter et par minutter ligger endringen ute på https://espenron.github.io/boligvelgeren/.
+8. Etter et par minutter ligger endringen ute på https://espenron.github.io/Boligvelgeren-repository/.
 
 **Fikk du en konflikt?** Kjør `git checkout main && git pull`, gå tilbake til branchen din med `git checkout <branch>` og kjør `git merge main`. Rydd opp i filene som er merket, commit og push igjen. Spør KI-verktøyet ditt eller teamet om hjelp.
 
