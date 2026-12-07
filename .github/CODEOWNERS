@@ -1,0 +1,9 @@
+# Endringer i oppsett og regler ber automatisk om gjennomgang fra Espen.
+/.github/            @espenron
+/scripts/            @espenron
+/AGENTS.md           @espenron
+/package.json        @espenron
+/package-lock.json   @espenron
+/vite.config.ts      @espenron
+/tsconfig*.json      @espenron
+/.oxlintrc.json      @espenron

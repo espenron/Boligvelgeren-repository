@@ -1,0 +1,44 @@
+/* Design tokens from the Figma sketch (see DESIGN.md).
+   The ONLY place colours, spacing, font sizes and radii are defined. Components use var(--...).
+   Need a new value? Add it here and in DESIGN.md in the same PR. */
+:root {
+  /* Colours (Figma variable name in brackets) */
+  --color-primary: #5041a1; /* primary */
+  --color-primary-light: #eff0ff; /* active */
+  --color-on-primary: #ffffff;
+  --color-text: #1a1a1a; /* ink */
+  --color-text-muted: #6b6b73; /* muted */
+  --color-background: #ffffff; /* white */
+  --color-surface: #f6f6f8; /* surface */
+  --color-border: #dddee6; /* border */
+  --color-sun: #ffe29a; /* sunlight: only for sun */
+  --color-brand-eier: #f26b1d; /* orange EIER line, read from screenshot */
+  --color-warning-bg: #fff3cd;
+  --color-warning-text: #7a5b00;
+  --color-warning-border: #f0d78c;
+
+  /* Spacing */
+  --space-1: 0.25rem; /* 4 */
+  --space-2: 0.5rem; /* 8 */
+  --space-3: 0.75rem; /* 12 */
+  --space-4: 1rem; /* 16: screen side margin */
+  --space-5: 1.25rem; /* 20 */
+  --space-6: 1.5rem; /* 24 */
+  --space-8: 2rem; /* 32 */
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem; /* 12 */
+  --font-size-sm: 0.875rem; /* 14: help text */
+  --font-size-md: 1rem; /* 16: body */
+  --font-size-lg: 1.25rem; /* 20: card titles */
+  --font-size-xl: 1.75rem; /* 28: screen titles */
+
+  /* Shapes and sizes */
+  --radius-md: 12px; /* buttons, chips */
+  --radius-lg: 16px; /* cards, images */
+  --radius-pill: 999px;
+  --button-height: 52px;
+  --top-bar-height: 64px;
+  --screen-max-width: 430px;
+}

@@ -1,18 +1,14 @@
-## Hva er endret?
+## PBI-ID
 
-<!-- Kort, f.eks. «La til filter for antall soverom». -->
+<!-- F.eks. B1 -->
 
-## Hvilken PBI / task?
+## Hva
 
-<!-- F.eks. B1 i Scrumwise. -->
+<!-- Én eller to setninger: hva er endret? -->
 
-## Slik tester du
+## Test
 
-1. `npm run dev`
-2. ...
+<!-- Hvordan ser man endringen? F.eks. «npm run dev → /boliger → trykk Filtrere». -->
 
-## Sjekkliste
-
-- [ ] Appen bygger (`npm run build`)
-- [ ] Jeg har sett på endringen i nettleseren
-- [ ] Tekst i appen er på norsk
+- [ ] `npm run check` og `npm run build` går uten feil
+- [ ] Testet i mobilbredde
