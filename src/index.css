@@ -26,3 +26,9 @@ h2 { font-size: 1.1rem; }
 .sol { color: var(--farge-sol); font-weight: 600; }
 
 .bolig-side button { font: inherit; background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; }
+
+.prototype-merke {
+  display: inline-block; margin-bottom: 0.5rem; padding: 0.2rem 0.6rem;
+  font-size: 0.75rem; font-weight: 600; border-radius: 999px;
+  background: #fff3cd; color: #7a5b00; border: 1px solid #f0d78c;
+}

@@ -2,7 +2,7 @@
 
 Boligvelgeren hjelper boligkjøpere å finne, sammenligne og rangere nye leiligheter, med vekt på **hvor mye sol** hver bolig får. Dette er team Palladium sitt studentprosjekt i PRO203 Smidig prosjekt (Høyskolen Kristiania). Appen er kun frontend, og alle data er eksempeldata.
 
-**Privat prototype.** Appen publiseres ikke på nettet. Alle kjører den lokalt i egen nettleser for å teste brukerflyten (se punkt 2).
+**Testlenke til prototypen:** https://espenron.github.io/Boligvelgeren-repository/ (oppdateres automatisk etter hver merge til `main`). Lenken kan deles med testpersoner. Siden er merket som prototype og er skjult for søkemotorer (`noindex` og `robots.txt`), så den fremstår ikke som et ekte produkt.
 
 ---
 
@@ -58,7 +58,7 @@ git push -u origin b1-soverom-filter
 5. Gå til repoet på GitHub. Trykk **Compare & pull request**, fyll ut malen og trykk **Create pull request**.
 6. GitHub sjekker automatisk at appen bygger (grønn hake ✅).
 7. Be gjerne én annen på teamet se over. Er haken grønn, trykk **Squash and merge**.
-8. Alle andre får endringen neste gang de kjører `git pull` på `main`.
+8. Etter et par minutter ligger endringen på testlenken. Alle andre får den lokalt neste gang de kjører `git pull` på `main`.
 
 **Fikk du en konflikt?** Kjør `git checkout main && git pull`, gå tilbake til branchen din med `git checkout <branch>` og kjør `git merge main`. Rydd opp i filene som er merket, commit og push igjen. Spør KI-verktøyet ditt eller teamet om hjelp.
 
@@ -73,7 +73,7 @@ src/
   utils.ts           Små hjelpefunksjoner (f.eks. formaterPris)
   index.css          Felles stil og farger
 public/              Bilder og ikoner som skal brukes som de er
-.github/workflows/   Automatisk sjekk av at appen bygger på hver PR
+.github/workflows/   Sjekk av hver PR og publisering av testlenken
 AGENTS.md            Felles regler for alle KI-verktøy (hovedfila)
 CLAUDE.md, GEMINI.md Peker til AGENTS.md
 ```
@@ -113,6 +113,6 @@ Endrer vi reglene, endrer vi bare AGENTS.md.
 ## 7. Avgrensning
 
 - Kun frontend. Ingen innlogging, database eller ekte soldata.
-- Prototypen skal aldri publiseres på nettet. Repoet er privat.
+- Dette er en prototype, ikke et ekte produkt. Behold prototype-merket og `noindex`, og ikke kjøp eller koble til eget domene.
 - Noen få boliger med troverdige, oppdiktede tall er nok.
 - All tekst i appen skal være på norsk.

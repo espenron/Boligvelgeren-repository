@@ -11,6 +11,7 @@ function App() {
   return (
     <main>
       <header>
+        <span className="prototype-merke">Prototype – ikke et ekte produkt</span>
         <h1>Boligvelgeren · Solhagen</h1>
         <p className="ansvar">Studentprosjekt i PRO203. Ingenting du gjør her blir sendt.</p>
       </header>

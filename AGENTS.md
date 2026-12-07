@@ -7,6 +7,7 @@ Dette er Boligvelgeren, et studentprosjekt (PRO203 Smidig prosjekt, team Palladi
 - Ingen nye npm-pakker uten at teamet har avtalt det. Bruk vanlig CSS i `src/index.css` eller en egen `.css`-fil ved siden av komponenten.
 
 ## Regler
+- Appen er en prototype. Ikke fjern prototype-merket i `App.tsx`, `noindex` i `index.html` eller `public/robots.txt`.
 - All tekst brukeren ser skal være på **norsk bokmål**. Navn på komponenter, variabler og kommentarer skrives også på norsk der det er naturlig (f.eks. `BoligListe`, `formaterPris`).
 - Én komponent per fil i `src/components/`, med navngitt eksport (`export function BoligKort`).
 - Datatyper ligger i `src/types/`. Eksempeldata ligger i `src/data/`. Ikke legg tall rett i komponentene.
