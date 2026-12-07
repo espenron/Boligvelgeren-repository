@@ -72,16 +72,32 @@ src/
   index.css          Felles stil og farger
 public/              Bilder og ikoner som skal brukes som de er
 .github/workflows/   Automatisk sjekk av PR-er og publisering til GitHub Pages
-AGENTS.md            Regler for KI-verktøy (Claude, Copilot, Cursor …)
+AGENTS.md            Felles regler for alle KI-verktøy (hovedfila)
+CLAUDE.md, GEMINI.md Peker til AGENTS.md
 ```
 
-## 5. Koding med KI-verktøy
+## 5. Koding med KI-verktøy (Claude, ChatGPT, Gemini, Copilot …)
 
-Vi vibekoder med KI-verktøy. Filen [AGENTS.md](AGENTS.md) forteller verktøyet hvordan prosjektet er bygget, og de fleste verktøy leser den automatisk. Tips:
+Alle bruker sitt eget KI-verktøy, men følger de samme reglene. Reglene står i **[AGENTS.md](AGENTS.md)**, som er hovedfila:
 
-- Be om **én liten endring om gangen**, og test i nettleseren før du committer.
-- Les gjennom hva verktøyet har endret (`git diff`) før du pusher.
-- Hold deg til PBI-en du jobber med. Store omskrivinger av andres filer gir konflikter.
+| Verktøy | Hvordan det finner reglene |
+|---|---|
+| Claude Code | Leser `CLAUDE.md`, som peker til AGENTS.md |
+| ChatGPT / Codex | Codex leser AGENTS.md selv. I vanlig ChatGPT: lim inn AGENTS.md først i samtalen |
+| Gemini CLI | Leser `GEMINI.md`, som peker til AGENTS.md |
+| GitHub Copilot | Leser `.github/copilot-instructions.md`, som peker til AGENTS.md |
+| Cursor og andre | Leser AGENTS.md selv, eller lim den inn |
+
+Endrer vi reglene, endrer vi bare AGENTS.md.
+
+**Når flere jobber i de samme filene:**
+
+- Kjør `git pull` (eller `git merge main` i branchen din) **hver gang du starter å jobbe**.
+- Små pull requests som merges samme dag. En branch som lever i flere dager gir konflikter.
+- Lag nye ting som **egne komponenter** i `src/components/` i stedet for å skrive mye inn i `App.tsx`. Da jobber vi oftere i hver vår fil.
+- Si fra i stand-up eller chatten hvis du må endre en felles fil (`App.tsx`, `types/bolig.ts`, `data/boliger.ts`, `index.css`).
+- Be om én liten endring om gangen, test i nettleseren, og les `git diff` før du committer.
+- Hold deg til PBI-en du jobber med. Ikke la KI-verktøyet skrive om eller formatere andres kode.
 
 ## 6. Nyttige kommandoer
 

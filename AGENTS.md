@@ -16,5 +16,6 @@ Dette er Boligvelgeren, et studentprosjekt (PRO203 Smidig prosjekt, team Palladi
 - Kjør `npm run lint` og `npm run build` før du sier at du er ferdig. Begge må gå uten feil.
 
 ## Arbeidsflyt
+- Flere personer og ulike KI-verktøy (Claude, ChatGPT, Gemini, Copilot) jobber i de samme filene. Gjør minst mulig endring i felles filer (`App.tsx`, `src/types/`, `src/data/`, `index.css`) og legg ny funksjonalitet i nye komponenter.
 - Jobb aldri direkte på `main`. Lag en branch med navn etter PBI-en, f.eks. `b1-soverom-filter`, og åpne en pull request.
 - Commit-meldinger på norsk i imperativ: «Legg til filter for soverom».
