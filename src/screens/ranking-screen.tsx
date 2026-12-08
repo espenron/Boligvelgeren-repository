@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { AllocationSheet } from '../components/allocation/allocation-sheet'
+import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { ApartmentPhoto } from '../components/apartments/apartment-photo'
 import { ComparisonTable } from '../components/comparison/comparison-table'
 import { PrimaryButton } from '../components/ui/primary-button'
@@ -39,15 +40,11 @@ export function RankingScreen() {
       <StepIndicator steps={submitSteps} current={0} />
       <h1>Velg rekkefølgen du foretrekker.</h1>
 
-      <div className={styles.info}>
-        <strong>ⓘ Slik fordeles boligene</strong>
-        <p>
-          Boligene fordeles etter medlemstid (ansiennitet). Den som har vært medlem lengst, får velge først.
-        </p>
+      <AllocationSummary apartmentId={ranked[0].id}>
         <button type="button" className={styles.link} onClick={() => setSheetOpen(true)}>
-          Se hvordan det fungerer ⌄
+          Se det som en kø ⌄
         </button>
-      </div>
+      </AllocationSummary>
 
       <p className={styles.muted}>Trykk på pilene for å endre rekkefølgen.</p>
       <ol className={styles.list}>

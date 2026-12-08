@@ -3,7 +3,8 @@ import { RankedApartmentList } from '../components/apartments/ranked-apartment-l
 import { ReceiptSentDialog } from '../components/receipt/receipt-sent-dialog'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { StepIndicator } from '../components/ui/step-indicator'
-import { getApartmentById } from '../data/apartments'
+import { AllocationSummary } from '../components/allocation/allocation-summary'
+import { apartments, getApartmentById } from '../data/apartments'
 import { useFavorites } from '../state/use-favorites'
 import type { Apartment } from '../types/apartment'
 import styles from './receipt-screen.module.css'
@@ -31,6 +32,8 @@ export function ReceiptScreen() {
       )}
 
       {ranked.length > 0 && <RankedApartmentList apartments={ranked} />}
+
+      <AllocationSummary apartmentId={ranked[0]?.id ?? apartments[0].id} />
 
       <div className={styles.next}>
         <strong>Hva skjer videre?</strong>
