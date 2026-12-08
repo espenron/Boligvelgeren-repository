@@ -1,8 +1,10 @@
 import { Link, useNavigate } from 'react-router'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
+import { DeadlineNotice } from '../components/ui/deadline-notice'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { StepIndicator } from '../components/ui/step-indicator'
 import { getApartmentById } from '../data/apartments'
+import { submissionDeadline } from '../data/submission-deadline'
 import { submitSteps } from '../lib/steps'
 import { useFavorites } from '../state/use-favorites'
 import type { Apartment } from '../types/apartment'
@@ -18,6 +20,7 @@ export function SubmitScreen() {
     <section className={styles.screen}>
       <h1>Send valget</h1>
       <StepIndicator steps={submitSteps} current={1} />
+      <DeadlineNotice deadline={submissionDeadline} showDemoNote />
 
       <h2>Slik fordeles boligene</h2>
       <p className={styles.muted}>

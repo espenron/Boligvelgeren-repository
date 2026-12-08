@@ -1,6 +1,8 @@
 import projectPhoto from '../assets/images/project.jpg'
+import { DeadlineNotice } from '../components/ui/deadline-notice'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { apartments } from '../data/apartments'
+import { submissionDeadline } from '../data/submission-deadline'
 import { formatMillions } from '../lib/format'
 import styles from './project-overview-screen.module.css'
 
@@ -31,6 +33,7 @@ export function ProjectOverviewScreen() {
           <dd>Innflytting høst 2027</dd>
         </div>
       </dl>
+      <DeadlineNotice deadline={submissionDeadline} />
       <PrimaryButton to="/bygget">Utforsk boliger</PrimaryButton>
     </section>
   )
