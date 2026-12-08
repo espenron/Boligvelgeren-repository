@@ -1,0 +1,104 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--color-overlay);
+  animation: fade-in 200ms ease-out both;
+}
+
+.dialog {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--screen-max-width) - 2 * var(--space-6));
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  text-align: center;
+  outline: none;
+  animation: pop-in 280ms ease-out both;
+}
+
+.dialog > :last-child {
+  justify-self: stretch;
+  margin-top: var(--space-2);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-light);
+  animation: badge-in 360ms 120ms ease-out both;
+}
+
+.check {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw 400ms 420ms ease-out forwards;
+}
+
+.title {
+  margin: 0;
+}
+
+.small {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@keyframes badge-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .dialog,
+  .badge,
+  .check {
+    animation: none;
+  }
+
+  .check {
+    stroke-dashoffset: 0;
+  }
+}

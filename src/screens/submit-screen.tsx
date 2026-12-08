@@ -1,9 +1,10 @@
 import { Link, useNavigate } from 'react-router'
+import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
 import { DeadlineNotice } from '../components/ui/deadline-notice'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { StepIndicator } from '../components/ui/step-indicator'
-import { getApartmentById } from '../data/apartments'
+import { apartments, getApartmentById } from '../data/apartments'
 import { submissionDeadline } from '../data/submission-deadline'
 import { submitSteps } from '../lib/steps'
 import { useFavorites } from '../state/use-favorites'
@@ -22,20 +23,7 @@ export function SubmitScreen() {
       <StepIndicator steps={submitSteps} current={1} />
       <DeadlineNotice deadline={submissionDeadline} showDemoNote />
 
-      <h2>Slik fordeles boligene</h2>
-      <p className={styles.muted}>
-        Du sender inn opptil tre boligønsker i prioritert rekkefølge. Vi tar kontakt når fordelingen er klar.
-      </p>
-      <div className={styles.rules}>
-        <ol>
-          <li>Lengst medlemstid står først i køen.</li>
-          <li>Du får høyeste ledige valg på listen.</li>
-          <li>Vi tar kontakt når fordelingen er klar.</li>
-        </ol>
-        <p className={styles.muted}>
-          Innsendingstidspunkt og egenkapital påvirker ikke køen. Innsending reserverer ikke en bolig.
-        </p>
-      </div>
+      <AllocationSummary apartmentId={ranked[0]?.id ?? apartments[0].id} />
 
       <div className={styles.header}>
         <h2>Din prioritering</h2>
@@ -49,6 +37,9 @@ export function SubmitScreen() {
         <RankedApartmentList apartments={ranked} />
       )}
 
+      <p className={styles.muted}>
+        Å sende reserverer ikke en bolig. Vi tar kontakt når fordelingen er klar.
+      </p>
       <PrimaryButton
         disabled={ranked.length === 0}
         onClick={() => {

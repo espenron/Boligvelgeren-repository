@@ -1,7 +1,10 @@
+import { useState } from 'react'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
+import { ReceiptSentDialog } from '../components/receipt/receipt-sent-dialog'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { StepIndicator } from '../components/ui/step-indicator'
-import { getApartmentById } from '../data/apartments'
+import { AllocationSummary } from '../components/allocation/allocation-summary'
+import { apartments, getApartmentById } from '../data/apartments'
 import { useFavorites } from '../state/use-favorites'
 import type { Apartment } from '../types/apartment'
 import styles from './receipt-screen.module.css'
@@ -9,6 +12,7 @@ import styles from './receipt-screen.module.css'
 // Step 9 (Figma frame 10): receipt. Shows the choices, the time and what happens next.
 export function ReceiptScreen() {
   const { rankedIds, submittedAt } = useFavorites()
+  const [dialogOpen, setDialogOpen] = useState(true)
   const ranked = rankedIds.map(getApartmentById).filter((a): a is Apartment => a !== undefined)
 
   return (
@@ -29,6 +33,8 @@ export function ReceiptScreen() {
 
       {ranked.length > 0 && <RankedApartmentList apartments={ranked} />}
 
+      <AllocationSummary apartmentId={ranked[0]?.id ?? apartments[0].id} />
+
       <div className={styles.next}>
         <strong>Hva skjer videre?</strong>
         <p className={styles.muted}>
@@ -39,6 +45,7 @@ export function ReceiptScreen() {
         Dette er en prototype. Ingen boligønsker er faktisk sendt eller registrert.
       </p>
       <PrimaryButton to="/">Tilbake til prosjektet</PrimaryButton>
+      <ReceiptSentDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
     </section>
   )
 }
