@@ -1,38 +1,86 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { RoomModel } from '../components/sun/room-model'
+import { RoomSunList } from '../components/sun/room-sun-list'
+import { TimeControls } from '../components/sun/time-controls'
 import { ChipGroup } from '../components/ui/chip-group'
 import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
+import { getRoomWindows } from '../data/room-windows'
+import { siteLocation } from '../data/site-location'
 import { formatArea } from '../lib/format'
-import { roomLabels, seasonLabels } from '../lib/labels'
-import { hasSunAt, sunHours, sunRange } from '../lib/sun'
+import { facingLabels, roomLabels, seasonLabels } from '../lib/labels'
+import { formatMinuteOfDay, nearestFacing, totalIntervalMinutes } from '../lib/solar-position'
+import {
+  formatSeasonDate,
+  hasSunAt,
+  sunDuration,
+  sunEvents,
+  sunIntervals,
+  sunPath,
+  sunPositionAt,
+  sunRange,
+} from '../lib/sun'
 import type { Room, Season } from '../types/apartment'
+import type { RoomSunSummary } from '../types/sun'
 import styles from './sun-screen.module.css'
 
 const seasons: Season[] = ['spring', 'summer', 'autumn', 'winter']
 const seasonIcons: Record<Season, string> = { spring: '🌱', summer: '☀', autumn: '🍂', winter: '❄' }
-const rooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'balcony']
-const quickHours = [9, 12, 17, 20]
+const roomOrder: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom', 'balcony']
 
-function formatHour(hour: number): string {
-  return `${String(hour).padStart(2, '0')}.00`
+function eventTime(minute: number | null): string {
+  return minute === null ? 'ingen' : formatMinuteOfDay(minute)
 }
 
 // Step 5 (Figma frame 06): "Følg solen hjem". Season, room and time of day.
-// Testers struggled with the slider on mobile, so the quick buttons are always there too.
+// G1 experiment: sun position from SunCalc for an example location, and made-up window directions.
 export function SunScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
   const [season, setSeason] = useState<Season>('summer')
   const [room, setRoom] = useState<Room>('livingRoom')
-  const [hour, setHour] = useState(17)
+  const [minute, setMinute] = useState(17 * 60)
+
+  const windows = useMemo(() => (apartment ? getRoomWindows(apartment) : {}), [apartment])
+  const roomSummaries = useMemo<RoomSunSummary[]>(
+    () =>
+      roomOrder
+        .filter((value) => windows[value] !== undefined)
+        .map((value) => {
+          const intervals = sunIntervals(windows, season, value)
+          return {
+            room: value,
+            name: roomLabels[value],
+            hasWindows: (windows[value] ?? []).length > 0,
+            intervals,
+            totalMinutes: totalIntervalMinutes(intervals),
+          }
+        }),
+    [windows, season],
+  )
 
   if (!apartment) {
     return <Link to="/boliger">Fant ikke boligen. Tilbake til lista</Link>
   }
 
-  const sunny = hasSunAt(apartment, season, room, hour)
+  const selectedRoom = windows[room] !== undefined ? room : 'livingRoom'
+  const roomName = roomLabels[selectedRoom]
+  const events = sunEvents(season)
+  const position = sunPositionAt(season, minute)
+  const sunUp = position.altitudeDeg > 0
+  const sunnyRooms = roomSummaries
+    .map((s) => s.room)
+    .filter((value) => hasSunAt(windows, season, value, minute))
+  const sunnyNow = sunnyRooms.includes(selectedRoom)
+  const time = formatMinuteOfDay(minute)
+  const positionText = sunUp
+    ? `Sola står i ${facingLabels[nearestFacing(position.azimuthDeg)]} (${Math.round(position.azimuthDeg)}°), ${Math.round(position.altitudeDeg)}° over horisonten.`
+    : 'Sola er under horisonten.'
+  const sunnyNames = roomSummaries.filter((s) => sunnyRooms.includes(s.room)).map((s) => s.name.toLowerCase())
+  const description = `Kompass med plantegning, klokken ${time}. ${positionText} ${
+    sunnyNames.length > 0 ? `Mulig direkte sol i: ${sunnyNames.join(', ')}.` : 'Ingen rom har direkte sol nå.'
+  }`
 
   return (
     <section className={styles.screen}>
@@ -55,55 +103,78 @@ export function SunScreen() {
           ),
         }))}
       />
-
-      <RoomModel apartment={apartment} season={season} hour={hour} selectedRoom={room} />
-      <p className={styles.legend}>
-        <span className={styles.swatch} aria-hidden="true" /> Gult viser direkte sol i rommodellen
+      <p className={styles.date}>
+        Eksempeldag: <strong>{formatSeasonDate(season)}</strong> · {siteLocation.label}
       </p>
+
+      <RoomModel
+        windows={windows}
+        sunPosition={position}
+        sunPath={sunPath(season)}
+        sunnyRooms={sunnyRooms}
+        selectedRoom={selectedRoom}
+        roomNames={roomLabels}
+        description={description}
+      />
+      <ul className={styles.legend} aria-label="Forklaring">
+        <li>
+          <span className={styles.swatch} aria-hidden="true" /> Mulig direkte sol
+        </li>
+        <li>
+          <span className={styles.windowMark} aria-hidden="true" /> Vindu
+        </li>
+        <li>
+          <span className={styles.rayMark} aria-hidden="true" /> Solstråle
+        </li>
+      </ul>
 
       <ChipGroup
         label="Rom"
-        value={room}
+        value={selectedRoom}
         onChange={setRoom}
-        options={rooms.map((value) => ({ value, label: roomLabels[value] }))}
+        options={roomSummaries.map((s) => ({ value: s.room, label: s.name }))}
       />
 
-      <div className={styles.timeHeader}>
-        <strong>Klokkeslett</strong>
-        <strong>{formatHour(hour)}</strong>
-      </div>
-      <input
-        className={styles.slider}
-        type="range"
-        min={5}
-        max={23}
-        value={hour}
-        onChange={(event) => setHour(Number(event.target.value))}
-        aria-label="Klokkeslett"
-      />
-      <ChipGroup
-        label="Velg klokkeslett"
-        value={quickHours.includes(hour) ? hour : -1}
-        onChange={setHour}
-        options={quickHours.map((value) => ({ value, label: formatHour(value) }))}
-      />
-      <p className={styles.muted}>Dra håndtaket, eller trykk på klokkeslettet.</p>
+      <TimeControls minute={minute} onMinuteChange={setMinute} playFromMinute={events.sunriseMinute ?? 0} />
 
-      <div className={styles.status}>
+      <div className={styles.status} aria-live="polite">
         <strong>
-          {sunHours(apartment, season, room)} t direkte sol · {roomLabels[room]},{' '}
+          {sunDuration(windows, season, selectedRoom)} mulig direkte sol · {roomName},{' '}
           {seasonLabels[season].toLowerCase()}
         </strong>
-        <p>{sunRange(apartment, season, room)}</p>
+        <p>{sunRange(windows, season, selectedRoom)}</p>
         <p>
-          {sunny
-            ? `Valgt rom har direkte sol kl. ${formatHour(hour)}.`
-            : `Ikke direkte sol i valgt rom kl. ${formatHour(hour)}.`}
+          Kl. {time}: {positionText}{' '}
+          {sunnyNow ? `${roomName} kan få direkte sol nå.` : `${roomName} har ikke direkte sol nå.`}
+        </p>
+        <p className={styles.events}>
+          Soloppgang {eventTime(events.sunriseMinute)} · Solnedgang {eventTime(events.sunsetMinute)} · Høyest{' '}
+          {eventTime(events.solarNoonMinute)} ({Math.round(events.maxAltitudeDeg)}°)
         </p>
       </div>
 
+      <RoomSunList rooms={roomSummaries} selectedRoom={selectedRoom} minute={minute} />
+
+      <details className={styles.explain}>
+        <summary>Slik leser du modellen</summary>
+        <p>
+          Kompasset viser hvor sola står sett fra boligen, med nord øverst. Jo nærmere plantegningen sola er,
+          jo høyere står den på himmelen. Den stiplede buen er solbanen denne dagen.
+        </p>
+        <p>
+          Et rom blir gult når sola står over horisonten og foran minst ett av vinduene. Det betyr at sola kan
+          skinne inn, ikke at hele rommet er opplyst. Rommene er plassert etter hvilken vei vinduene vender,
+          ikke etter boligens ekte plantegning.
+        </p>
+      </details>
+
       <p className={styles.note}>
-        Illustrasjonsmodell, ikke boligens plantegning. Romplassering og soltid er eksempeldata.
+        Solforholdene er illustrert ved hjelp av astronomiske beregninger og fiktive boligdata. Skygge fra
+        bygninger, terreng og andre hindringer er ikke inkludert.
+      </p>
+      <p className={styles.note}>
+        Soltimene her er beregnet ut fra vindusretning og kan avvike fra eksempeltallene i boliglista. Ingen
+        solgaranti.
       </p>
       <SecondaryButton to={`/boliger/${apartment.id}`}>Tilbake til boligen</SecondaryButton>
     </section>

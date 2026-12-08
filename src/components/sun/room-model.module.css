@@ -8,10 +8,29 @@
   font-weight: 600;
 }
 
-.arc {
+.svg {
   display: block;
   width: 100%;
-  height: 40px;
+  height: auto;
+  margin-top: var(--space-2);
+}
+
+.horizon {
+  fill: var(--color-background);
+  stroke: var(--color-border);
+  stroke-width: 2;
+}
+
+.tick {
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+}
+
+.compassLabel {
+  fill: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-anchor: middle;
 }
 
 .path {
@@ -21,51 +40,61 @@
   stroke-dasharray: 4 4;
 }
 
-.sun {
-  fill: var(--color-sun);
-  stroke: var(--color-brand-eier);
+.floor {
+  fill: var(--color-surface);
+  stroke: var(--color-border);
   stroke-width: 2;
 }
 
-.plan {
-  display: grid;
-  grid-template-columns: 2fr 2fr 1fr;
-  grid-template-rows: 64px 40px;
-  grid-template-areas:
-    'living bedroom balcony'
-    'kitchen bedroom balcony';
-  gap: var(--space-1);
-}
-
 .room {
-  display: grid;
-  place-items: center;
-  border: 2px solid var(--color-border);
-  border-radius: 4px;
-  background: var(--color-background);
-  font-size: var(--font-size-sm);
+  fill: var(--color-background);
+  stroke: var(--color-border);
+  stroke-width: 2;
 }
 
-.living {
-  grid-area: living;
-}
-
-.kitchen {
-  grid-area: kitchen;
-}
-
-.bedroom {
-  grid-area: bedroom;
-}
-
-.balcony {
-  grid-area: balcony;
+.outdoor {
+  stroke-dasharray: 3 3;
 }
 
 .sunny {
-  background: var(--color-sun);
+  fill: var(--color-sun);
 }
 
 .selected {
-  border-color: var(--color-primary);
+  stroke: var(--color-primary);
+  stroke-width: 3;
+}
+
+.roomLabel {
+  fill: var(--color-text);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.window {
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.ray {
+  stroke: var(--color-brand-eier);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+
+.sun {
+  fill: var(--color-sun);
+  stroke: var(--color-brand-eier);
+  stroke-width: 3;
+}
+
+.sunDown {
+  fill: var(--color-surface);
+  stroke: var(--color-text-muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
 }

@@ -1,54 +1,103 @@
-import type { Apartment, Room, Season } from '../types/apartment'
+import { seasonDates, siteLocation } from '../data/site-location'
+import type { Room, Season } from '../types/apartment'
+import type { DaySunSample, RoomWindows, SunEvents, SunInterval, SunPosition } from '../types/sun'
+import {
+  formatDuration,
+  formatMinuteOfDay,
+  getDaySunSamples,
+  getSunEvents,
+  getSunIntervals,
+  getSunPosition,
+  sunReachesAnyWindow,
+  totalIntervalMinutes,
+  zonedTimeToDate,
+} from './solar-position'
 
-// A very simplified, made-up sun model for the prototype. NOT real sun data.
-// Each sun type has a window of hours with direct sun in summer; other seasons shrink it.
+// G1 experiment: astronomical sun model (SunCalc) for the "Følg solen hjem" screen only.
+// Uses an example location (Oslo) and made-up window directions. "Possible direct sun" means the
+// sun is above the horizon and in front of a window. Shadows from buildings and terrain are NOT included.
+// The rest of the app still shows sunHoursJune/sunHoursDecember from the example data.
 
-const summerWindow: Record<Apartment['sunType'], [number, number]> = {
-  morning: [6, 13],
-  allDay: [9, 21],
-  evening: [13, 22],
+const daySamplesCache = new Map<Season, DaySunSample[]>()
+const dayEventsCache = new Map<Season, SunEvents>()
+
+function daySamples(season: Season): DaySunSample[] {
+  let samples = daySamplesCache.get(season)
+  if (!samples) {
+    samples = getDaySunSamples(seasonDates[season], siteLocation)
+    daySamplesCache.set(season, samples)
+  }
+  return samples
 }
 
-const seasonFactor: Record<Season, number> = {
-  summer: 1,
-  spring: 0.7,
-  autumn: 0.55,
-  winter: 0.2,
+export function sunEvents(season: Season): SunEvents {
+  let events = dayEventsCache.get(season)
+  if (!events) {
+    events = getSunEvents(seasonDates[season], siteLocation)
+    dayEventsCache.set(season, events)
+  }
+  return events
 }
 
-// Rooms facing the same way as the living room get the same sun; others get less.
-const roomFactor: Record<Room, number> = {
-  livingRoom: 1,
-  balcony: 1,
-  kitchen: 0.6,
-  bedroom: 0.4,
-  bathroom: 0,
+// The whole local day: the sun's path, used to draw the sun track
+export function sunPath(season: Season): DaySunSample[] {
+  return daySamples(season)
 }
 
-export function sunHours(apartment: Apartment, season: Season, room: Room = 'livingRoom'): number {
-  const base =
-    season === 'summer'
-      ? apartment.sunHoursJune
-      : season === 'winter'
-        ? apartment.sunHoursDecember
-        : Math.round(apartment.sunHoursJune * seasonFactor[season])
-  return Math.round(base * roomFactor[room])
+export function sunPositionAt(season: Season, minuteOfDay: number): SunPosition {
+  return getSunPosition(
+    zonedTimeToDate(seasonDates[season], minuteOfDay, siteLocation.timeZone),
+    siteLocation,
+  )
 }
 
-// Is there direct sun in the room at the given hour (0–23)?
-export function hasSunAt(apartment: Apartment, season: Season, room: Room, hour: number): boolean {
-  const hours = sunHours(apartment, season, room)
-  if (hours === 0) return false
-  const [start, end] = summerWindow[apartment.sunType]
-  const middle = (start + end) / 2
-  return hour >= middle - hours / 2 && hour < middle + hours / 2
+const intervalsCache = new Map<string, SunInterval[]>()
+
+// Intervals with possible direct sun through a room's windows. Empty for rooms without windows.
+export function sunIntervals(windows: RoomWindows, season: Season, room: Room): SunInterval[] {
+  const roomWindows = windows[room] ?? []
+  if (roomWindows.length === 0) return []
+  const key = `${season}|${roomWindows.join(',')}`
+  let intervals = intervalsCache.get(key)
+  if (!intervals) {
+    intervals = getSunIntervals(daySamples(season), roomWindows)
+    intervalsCache.set(key, intervals)
+  }
+  return intervals
 }
 
-export function sunRange(apartment: Apartment, season: Season, room: Room): string {
-  const hours = sunHours(apartment, season, room)
-  if (hours === 0) return 'Ingen direkte sol'
-  const [start, end] = summerWindow[apartment.sunType]
-  const middle = (start + end) / 2
-  const from = Math.round(middle - hours / 2)
-  return `Sol ca. kl. ${String(from).padStart(2, '0')}–${String(from + hours).padStart(2, '0')}`
+// Is there possible direct sun in the room at the given local minute (0–1440)?
+// Uses the exact sun position, so it matches the sun and rays drawn in the room model.
+export function hasSunAt(windows: RoomWindows, season: Season, room: Room, minuteOfDay: number): boolean {
+  return sunReachesAnyWindow(sunPositionAt(season, minuteOfDay), windows[room] ?? [])
+}
+
+// Possible direct sun in the room, in hours (not rounded)
+export function sunHours(windows: RoomWindows, season: Season, room: Room): number {
+  return totalIntervalMinutes(sunIntervals(windows, season, room)) / 60
+}
+
+export function sunDuration(windows: RoomWindows, season: Season, room: Room): string {
+  return formatDuration(totalIntervalMinutes(sunIntervals(windows, season, room)))
+}
+
+export function sunRange(windows: RoomWindows, season: Season, room: Room): string {
+  if ((windows[room] ?? []).length === 0) return 'Ingen vinduer, så ingen direkte sol'
+  const intervals = sunIntervals(windows, season, room)
+  if (intervals.length === 0) return 'Ingen mulig direkte sol denne dagen'
+  const parts = intervals.map(
+    (interval) => `${formatMinuteOfDay(interval.startMinute)}–${formatMinuteOfDay(interval.endMinute)}`,
+  )
+  return `Mulig direkte sol kl. ${parts.join(' og ')}`
+}
+
+// "21. juni 2026"
+export function formatSeasonDate(season: Season): string {
+  const [year, month, day] = seasonDates[season].split('-').map(Number)
+  return new Intl.DateTimeFormat('nb-NO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(year, month - 1, day)))
 }

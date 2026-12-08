@@ -12,12 +12,30 @@
   font-size: var(--font-size-xs);
 }
 
+.date {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.date strong {
+  color: var(--color-text);
+}
+
 .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.legend li {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
 }
 
 .swatch {
@@ -27,15 +45,16 @@
   background: var(--color-sun);
 }
 
-.timeHeader {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--space-2);
+.windowMark {
+  width: 14px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
 }
 
-.slider {
-  width: 100%;
-  accent-color: var(--color-primary);
+.rayMark {
+  width: 16px;
+  border-top: 2px dashed var(--color-brand-eier);
 }
 
 .status {
@@ -44,4 +63,23 @@
   padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--color-primary-light);
+}
+
+.events {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.explain {
+  font-size: var(--font-size-sm);
+}
+
+.explain summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.explain p {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
 }
