@@ -21,6 +21,7 @@ export type Season = 'spring' | 'summer' | 'autumn' | 'winter'
 export interface Apartment {
   id: string // building + floor + number, e.g. "B-402"
   building: Building
+  summary: string
   floor: number
   areaM2: number
   rooms: number

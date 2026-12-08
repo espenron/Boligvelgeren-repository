@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { ApartmentInfo } from '../components/apartments/apartment-info'
 import { ApartmentPhoto } from '../components/apartments/apartment-photo'
 import { ChipGroup } from '../components/ui/chip-group'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
+import { areaInfo } from '../data/area'
 import { formatArea, formatPrice } from '../lib/format'
 import { facingLabels, outdoorLabels, roomLabels } from '../lib/labels'
 import { useFavorites } from '../state/use-favorites'
@@ -65,6 +67,7 @@ export function ApartmentDetailScreen() {
         ))}
       </dl>
       <p className={styles.muted}>Sol og energi er eksempeldata.</p>
+      <ApartmentInfo summary={apartment.summary} area={areaInfo} />
       <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
       <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
         {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
