@@ -1,0 +1,109 @@
+.list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 56px 1fr 44px;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-2) var(--space-1) var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  font-size: var(--font-size-sm);
+}
+
+.item img {
+  width: 56px;
+  height: 56px;
+}
+
+/* The row being dragged lies on top of the others. */
+.dragged {
+  z-index: 2;
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.place {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.info {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+
+.title {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.facts span {
+  padding: 0 var(--space-1);
+}
+
+.best {
+  border-radius: 4px;
+  background: var(--color-best-light);
+  color: var(--color-best);
+  font-weight: 600;
+}
+
+.remove {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Six dots, 2 × 3: the grip you drag. */
+.handle {
+  display: grid;
+  grid-template-columns: repeat(2, 5px);
+  gap: 5px;
+  place-content: center;
+  width: 44px;
+  height: 56px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-muted);
+}

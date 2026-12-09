@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { RoomModel } from '../components/sun/room-model'
 import { ChipGroup } from '../components/ui/chip-group'
+import { ActionFooter } from '../components/ui/action-footer'
 import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
-import { formatArea } from '../lib/format'
 import { roomLabels, seasonLabels } from '../lib/labels'
 import { hasSunAt, sunHours, sunRange } from '../lib/sun'
 import type { Room, Season } from '../types/apartment'
@@ -36,11 +36,9 @@ export function SunScreen() {
 
   return (
     <section className={styles.screen}>
-      <h1>Følg solen hjem</h1>
-      <p className={styles.muted}>
-        {apartment.id} · {apartment.rooms} rom · {formatArea(apartment.areaM2)} · {apartment.floor}. etasje
-      </p>
-
+      <h1>
+        Følg solen hjem <span className={styles.muted}>· {apartment.id}</span>
+      </h1>
       <ChipGroup
         label="Årstid"
         value={season}
@@ -57,9 +55,6 @@ export function SunScreen() {
       />
 
       <RoomModel apartment={apartment} season={season} hour={hour} selectedRoom={room} />
-      <p className={styles.legend}>
-        <span className={styles.swatch} aria-hidden="true" /> Gult viser direkte sol i rommodellen
-      </p>
 
       <ChipGroup
         label="Rom"
@@ -87,7 +82,6 @@ export function SunScreen() {
         onChange={setHour}
         options={quickHours.map((value) => ({ value, label: formatHour(value) }))}
       />
-      <p className={styles.muted}>Dra håndtaket, eller trykk på klokkeslettet.</p>
 
       <div className={styles.status}>
         <strong>
@@ -102,10 +96,13 @@ export function SunScreen() {
         </p>
       </div>
 
-      <p className={styles.note}>
-        Illustrasjonsmodell, ikke boligens plantegning. Romplassering og soltid er eksempeldata.
+      <p className={styles.legend}>
+        <span className={styles.swatch} aria-hidden="true" /> Gult = direkte sol. Illustrasjonsmodell, ikke
+        plantegning. Soltid er eksempeldata.
       </p>
-      <SecondaryButton to={`/boliger/${apartment.id}`}>Tilbake til boligen</SecondaryButton>
+      <ActionFooter>
+        <SecondaryButton to={`/boliger/${apartment.id}`}>Tilbake til boligen</SecondaryButton>
+      </ActionFooter>
     </section>
   )
 }

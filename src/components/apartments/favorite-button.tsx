@@ -7,15 +7,23 @@ interface FavoriteButtonProps {
 
 // Round heart button on top of the apartment image.
 export function FavoriteButton({ apartmentId }: FavoriteButtonProps) {
-  const { isFavorite, toggleFavorite } = useFavorites()
+  const { isFavorite, toggleFavorite, canAddFavorite } = useFavorites()
   const saved = isFavorite(apartmentId)
+  const blocked = !saved && !canAddFavorite // max reached: remove one first
 
   return (
     <button
       type="button"
       className={saved ? `${styles.heart} ${styles.saved}` : styles.heart}
       aria-pressed={saved}
-      aria-label={saved ? `Fjern ${apartmentId} fra favoritter` : `Legg ${apartmentId} til i favoritter`}
+      disabled={blocked}
+      aria-label={
+        saved
+          ? `Fjern ${apartmentId} fra favoritter`
+          : blocked
+            ? `Du har valgt maks antall. Fjern en favoritt for å velge ${apartmentId}`
+            : `Legg ${apartmentId} til i favoritter`
+      }
       onClick={(event) => {
         event.preventDefault()
         toggleFavorite(apartmentId)

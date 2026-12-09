@@ -1,0 +1,40 @@
+.row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.status {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.slots {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+}
+
+.filled {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.help {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
