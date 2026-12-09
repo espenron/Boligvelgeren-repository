@@ -1,34 +1,84 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { ApartmentCard } from '../components/apartments/apartment-card'
+import { FilterBar, type FilterBarItem } from '../components/filters/filter-bar'
+import { FilterSheet, type FilterKey } from '../components/filters/filter-sheet'
 import { SortSheet } from '../components/filters/sort-sheet'
 import { apartments } from '../data/apartments'
-import { countActiveFilters, filterApartments } from '../lib/filter'
+import { countActiveFilters, countWith, filterApartments } from '../lib/filter'
+import { priceRangeLabels } from '../lib/labels'
 import { sortApartments, sortOptionLabels } from '../lib/sort'
 import { useSearch } from '../state/use-search'
+import { emptyFilters, type Filters } from '../types/filters'
 import styles from './apartment-list-screen.module.css'
 
-// Step 3 (Figma frames 03, 03b, 03c): the apartment list with filter and sorting.
+function filterBarItems(filters: Filters): FilterBarItem<FilterKey>[] {
+  const [firstRange] = filters.priceRanges
+  const moreCount =
+    countActiveFilters(filters) -
+    [filters.priceRanges.length > 0, filters.minBedrooms > 0, filters.minSunHours > 0].filter(Boolean).length
+  return [
+    {
+      key: 'price',
+      label:
+        filters.priceRanges.length === 1 && firstRange
+          ? priceRangeLabels[firstRange]
+          : filters.priceRanges.length > 1
+            ? `Pris (${filters.priceRanges.length})`
+            : 'Pris',
+      active: filters.priceRanges.length > 0,
+    },
+    {
+      key: 'bedrooms',
+      label: filters.minBedrooms > 0 ? `Soverom: ${filters.minBedrooms}+` : 'Soverom',
+      active: filters.minBedrooms > 0,
+    },
+    {
+      key: 'sun',
+      label: filters.minSunHours > 0 ? `Sol: ${filters.minSunHours}+ t` : 'Sol',
+      active: filters.minSunHours > 0,
+    },
+    {
+      key: 'more',
+      label: moreCount > 0 ? `Flere filtre (${moreCount})` : 'Flere filtre',
+      active: moreCount > 0,
+    },
+  ]
+}
+
+// Step 3 (Figma frames 03, 03b, 03c, 04): the apartment list with the filter row on top.
+// Each filter opens a bottom sheet, and the list updates live behind it.
 export function ApartmentListScreen() {
-  const { filters, sortOption } = useSearch()
+  const { filters, setFilters, sortOption } = useSearch()
+  const [openFilter, setOpenFilter] = useState<FilterKey | null>(null)
   const [sortOpen, setSortOpen] = useState(false)
   const shown = sortApartments(filterApartments(apartments, filters), sortOption)
   const activeFilters = countActiveFilters(filters)
 
   return (
     <section>
-      <h1>Finn din bolig</h1>
-      <p className={styles.count}>{shown.length} boliger</p>
-      <div className={styles.controls}>
-        <Link to="/boliger/filter" className={styles.control}>
-          Filtrere{activeFilters > 0 ? ` (${activeFilters})` : ''}
-        </Link>
-        <button type="button" className={styles.control} onClick={() => setSortOpen(true)}>
-          {sortOptionLabels[sortOption]}
+      <h1 className={styles.title}>Finn din bolig</h1>
+
+      <FilterBar items={filterBarItems(filters)} onOpen={setOpenFilter} />
+
+      <div className={styles.summary}>
+        <p className={styles.count} aria-live="polite">
+          Viser {shown.length} av {apartments.length} boliger
+          {activeFilters > 0 && (
+            <>
+              {' · '}
+              <button type="button" className={styles.link} onClick={() => setFilters(emptyFilters)}>
+                Nullstill
+              </button>
+            </>
+          )}
+        </p>
+        <button type="button" className={styles.sort} onClick={() => setSortOpen(true)}>
+          {sortOptionLabels[sortOption]} ▾
         </button>
       </div>
+
       {shown.length === 0 ? (
-        <p>Ingen boliger passer filteret. Prøv å nullstille noen av valgene.</p>
+        <p className={styles.empty}>Ingen boliger passer filteret. Prøv å nullstille noen av valgene.</p>
       ) : (
         <div className={styles.list}>
           {shown.map((apartment) => (
@@ -36,6 +86,15 @@ export function ApartmentListScreen() {
           ))}
         </div>
       )}
+
+      <FilterSheet
+        openKey={openFilter}
+        filters={filters}
+        onChange={setFilters}
+        countWith={(change) => countWith(apartments, filters, change)}
+        shownCount={shown.length}
+        onClose={() => setOpenFilter(null)}
+      />
       <SortSheet open={sortOpen} onClose={() => setSortOpen(false)} />
     </section>
   )

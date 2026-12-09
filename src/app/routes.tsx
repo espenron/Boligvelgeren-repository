@@ -1,9 +1,9 @@
 import type { ReactElement } from 'react'
+import { Navigate } from 'react-router'
 import { ApartmentDetailScreen } from '../screens/apartment-detail-screen'
 import { ApartmentListScreen } from '../screens/apartment-list-screen'
 import { BuildingScreen } from '../screens/building-screen'
 import { FavoritesScreen } from '../screens/favorites-screen'
-import { FilterScreen } from '../screens/filter-screen'
 import { ProjectOverviewScreen } from '../screens/project-overview-screen'
 import { RankingScreen } from '../screens/ranking-screen'
 import { ReceiptScreen } from '../screens/receipt-screen'
@@ -20,7 +20,7 @@ export const routes: AppRoute[] = [
   { path: '/', element: <ProjectOverviewScreen /> },
   { path: '/bygget', element: <BuildingScreen /> },
   { path: '/boliger', element: <ApartmentListScreen /> },
-  { path: '/boliger/filter', element: <FilterScreen /> },
+  { path: '/boliger/filter', element: <Navigate to="/boliger" replace /> }, // filters are now on the list
   { path: '/boliger/:apartmentId', element: <ApartmentDetailScreen /> },
   { path: '/boliger/:apartmentId/sol', element: <SunScreen /> },
   { path: '/favoritter', element: <FavoritesScreen /> },
