@@ -31,7 +31,7 @@ export function BuildingScreen() {
               key={floor}
               to="/boliger"
               className={styles.floor}
-              onClick={() => setFilters({ ...emptyFilters, floor })}
+              onClick={() => setFilters({ ...emptyFilters, floors: [floor] })}
             >
               <strong>{floor}. etasje</strong>
               <span>
@@ -42,7 +42,7 @@ export function BuildingScreen() {
         })}
       </div>
       <PrimaryButton to="/boliger">Se alle {apartments.length} boliger →</PrimaryButton>
-      <SecondaryButton to="/boliger/filter">Finn med filtre</SecondaryButton>
+      <SecondaryButton to="/boliger">Finn med filtre</SecondaryButton>
     </section>
   )
 }

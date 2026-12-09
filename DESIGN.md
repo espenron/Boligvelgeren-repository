@@ -11,7 +11,7 @@ Alle verdiene under ligger som variabler i [`src/styles/tokens.css`](src/styles/
 | 01 Prosjektoversikt                  | `project-overview-screen.tsx`                | `/`                |
 | 02 Utforsk bygget                    | `building-screen.tsx`                        | `/bygget`          |
 | 03 Boligliste (+ 03b, 03c sortering) | `apartment-list-screen.tsx`                  | `/boliger`         |
-| 04 Filtrere                          | `filter-screen.tsx`                          | `/boliger/filter`  |
+| 04 Filtrere (nå paneler på lista)    | `components/filters/filter-sheet.tsx`        | `/boliger`         |
 | 05 Boligdetaljer                     | `apartment-detail-screen.tsx`                | `/boliger/:id`     |
 | 06 Følg solen hjem                   | `sun-screen.tsx`                             | `/boliger/:id/sol` |
 | 07 Favoritter                        | `favorites-screen.tsx`                       | `/favoritter`      |
