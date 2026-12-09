@@ -1,22 +1,33 @@
-import { matchPath, resolvePath } from 'react-router'
-
-export const flowSteps = [
-  { label: 'Utforsk', path: '/boliger' },
-  { label: 'Favoritter', path: '/favoritter' },
-  { label: 'Ranger', path: '/sammenlign' },
-  { label: 'Send', path: '/send' },
-  { label: 'Kvittering', path: '/kvittering' },
-]
-
-export function getCurrentStep(pathname: string) {
-  // Project, building and apartment detail pages all belong to exploration.
-  return Math.max(
-    0,
-    flowSteps.findIndex((step) => matchPath(step.path, pathname)),
-  )
+export interface FlowStep {
+  label: string
+  path: string
+  numbered: boolean // Start is shown as a step, but without a number
 }
 
-export function getBackFallback(pathname: string) {
-  const current = getCurrentStep(pathname)
-  return current > 0 ? flowSteps[current - 1].path : resolvePath('..', pathname).pathname
+// The linear flow. One screen per step; apartment and sun pages are side trips inside Utforsk.
+export const flowSteps: FlowStep[] = [
+  { label: 'Start', path: '/', numbered: false },
+  { label: 'Utforsk', path: '/boliger', numbered: true },
+  { label: 'Ranger', path: '/sammenlign', numbered: true },
+  { label: 'Send', path: '/send', numbered: true },
+  { label: 'Kvittering', path: '/kvittering', numbered: true },
+]
+
+export function getCurrentStep(pathname: string): number {
+  if (pathname === '/') return 0
+  const index = flowSteps.findIndex(
+    (step) => step.path !== '/' && (pathname === step.path || pathname.startsWith(`${step.path}/`)),
+  )
+  return Math.max(0, index)
+}
+
+export function getNextStep(pathname: string): FlowStep | undefined {
+  return flowSteps[getCurrentStep(pathname) + 1]
+}
+
+// Where the back arrow goes when there is no browser history (e.g. a shared link).
+export function getBackFallback(pathname: string): string {
+  const current = flowSteps[getCurrentStep(pathname)]
+  if (pathname !== current.path) return current.path // side trip: back to the step itself
+  return flowSteps[Math.max(0, getCurrentStep(pathname) - 1)].path
 }

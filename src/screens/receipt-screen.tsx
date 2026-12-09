@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
 import { ReceiptSentDialog } from '../components/receipt/receipt-sent-dialog'
+import { ActionFooter } from '../components/ui/action-footer'
+import { InfoPanel } from '../components/ui/info-panel'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { apartments, getApartmentById } from '../data/apartments'
@@ -8,7 +10,7 @@ import { useFavorites } from '../state/use-favorites'
 import type { Apartment } from '../types/apartment'
 import styles from './receipt-screen.module.css'
 
-// Step 9 (Figma frame 10): receipt. Shows the choices, the time and what happens next.
+// Step 4 Kvittering (Figma frame 10): receipt. Shows the choices, the time and what happens next.
 export function ReceiptScreen() {
   const { rankedIds, submittedAt } = useFavorites()
   const [dialogOpen, setDialogOpen] = useState(true)
@@ -16,10 +18,12 @@ export function ReceiptScreen() {
 
   return (
     <section className={styles.screen}>
-      <span className={styles.check} aria-hidden="true">
-        ✓
-      </span>
-      <h1>Valget ditt er registrert</h1>
+      <div className={styles.title}>
+        <span className={styles.check} aria-hidden="true">
+          ✓
+        </span>
+        <h1>Valget ditt er registrert</h1>
+      </div>
       <p className={styles.muted}>
         Takk! Dine boligønsker i Solhagen er nå lagt inn i prioritert rekkefølge.
       </p>
@@ -31,18 +35,16 @@ export function ReceiptScreen() {
 
       {ranked.length > 0 && <RankedApartmentList apartments={ranked} />}
 
-      <AllocationSummary apartmentId={ranked[0]?.id ?? apartments[0].id} />
-
-      <div className={styles.next}>
-        <strong>Hva skjer videre?</strong>
-        <p className={styles.muted}>
-          Prosjektet går gjennom ønskene og tar kontakt med deg om tilgjengelighet og videre prosess.
-        </p>
-      </div>
+      <InfoPanel label="Hva skjer videre?">
+        <p>Prosjektet går gjennom ønskene og tar kontakt med deg om tilgjengelighet og videre prosess.</p>
+        <AllocationSummary apartmentId={ranked[0]?.id ?? apartments[0].id} />
+      </InfoPanel>
       <p className={styles.small}>
         Dette er en prototype. Ingen boligønsker er faktisk sendt eller registrert.
       </p>
-      <PrimaryButton to="/">Tilbake til prosjektet</PrimaryButton>
+      <ActionFooter>
+        <PrimaryButton to="/">Tilbake til prosjektet</PrimaryButton>
+      </ActionFooter>
       <ReceiptSentDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
     </section>
   )

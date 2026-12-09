@@ -1,20 +1,51 @@
-import { useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { flowSteps, getCurrentStep } from '../../lib/steps'
+import { useFavorites } from '../../state/use-favorites'
 import styles from './step-indicator.module.css'
 
+// Dots at the top: which step you are on, what you have done and what comes next.
+// Done steps are links back, until the choice is sent. Later steps are reached with the "Neste" button.
 export function StepIndicator() {
   const { pathname } = useLocation()
+  const { submittedAt } = useFavorites()
   const current = getCurrentStep(pathname)
+  let number = 0
+
   return (
-    <ol className={styles.steps} aria-label="Steg i boligvalget">
-      {flowSteps.map((step, index) => (
-        <li key={step.path} className={styles.step} aria-current={index === current ? 'step' : undefined}>
-          <span className={styles.number} aria-hidden="true">
-            {index + 1}
-          </span>
-          {step.label}
-        </li>
-      ))}
-    </ol>
+    <nav aria-label="Steg i boligvalget">
+      <ol className={styles.steps}>
+        {flowSteps.map((step, index) => {
+          if (step.numbered) number += 1
+          const state = index < current ? 'done' : index === current ? 'current' : 'todo'
+          const content = (
+            <>
+              <span className={styles.dot} aria-hidden="true">
+                {state === 'done' ? '✓' : step.numbered ? number : ''}
+              </span>
+              <span className={styles.label}>{step.label}</span>
+            </>
+          )
+          return (
+            <li
+              key={step.path}
+              className={`${styles.step} ${styles[state] ?? ''}`}
+              aria-current={state === 'current' ? 'step' : undefined}
+            >
+              {state === 'done' && !submittedAt ? (
+                <Link
+                  to={step.path}
+                  className={styles.link}
+                  aria-label={`${step.label}, fullført. Gå tilbake`}
+                >
+                  {content}
+                </Link>
+              ) : (
+                <span className={styles.link}>{content}</span>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
   )
 }

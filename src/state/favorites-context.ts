@@ -1,16 +1,17 @@
 import { createContext } from 'react'
 
-export const MAX_COMPARE = 3
+// The buyer compares and ranks all favourites, so there is a cap.
+export const MAX_FAVORITES = 3
+export const MIN_TO_RANK = 2
 
 export interface FavoritesContextValue {
   favoriteIds: string[]
   isFavorite: (apartmentId: string) => boolean
+  canAddFavorite: boolean // false when MAX_FAVORITES is reached
   toggleFavorite: (apartmentId: string) => void
-  // Apartments chosen for comparison. The order is the buyer's ranking (1st choice first).
+  // The favourites in the buyer's order (1st choice first). Same apartments as favoriteIds.
   rankedIds: string[]
-  isRanked: (apartmentId: string) => boolean
-  toggleRanked: (apartmentId: string) => void
-  moveRanked: (apartmentId: string, direction: -1 | 1) => void
+  moveRankedTo: (apartmentId: string, index: number) => void // drag to a new place in the list
   // Simulated submission. Nothing is sent anywhere.
   submittedAt: Date | null
   submit: () => void

@@ -2,42 +2,74 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: var(--space-1);
-  margin: var(--space-3) 0;
+  margin: var(--space-3) 0 var(--space-4);
   padding: 0;
   list-style: none;
 }
 
+/* The line between two dots. Purple up to the current step. */
 .step {
+  position: relative;
+}
+
+.step:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border);
+}
+
+.done::before,
+.current::before {
+  background: var(--color-primary);
+}
+
+.link {
+  position: relative;
+  z-index: 1; /* above the line from the next step */
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
-  padding-top: var(--space-2);
-  border-top: 3px solid var(--color-border);
   font-size: var(--font-size-xs);
-  overflow-wrap: anywhere;
   text-align: center;
+  text-decoration: none;
   color: var(--color-text-muted);
 }
 
-.step[aria-current='step'] {
-  border-top-color: var(--color-primary);
-  color: var(--color-text);
+.dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
   font-weight: 600;
 }
 
-.number {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface);
-  font-size: var(--font-size-xs);
-}
-
-.step[aria-current='step'] .number {
+.done .dot {
+  border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+.done .link {
+  color: var(--color-text);
+}
+
+.current .dot {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  outline: 3px solid var(--color-primary-light);
+}
+
+.current .label {
+  color: var(--color-text);
+  font-weight: 700;
 }

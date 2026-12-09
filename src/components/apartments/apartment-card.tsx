@@ -9,26 +9,28 @@ interface ApartmentCardProps {
   apartment: Apartment
 }
 
-// One card in the apartment list (Figma frame 03). Links to the apartment page.
+// One row in the apartment list: photo, key figures and the heart. Compact, so 4–5 fit on one screen.
+// The whole row links to the apartment page; the heart is a separate button.
 export function ApartmentCard({ apartment }: ApartmentCardProps) {
   return (
-    <Link to={`/boliger/${apartment.id}`} className={styles.card}>
-      <div className={styles.imageWrap}>
-        <ApartmentPhoto apartment={apartment} />
+    <div className={styles.card}>
+      <Link to={`/boliger/${apartment.id}`} className={styles.link}>
+        <ApartmentPhoto apartment={apartment} size="thumb" />
+        <div className={styles.body}>
+          <strong>
+            {apartment.id} · {formatPrice(apartment.priceNok)}
+          </strong>
+          <span>
+            {apartment.bedrooms} soverom · {formatArea(apartment.areaM2)} · {apartment.floor}. etg.
+          </span>
+          <span className={styles.sun}>
+            ☀ {apartment.sunHoursJune} t sol i juni · Energi {apartment.energyClass}
+          </span>
+        </div>
+      </Link>
+      <div className={styles.heart}>
         <FavoriteButton apartmentId={apartment.id} />
       </div>
-      <div className={styles.body}>
-        <strong className={styles.title}>
-          {apartment.id} · {formatPrice(apartment.priceNok)}
-        </strong>
-        <span>
-          {apartment.bedrooms} soverom · {formatArea(apartment.areaM2)} · {apartment.floor}. etasje
-        </span>
-        <span>
-          {apartment.sunHoursJune} t direkte sol · Energi {apartment.energyClass}
-        </span>
-        <span className={styles.note}>Stue, juni · sol og energi er eksempeldata</span>
-      </div>
-    </Link>
+    </div>
   )
 }

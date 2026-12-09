@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ApartmentCard } from '../components/apartments/apartment-card'
+import { FavoritesBar } from '../components/favorites/favorites-bar'
 import { FilterBar, type FilterBarItem } from '../components/filters/filter-bar'
 import { FilterSheet, type FilterKey } from '../components/filters/filter-sheet'
 import { SortSheet } from '../components/filters/sort-sheet'
@@ -7,6 +8,8 @@ import { apartments } from '../data/apartments'
 import { countActiveFilters, countWith, filterApartments } from '../lib/filter'
 import { priceRangeLabels } from '../lib/labels'
 import { sortApartments, sortOptionLabels } from '../lib/sort'
+import { MAX_FAVORITES, MIN_TO_RANK } from '../state/favorites-context'
+import { useFavorites } from '../state/use-favorites'
 import { useSearch } from '../state/use-search'
 import { emptyFilters, type Filters } from '../types/filters'
 import styles from './apartment-list-screen.module.css'
@@ -45,10 +48,11 @@ function filterBarItems(filters: Filters): FilterBarItem<FilterKey>[] {
   ]
 }
 
-// Step 3 (Figma frames 03, 03b, 03c, 04): the apartment list with the filter row on top.
-// Each filter opens a bottom sheet, and the list updates live behind it.
+// Step 1 Utforsk: filters, the apartment list and the chosen favourites in one place.
+// The list updates live while you filter. Apartment and sun pages are side trips from here.
 export function ApartmentListScreen() {
   const { filters, setFilters, sortOption } = useSearch()
+  const { favoriteIds } = useFavorites()
   const [openFilter, setOpenFilter] = useState<FilterKey | null>(null)
   const [sortOpen, setSortOpen] = useState(false)
   const shown = sortApartments(filterApartments(apartments, filters), sortOption)
@@ -62,7 +66,7 @@ export function ApartmentListScreen() {
 
       <div className={styles.summary}>
         <p className={styles.count} aria-live="polite">
-          Viser {shown.length} av {apartments.length} boliger
+          Viser {shown.length} av {apartments.length} · eksempeldata
           {activeFilters > 0 && (
             <>
               {' · '}
@@ -77,15 +81,26 @@ export function ApartmentListScreen() {
         </button>
       </div>
 
-      {shown.length === 0 ? (
-        <p className={styles.empty}>Ingen boliger passer filteret. Prøv å nullstille noen av valgene.</p>
-      ) : (
-        <div className={styles.list}>
-          {shown.map((apartment) => (
-            <ApartmentCard key={apartment.id} apartment={apartment} />
-          ))}
-        </div>
-      )}
+      {/* The only part of the app that scrolls: filters on top and the button at the bottom stay put. */}
+      <div className={styles.scroll}>
+        {shown.length === 0 ? (
+          <p className={styles.empty}>Ingen boliger passer filteret. Prøv å nullstille noen av valgene.</p>
+        ) : (
+          <div className={styles.list}>
+            {shown.map((apartment) => (
+              <ApartmentCard key={apartment.id} apartment={apartment} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <FavoritesBar
+        favoriteIds={favoriteIds}
+        max={MAX_FAVORITES}
+        min={MIN_TO_RANK}
+        nextLabel="Ranger"
+        nextTo="/sammenlign"
+      />
 
       <FilterSheet
         openKey={openFilter}

@@ -1,12 +1,26 @@
 import projectPhoto from '../assets/images/project.jpg'
+import { AllocationSummary } from '../components/allocation/allocation-summary'
+import { ActionFooter } from '../components/ui/action-footer'
 import { DeadlineNotice } from '../components/ui/deadline-notice'
+import { InfoPanel } from '../components/ui/info-panel'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { apartments } from '../data/apartments'
 import { submissionDeadline } from '../data/submission-deadline'
 import { formatMillions } from '../lib/format'
+import { flowSteps } from '../lib/steps'
+import { MAX_FAVORITES, MIN_TO_RANK } from '../state/favorites-context'
 import styles from './project-overview-screen.module.css'
 
-// Step 1 (Figma frame 01): the project page for Solhagen.
+// What you do in each numbered step. Opens on top of Start so the whole flow is clear before you begin.
+const stepHelp: Record<string, string> = {
+  Utforsk: `Filtrer og trykk ♥ på ${MIN_TO_RANK}–${MAX_FAVORITES} boliger du liker`,
+  Ranger: 'Sammenlign dem og dra dem i den rekkefølgen du vil ha',
+  Send: 'Send valget før fristen',
+  Kvittering: 'Få bekreftelse på det du sendte',
+}
+
+// Start (Figma frame 01): the project, the deadline, how the steps work and how allocation works.
+// Fits one screen: the photo shrinks to make room, and the details open on request.
 export function ProjectOverviewScreen() {
   const lowestPrice = Math.min(...apartments.map((apartment) => apartment.priceNok))
   const areas = apartments.map((apartment) => apartment.areaM2)
@@ -17,9 +31,7 @@ export function ProjectOverviewScreen() {
         <img src={projectPhoto} alt="Illustrasjon av Solhagen" />
         <span className={styles.status}>Salget er i gang</span>
       </div>
-      <p className={styles.kicker}>ET NYTT STED Å HØRE TIL</p>
       <h1>Solhagen</h1>
-      <p className={styles.lead}>Lyst, grønt og litt nærmere det som betyr noe. Finn ditt hjem i Solhagen.</p>
       <dl className={styles.facts}>
         <div>
           <dt>{apartments.length} boliger</dt>
@@ -34,7 +46,21 @@ export function ProjectOverviewScreen() {
         </div>
       </dl>
       <DeadlineNotice deadline={submissionDeadline} />
-      <PrimaryButton to="/bygget">Utforsk boliger</PrimaryButton>
+      <InfoPanel label="Slik velger du bolig">
+        <ol className={styles.howTo}>
+          {flowSteps
+            .filter((step) => step.numbered)
+            .map((step) => (
+              <li key={step.path}>
+                <strong>{step.label}:</strong> {stepHelp[step.label]}
+              </li>
+            ))}
+        </ol>
+      </InfoPanel>
+      <AllocationSummary apartmentId={apartments[0].id} />
+      <ActionFooter>
+        <PrimaryButton to="/boliger">Neste: Utforsk boliger →</PrimaryButton>
+      </ActionFooter>
     </section>
   )
 }
