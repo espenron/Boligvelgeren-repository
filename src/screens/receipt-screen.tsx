@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
 import { ReceiptSentDialog } from '../components/receipt/receipt-sent-dialog'
 import { PrimaryButton } from '../components/ui/primary-button'
-import { StepIndicator } from '../components/ui/step-indicator'
 import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { apartments, getApartmentById } from '../data/apartments'
 import { useFavorites } from '../state/use-favorites'
@@ -17,7 +16,6 @@ export function ReceiptScreen() {
 
   return (
     <section className={styles.screen}>
-      <StepIndicator steps={['Prioritert', 'Sendt', 'Bekreftet']} current={2} />
       <span className={styles.check} aria-hidden="true">
         ✓
       </span>

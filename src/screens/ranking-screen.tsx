@@ -5,13 +5,11 @@ import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { ApartmentPhoto } from '../components/apartments/apartment-photo'
 import { ComparisonTable } from '../components/comparison/comparison-table'
 import { PrimaryButton } from '../components/ui/primary-button'
-import { StepIndicator } from '../components/ui/step-indicator'
 import { getApartmentById } from '../data/apartments'
 import { formatArea, formatPrice } from '../lib/format'
 import { facingLabels, sunTypeLabels } from '../lib/labels'
 import { useFavorites } from '../state/use-favorites'
 import type { Apartment } from '../types/apartment'
-import { submitSteps } from '../lib/steps'
 import styles from './ranking-screen.module.css'
 
 // Step 7 (Figma frame 08): compare and rank the chosen apartments with arrows.
@@ -37,7 +35,6 @@ export function RankingScreen() {
 
   return (
     <section className={styles.screen}>
-      <StepIndicator steps={submitSteps} current={0} />
       <h1>Velg rekkefølgen du foretrekker.</h1>
 
       <AllocationSummary apartmentId={ranked[0].id}>

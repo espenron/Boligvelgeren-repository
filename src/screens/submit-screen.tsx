@@ -3,10 +3,8 @@ import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
 import { DeadlineNotice } from '../components/ui/deadline-notice'
 import { PrimaryButton } from '../components/ui/primary-button'
-import { StepIndicator } from '../components/ui/step-indicator'
 import { apartments, getApartmentById } from '../data/apartments'
 import { submissionDeadline } from '../data/submission-deadline'
-import { submitSteps } from '../lib/steps'
 import { useFavorites } from '../state/use-favorites'
 import type { Apartment } from '../types/apartment'
 import styles from './submit-screen.module.css'
@@ -20,7 +18,6 @@ export function SubmitScreen() {
   return (
     <section className={styles.screen}>
       <h1>Send valget</h1>
-      <StepIndicator steps={submitSteps} current={1} />
       <DeadlineNotice deadline={submissionDeadline} showDemoNote />
 
       <AllocationSummary apartmentId={ranked[0]?.id ?? apartments[0].id} />
