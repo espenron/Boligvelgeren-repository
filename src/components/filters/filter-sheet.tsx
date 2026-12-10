@@ -1,5 +1,6 @@
 import { bedroomOptions, sunHourOptions } from '../../data/filter-options'
 import { emptyFilters, type Filters } from '../../types/filters'
+import { formatPrice } from '../../lib/format'
 import { BottomSheet } from '../ui/bottom-sheet'
 import { PrimaryButton } from '../ui/primary-button'
 import { FilterChoices } from './filter-choices'
@@ -16,10 +17,11 @@ export const filterSheetTitles: Record<FilterKey, string> = {
   more: 'Flere filtre',
 }
 
-// Lowest and highest value among the apartments. Shown as examples in the from–to fields.
-export interface FilterSpans {
-  priceNok: { lowest: number; highest: number }
-  areaM2: { lowest: number; highest: number }
+// For the price and area sliders: every value in the project (sets the ends of the line),
+// and the values of the apartments the other filters let through (the dots).
+export interface FilterValues {
+  priceNok: { all: number[]; dots: number[] }
+  areaM2: { all: number[]; dots: number[] }
 }
 
 interface FilterSheetProps {
@@ -28,7 +30,7 @@ interface FilterSheetProps {
   onChange: (filters: Filters) => void
   countWith: (change: Partial<Filters>) => number
   shownCount: number
-  spans: FilterSpans
+  values: FilterValues
   onClose: () => void
 }
 
@@ -39,7 +41,7 @@ export function FilterSheet({
   onChange,
   countWith,
   shownCount,
-  spans,
+  values,
   onClose,
 }: FilterSheetProps) {
   if (!openKey) return null
@@ -53,8 +55,10 @@ export function FilterSheet({
             unit="kr"
             value={filters.priceNok}
             onChange={(priceNok) => onChange({ ...filters, priceNok })}
-            lowest={spans.priceNok.lowest}
-            highest={spans.priceNok.highest}
+            values={values.priceNok.all}
+            dots={values.priceNok.dots}
+            step={100_000}
+            formatValue={formatPrice}
           />
         )}
 
@@ -93,7 +97,12 @@ export function FilterSheet({
         )}
 
         {openKey === 'more' && (
-          <MoreFilters filters={filters} onChange={onChange} countWith={countWith} areaSpan={spans.areaM2} />
+          <MoreFilters
+            filters={filters}
+            onChange={onChange}
+            countWith={countWith}
+            areaValues={values.areaM2}
+          />
         )}
       </div>
 

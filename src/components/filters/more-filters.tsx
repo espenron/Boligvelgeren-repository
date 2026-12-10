@@ -13,7 +13,7 @@ interface MoreFiltersProps {
   filters: Filters
   onChange: (filters: Filters) => void
   countWith: (change: Partial<Filters>) => number
-  areaSpan: { lowest: number; highest: number }
+  areaValues: { all: number[]; dots: number[] } // for the area slider, see FilterValues
 }
 
 const views = Object.keys(viewTypeLabels) as ViewType[]
@@ -25,7 +25,7 @@ function listSummary(labels: string[]): string {
 }
 
 // The filters fewer people use, in folding groups (Areal, Etasje, Utsikt, Uteplass, Bad, Stue mot).
-export function MoreFilters({ filters, onChange, countWith, areaSpan }: MoreFiltersProps) {
+export function MoreFilters({ filters, onChange, countWith, areaValues }: MoreFiltersProps) {
   return (
     <div className={styles.groups}>
       <FoldingGroup title="Areal" summary={formatRange(filters.areaM2.min, filters.areaM2.max, formatArea)}>
@@ -34,8 +34,10 @@ export function MoreFilters({ filters, onChange, countWith, areaSpan }: MoreFilt
           unit="m²"
           value={filters.areaM2}
           onChange={(areaM2) => onChange({ ...filters, areaM2 })}
-          lowest={areaSpan.lowest}
-          highest={areaSpan.highest}
+          values={areaValues.all}
+          dots={areaValues.dots}
+          step={1}
+          formatValue={formatArea}
         />
       </FoldingGroup>
 
