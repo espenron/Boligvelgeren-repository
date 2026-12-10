@@ -20,6 +20,8 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'northEast',
     outdoor: 'none',
+    summary:
+      'Kompakt 2-roms mot rolig gårdsrom med morgensol. Ingen balkong og begrenset direkte sol vinterstid.',
   },
   {
     id: 'A-304',
@@ -37,6 +39,7 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'east',
     outdoor: 'none',
+    summary: 'Praktisk 3-roms i 3. etasje med utsyn mot parken og god morgensol i stua. Uten egen balkong.',
   },
   {
     id: 'A-502',
@@ -54,6 +57,7 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'southEast',
     outdoor: 'none',
+    summary: 'Lys 2-roms høyt i bygg A med utsikt mot parken og sol store deler av dagen. Uten egen balkong.',
   },
   {
     id: 'B-203',
@@ -71,6 +75,7 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'southWest',
     outdoor: 'none',
+    summary: 'Romslig 3-roms vendt mot skjermet gårdsrom med kveldssol. Lav etasje gir noe mindre utsyn.',
   },
   {
     id: 'B-405',
@@ -88,6 +93,7 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'west',
     outdoor: 'balcony',
+    summary: 'Familievennlig 4-roms med to bad, egen balkong, parkutsikt og god kveldssol i stua.',
   },
   {
     id: 'B-601',
@@ -105,6 +111,8 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'northWest',
     outdoor: 'none',
+    summary:
+      'Effektiv 2-roms i 6. etasje med fjordutsikt og kveldssol. Ingen balkong og ingen direkte sol i desember.',
   },
   {
     id: 'C-302',
@@ -122,6 +130,8 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'south',
     outdoor: 'none',
+    summary:
+      'Godt utnyttet 3-roms mot gårdsrommet med sørvendt stue. Lite direkte sol midtvinters på grunn av etasjen.',
   },
   {
     id: 'C-503',
@@ -139,6 +149,8 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'south',
     outdoor: 'none',
+    summary:
+      'Sørvendt 3-roms i 5. etasje med fjordutsikt og sol gjennom hele dagen, også to timer midtvinters.',
   },
   {
     id: 'C-603',
@@ -156,6 +168,7 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'southWest',
     outdoor: 'none',
+    summary: 'Lys 3-roms høyt i bygg C med fri fjordutsikt og opptil ni timer direkte sol om sommeren.',
   },
   {
     id: 'C-801',
@@ -173,6 +186,8 @@ export const apartments: Apartment[] = [
     energyClass: 'B',
     facing: 'south',
     outdoor: 'roofTerrace',
+    summary:
+      'Toppleilighet i 8. etasje med to bad, egen takterrasse, fjordutsikt og prosjektets beste solforhold.',
   },
 ]
 

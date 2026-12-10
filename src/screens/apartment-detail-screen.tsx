@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { ApartmentInfo } from '../components/apartments/apartment-info'
 import { ApartmentPhoto } from '../components/apartments/apartment-photo'
-import { ActionFooter } from '../components/ui/action-footer'
 import { ChipGroup } from '../components/ui/chip-group'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
+import { areaInfo } from '../data/area'
 import { formatArea, formatPrice } from '../lib/format'
 import { facingLabels, outdoorLabels, roomLabels } from '../lib/labels'
-import { MAX_FAVORITES } from '../state/favorites-context'
 import { useFavorites } from '../state/use-favorites'
 import type { Room } from '../types/apartment'
 import styles from './apartment-detail-screen.module.css'
@@ -19,7 +19,7 @@ const photoRooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom']
 export function ApartmentDetailScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
-  const { isFavorite, toggleFavorite, canAddFavorite } = useFavorites()
+  const { isFavorite, toggleFavorite } = useFavorites()
   const [room, setRoom] = useState<Room>('livingRoom')
 
   if (!apartment) {
@@ -66,20 +66,12 @@ export function ApartmentDetailScreen() {
           </div>
         ))}
       </dl>
-      <p className={styles.muted}>Bilder, sol og energi er eksempeldata.</p>
-      <ActionFooter>
-        <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
-        <PrimaryButton
-          onClick={() => toggleFavorite(apartment.id)}
-          disabled={!isFavorite(apartment.id) && !canAddFavorite}
-        >
-          {isFavorite(apartment.id)
-            ? 'Fjern favorittmerke'
-            : canAddFavorite
-              ? '♥ Legg til i favoritter'
-              : `Du har valgt ${MAX_FAVORITES} boliger`}
-        </PrimaryButton>
-      </ActionFooter>
+      <p className={styles.muted}>Sol og energi er eksempeldata.</p>
+      <ApartmentInfo summary={apartment.summary} area={areaInfo} />
+      <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
+      <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
+        {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
+      </PrimaryButton>
     </section>
   )
 }
