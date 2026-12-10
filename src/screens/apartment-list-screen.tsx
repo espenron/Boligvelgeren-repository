@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { ApartmentCard } from '../components/apartments/apartment-card'
 import { FavoritesBar } from '../components/favorites/favorites-bar'
 import { FilterBar, type FilterBarItem } from '../components/filters/filter-bar'
-import { FilterSheet, type FilterKey } from '../components/filters/filter-sheet'
+import { FilterSheet, type FilterKey, type FilterSpans } from '../components/filters/filter-sheet'
 import { SortSheet } from '../components/filters/sort-sheet'
 import { apartments } from '../data/apartments'
-import { countActiveFilters, countWith, filterApartments } from '../lib/filter'
-import { priceRangeLabels } from '../lib/labels'
+import { countActiveFilters, countWith, filterApartments, isRangeSet } from '../lib/filter'
+import { formatMillions, formatRange } from '../lib/format'
 import { sortApartments, sortOptionLabels } from '../lib/sort'
 import { MAX_FAVORITES, MIN_TO_RANK } from '../state/favorites-context'
 import { useFavorites } from '../state/use-favorites'
@@ -14,21 +14,27 @@ import { useSearch } from '../state/use-search'
 import { emptyFilters, type Filters } from '../types/filters'
 import styles from './apartment-list-screen.module.css'
 
+// Lowest and highest price and area in the project, shown as examples in the from–to fields.
+function spanOf(values: number[]) {
+  return { lowest: Math.min(...values), highest: Math.max(...values) }
+}
+
+const spans: FilterSpans = {
+  priceNok: spanOf(apartments.map((apartment) => apartment.priceNok)),
+  areaM2: spanOf(apartments.map((apartment) => apartment.areaM2)),
+}
+
 function filterBarItems(filters: Filters): FilterBarItem<FilterKey>[] {
-  const [firstRange] = filters.priceRanges
   const moreCount =
     countActiveFilters(filters) -
-    [filters.priceRanges.length > 0, filters.minBedrooms > 0, filters.minSunHours > 0].filter(Boolean).length
+    [isRangeSet(filters.priceNok), filters.minBedrooms > 0, filters.minSunHours > 0].filter(Boolean).length
   return [
     {
       key: 'price',
-      label:
-        filters.priceRanges.length === 1 && firstRange
-          ? priceRangeLabels[firstRange]
-          : filters.priceRanges.length > 1
-            ? `Pris (${filters.priceRanges.length})`
-            : 'Pris',
-      active: filters.priceRanges.length > 0,
+      label: isRangeSet(filters.priceNok)
+        ? formatRange(filters.priceNok.min, filters.priceNok.max, formatMillions)
+        : 'Pris',
+      active: isRangeSet(filters.priceNok),
     },
     {
       key: 'bedrooms',
@@ -108,6 +114,7 @@ export function ApartmentListScreen() {
         onChange={setFilters}
         countWith={(change) => countWith(apartments, filters, change)}
         shownCount={shown.length}
+        spans={spans}
         onClose={() => setOpenFilter(null)}
       />
       <SortSheet open={sortOpen} onClose={() => setSortOpen(false)} />
