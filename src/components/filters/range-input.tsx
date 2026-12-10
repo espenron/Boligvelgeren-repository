@@ -1,4 +1,5 @@
 import type { NumberRange } from '../../types/filters'
+import { RangeSlider } from './range-slider'
 import styles from './range-input.module.css'
 
 interface RangeInputProps {
@@ -6,8 +7,10 @@ interface RangeInputProps {
   unit: string // shown after each field, e.g. "kr" or "m²"
   value: NumberRange
   onChange: (value: NumberRange) => void
-  lowest: number // the lowest and highest value among the apartments, shown as examples in the fields
-  highest: number
+  values: number[] // one per apartment in the project: the ends of the slider and the examples in the fields
+  dots: number[] // apartments the other filters let through, shown as dots on the slider
+  step: number // how far one step on the slider moves
+  formatValue: (value: number) => string
 }
 
 function toText(value: number | null): string {
@@ -19,13 +22,34 @@ function toNumber(text: string): number | null {
   return digits === '' ? null : Number(digits)
 }
 
-// Typed from–to filter, like on Finn. Easier on a phone than a slider, and exact.
-export function RangeInput({ label, unit, value, onChange, lowest, highest }: RangeInputProps) {
+// From–to filter: a slider with a dot per apartment for quick exploring, and fields
+// like on Finn for exact numbers. Both change the same value.
+export function RangeInput({
+  label,
+  unit,
+  value,
+  onChange,
+  values,
+  dots,
+  step,
+  formatValue,
+}: RangeInputProps) {
+  const lowest = Math.min(...values)
+  const highest = Math.max(...values)
   const reversed = value.min !== null && value.max !== null && value.min > value.max
 
   return (
     <fieldset className={styles.range}>
       <legend className={styles.legend}>{label}</legend>
+      <RangeSlider
+        label={label}
+        values={values}
+        dots={dots}
+        step={step}
+        value={value}
+        onChange={onChange}
+        formatValue={formatValue}
+      />
       <div className={styles.fields}>
         <label className={styles.field}>
           <span className={styles.name}>Fra</span>

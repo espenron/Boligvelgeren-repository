@@ -1,6 +1,8 @@
 .range {
+  display: grid;
+  gap: var(--space-5);
   margin: 0;
-  padding: 0;
+  padding: var(--space-2) 0 0;
   border: none;
 }
 

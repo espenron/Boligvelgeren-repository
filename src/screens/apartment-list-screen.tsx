@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ApartmentCard } from '../components/apartments/apartment-card'
 import { FavoritesBar } from '../components/favorites/favorites-bar'
 import { FilterBar, type FilterBarItem } from '../components/filters/filter-bar'
-import { FilterSheet, type FilterKey, type FilterSpans } from '../components/filters/filter-sheet'
+import { FilterSheet, type FilterKey, type FilterValues } from '../components/filters/filter-sheet'
 import { SortSheet } from '../components/filters/sort-sheet'
 import { apartments } from '../data/apartments'
 import { countActiveFilters, countWith, filterApartments, isRangeSet } from '../lib/filter'
@@ -14,14 +14,14 @@ import { useSearch } from '../state/use-search'
 import { emptyFilters, type Filters } from '../types/filters'
 import styles from './apartment-list-screen.module.css'
 
-// Lowest and highest price and area in the project, shown as examples in the from–to fields.
-function spanOf(values: number[]) {
-  return { lowest: Math.min(...values), highest: Math.max(...values) }
-}
-
-const spans: FilterSpans = {
-  priceNok: spanOf(apartments.map((apartment) => apartment.priceNok)),
-  areaM2: spanOf(apartments.map((apartment) => apartment.areaM2)),
+// Price and area of every apartment, and of those the other filters let through (dots on the sliders).
+function sliderValues(filters: Filters): FilterValues {
+  const withoutPrice = filterApartments(apartments, { ...filters, priceNok: emptyFilters.priceNok })
+  const withoutArea = filterApartments(apartments, { ...filters, areaM2: emptyFilters.areaM2 })
+  return {
+    priceNok: { all: apartments.map((a) => a.priceNok), dots: withoutPrice.map((a) => a.priceNok) },
+    areaM2: { all: apartments.map((a) => a.areaM2), dots: withoutArea.map((a) => a.areaM2) },
+  }
 }
 
 function filterBarItems(filters: Filters): FilterBarItem<FilterKey>[] {
@@ -114,7 +114,7 @@ export function ApartmentListScreen() {
         onChange={setFilters}
         countWith={(change) => countWith(apartments, filters, change)}
         shownCount={shown.length}
-        spans={spans}
+        values={sliderValues(filters)}
         onClose={() => setOpenFilter(null)}
       />
       <SortSheet open={sortOpen} onClose={() => setSortOpen(false)} />
