@@ -1,0 +1,81 @@
+.range {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: var(--space-2) 0 0;
+  border: none;
+}
+
+/* The sheet title or group header already names the filter. */
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets the field shrink on narrow phones */
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.box:focus-within {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary-light);
+}
+
+/* 16 px stops iPhones from zooming in when the field gets focus. */
+.box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  outline: none;
+}
+
+.unit {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.dash {
+  padding-bottom: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.warning {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
