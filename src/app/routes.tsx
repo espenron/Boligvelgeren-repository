@@ -19,10 +19,11 @@ export const routes: AppRoute[] = [
   { path: '/boliger', element: <ApartmentListScreen /> }, // 1 Utforsk
   { path: '/boliger/:apartmentId', element: <ApartmentDetailScreen /> }, // side trip in Utforsk
   { path: '/boliger/:apartmentId/sol', element: <SunScreen /> }, // side trip in Utforsk
-  { path: '/sammenlign', element: <RankingScreen /> }, // 2 Ranger
+  { path: '/ranger', element: <RankingScreen /> }, // 2 Ranger
   { path: '/send', element: <SubmitScreen /> }, // 3 Send
   { path: '/kvittering', element: <ReceiptScreen /> }, // 4 Kvittering
-  // Old links from earlier test rounds go to Utforsk.
+  // Old links from earlier test rounds go to Utforsk or the updated step.
+  { path: '/sammenlign', element: <Navigate to="/ranger" replace /> },
   { path: '/bygget', element: <Navigate to="/boliger" replace /> },
   { path: '/boliger/filter', element: <Navigate to="/boliger" replace /> },
   { path: '/favoritter', element: <Navigate to="/boliger" replace /> },
