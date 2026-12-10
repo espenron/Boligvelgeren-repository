@@ -24,7 +24,7 @@ Appen er en lineær flyt med stegprikker øverst: **Start · 1 Utforsk · 2 Rang
 
 Ramme 02 (Utforsk bygget) og 07 (Favoritter) er slått inn i Utforsk: etasje er et filter, og favorittene (2–3) vises i en fast linje nederst. Gamle lenker (`/bygget`, `/favoritter`, `/boliger/filter`) sender til `/boliger`.
 
-Alle skjermene finnes nå i koden. Bildene ligger i `src/assets/images/` og er foreløpig klippet ut av en eksport av skissen (ett bilde per bygg). De byttes til originalene fra Figma senere.
+Alle skjermene finnes nå i koden. Bildene ligger i `src/assets/images/`. Stuebildet er klippet ut av en eksport av skissen (ett per bygg). Kjøkken, soverom og bad (`rooms/<bolig>-<rom>.jpg`, ett sett per bolig) er KI-genererte eksempelbilder laget i Figma; de viser ingen ekte boliger.
 
 ## Farger
 
@@ -40,12 +40,12 @@ Alle skjermene finnes nå i koden. Bildene ligger i `src/assets/images/` og er f
 | sunlight                         | `--color-sun`           | #ffe29a | Direkte sol i rommodellen. Bare til sol                                 |
 | (oransje linje under toppfeltet) | `--color-brand-eier`    | #f26b1d | EIER-linja og sol-ikonet. Fargen er lest av skjermbildet, sjekk i Figma |
 
-På datamaskin vises appen som en telefon midt på skjermen, på grå bakgrunn (`--color-desktop-backdrop`, `--radius-phone`).
+På datamaskin vises appen som en telefon midt på skjermen, på grå bakgrunn (`--color-desktop-backdrop`, `--radius-phone`). Bunnpaneler og dialoger åpnes inne i telefonen. På mobil fyller appen hele skjermen, uten telefonramme.
 
 ## Form og avstand
 
 - **Mobil først:** rammene er 393 × 852 (iPhone). Innholdet har 16 px marg på sidene (`--space-4`). Test alltid i mobilbredde.
-- **Faste deler:** toppfelt (64 px) med tilbakepil og «Solhagen», og stegprikker under prototype-merket. Ingen bunnavigasjon.
+- **Faste deler:** toppfelt (64 px) med tilbakepil og «Solhagen», og stegprikker under. Ingen bunnavigasjon.
 - **Kort og bokser:** lys grå flate (`--color-surface`), runde hjørner (`--radius-lg`), ingen skygge.
 - **Knapper:** hovedknapp i full bredde, lilla med hvit tekst, 52 px høy (`--radius-md`). Valgbrikker (Vår/Sommer, Stue/Kjøkken, 09.00/12.00) ligger i en rad med lik bredde. Den valgte er lys lilla.
 - **Boligkort (Utforsk):** kompakt rad, så 4–5 boliger synes samtidig: lite bilde til venstre, «B-601 · 3 850 000 kr» i fet skrift, «1 soverom · 49 m² · 6. etg.», «☀ 5 t sol i juni · Energi B» i grått, og hjertet som egen knapp til høyre. «Eksempeldata» står én gang over lista.
@@ -60,4 +60,4 @@ På datamaskin vises appen som en telefon midt på skjermen, på grå bakgrunn (
 - ❌ Engelsk tekst i appen («Save», «Compare») → ✅ «Lagre», «Sammenlign»
 - ❌ En glidebryter som eneste måte å velge klokkeslett på → ✅ glidebryter **og** faste knapper (09.00 / 12.00 / 17.00 / 20.00). Testpersonene slet med glidebryteren på mobil
 - ❌ Bunnavigasjon eller lenker som hopper fram i flyten → ✅ stegprikkene og «Neste»-knappen
-- ❌ Ekte bilder fra nettet eller av ekte personer → ✅ illustrasjoner som tydelig er eksempler
+- ❌ Ekte bilder fra nettet eller av ekte personer → ✅ genererte eksempelbilder uten personer, merket som eksempeldata
