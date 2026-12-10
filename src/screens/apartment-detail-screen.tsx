@@ -19,7 +19,7 @@ const photoRooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom']
 export function ApartmentDetailScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
-  const { isFavorite, toggleFavorite, canAddFavorite } = useFavorites()
+  const { isFavorite, toggleFavorite } = useFavorites()
   const [room, setRoom] = useState<Room>('livingRoom')
 
   if (!apartment) {
@@ -42,7 +42,7 @@ export function ApartmentDetailScreen() {
 
   return (
     <section className={styles.screen}>
-      <ApartmentPhoto apartment={apartment} size="large" />
+      <ApartmentPhoto apartment={apartment} room={room} size="large" />
       <ChipGroup
         label="Velg rom"
         value={room}
@@ -66,7 +66,7 @@ export function ApartmentDetailScreen() {
           </div>
         ))}
       </dl>
-      <p className={styles.muted}>Sol og energi er eksempeldata.</p>
+      <p className={styles.muted}>Bilder, sol og energi er eksempeldata.</p>
       <ActionFooter>
         <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
         <PrimaryButton

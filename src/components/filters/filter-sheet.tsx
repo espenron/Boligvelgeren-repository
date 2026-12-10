@@ -1,11 +1,11 @@
 import { bedroomOptions, sunHourOptions } from '../../data/filter-options'
-import { toggleInList } from '../../lib/filter'
-import { priceRangeLabels } from '../../lib/labels'
-import { emptyFilters, type Filters, type PriceRange } from '../../types/filters'
+import { emptyFilters, type Filters } from '../../types/filters'
+import { formatPrice } from '../../lib/format'
 import { BottomSheet } from '../ui/bottom-sheet'
 import { PrimaryButton } from '../ui/primary-button'
 import { FilterChoices } from './filter-choices'
 import { MoreFilters } from './more-filters'
+import { RangeInput } from './range-input'
 import styles from './filter-sheet.module.css'
 
 export type FilterKey = 'price' | 'bedrooms' | 'sun' | 'more'
@@ -17,12 +17,20 @@ export const filterSheetTitles: Record<FilterKey, string> = {
   more: 'Flere filtre',
 }
 
+// For the price and area sliders: every value in the project (sets the ends of the line),
+// and the values of the apartments the other filters let through (the dots).
+export interface FilterValues {
+  priceNok: { all: number[]; dots: number[] }
+  areaM2: { all: number[]; dots: number[] }
+}
+
 interface FilterSheetProps {
   openKey: FilterKey | null
   filters: Filters
   onChange: (filters: Filters) => void
   countWith: (change: Partial<Filters>) => number
   shownCount: number
+  values: FilterValues
   onClose: () => void
 }
 
@@ -33,6 +41,7 @@ export function FilterSheet({
   onChange,
   countWith,
   shownCount,
+  values,
   onClose,
 }: FilterSheetProps) {
   if (!openKey) return null
@@ -41,18 +50,15 @@ export function FilterSheet({
     <BottomSheet title={filterSheetTitles[openKey]} open onClose={onClose}>
       <div className={styles.body}>
         {openKey === 'price' && (
-          <FilterChoices<PriceRange>
+          <RangeInput
             label="Pris"
-            multiple
-            choices={(Object.keys(priceRangeLabels) as PriceRange[]).map((range) => ({
-              value: range,
-              label: priceRangeLabels[range],
-              count: countWith({ priceRanges: [range] }),
-            }))}
-            isSelected={(range) => filters.priceRanges.includes(range)}
-            onPick={(range) =>
-              onChange({ ...filters, priceRanges: toggleInList(filters.priceRanges, range) })
-            }
+            unit="kr"
+            value={filters.priceNok}
+            onChange={(priceNok) => onChange({ ...filters, priceNok })}
+            values={values.priceNok.all}
+            dots={values.priceNok.dots}
+            step={100_000}
+            formatValue={formatPrice}
           />
         )}
 
@@ -90,7 +96,14 @@ export function FilterSheet({
           </>
         )}
 
-        {openKey === 'more' && <MoreFilters filters={filters} onChange={onChange} countWith={countWith} />}
+        {openKey === 'more' && (
+          <MoreFilters
+            filters={filters}
+            onChange={onChange}
+            countWith={countWith}
+            areaValues={values.areaM2}
+          />
+        )}
       </div>
 
       <div className={styles.footer}>
@@ -101,7 +114,7 @@ export function FilterSheet({
             onClick={() =>
               onChange({
                 ...emptyFilters,
-                priceRanges: filters.priceRanges,
+                priceNok: filters.priceNok,
                 minBedrooms: filters.minBedrooms,
                 minSunHours: filters.minSunHours,
               })

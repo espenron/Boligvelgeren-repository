@@ -1,5 +1,5 @@
 import type { Facing, Outdoor, Room, Season, SunType, ViewType } from '../types/apartment'
-import type { FacingGroup, PriceRange } from '../types/filters'
+import type { FacingGroup } from '../types/filters'
 
 // Norwegian display text for values in the code. All UI text for enums lives here.
 
@@ -45,13 +45,6 @@ export const seasonLabels: Record<Season, string> = {
   summer: 'Sommer',
   autumn: 'Høst',
   winter: 'Vinter',
-}
-
-export const priceRangeLabels: Record<PriceRange, string> = {
-  under4500k: 'Under 4,5 mill.',
-  from4500kTo6000k: '4,5–6 mill.',
-  from6000kTo7500k: '6–7,5 mill.',
-  over7500k: 'Over 7,5 mill.',
 }
 
 export const facingGroupLabels: Record<FacingGroup, string> = {
