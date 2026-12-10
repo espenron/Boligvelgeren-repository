@@ -10,6 +10,8 @@ export interface SolarSite {
   timeZone: string // IANA zone, e.g. "Europe/Oslo"
 }
 
+export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12
+
 export interface LocalDate {
   year: number
   month: number // 1–12
