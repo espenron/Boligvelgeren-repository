@@ -1,16 +1,19 @@
-import { areaOptions, bathroomOptions, floorOptions } from '../../data/filter-options'
+import { bathroomOptions, floorOptions } from '../../data/filter-options'
 import { toggleInList } from '../../lib/filter'
+import { formatArea, formatRange } from '../../lib/format'
 import { facingGroupLabels, outdoorLabels, viewTypeLabels } from '../../lib/labels'
 import type { Outdoor, ViewType } from '../../types/apartment'
 import type { FacingGroup, Filters } from '../../types/filters'
 import { FoldingGroup } from '../ui/folding-group'
 import { FilterChoices } from './filter-choices'
+import { RangeInput } from './range-input'
 import styles from './more-filters.module.css'
 
 interface MoreFiltersProps {
   filters: Filters
   onChange: (filters: Filters) => void
   countWith: (change: Partial<Filters>) => number
+  areaSpan: { lowest: number; highest: number }
 }
 
 const views = Object.keys(viewTypeLabels) as ViewType[]
@@ -22,19 +25,17 @@ function listSummary(labels: string[]): string {
 }
 
 // The filters fewer people use, in folding groups (Areal, Etasje, Utsikt, Uteplass, Bad, Stue mot).
-export function MoreFilters({ filters, onChange, countWith }: MoreFiltersProps) {
+export function MoreFilters({ filters, onChange, countWith, areaSpan }: MoreFiltersProps) {
   return (
     <div className={styles.groups}>
-      <FoldingGroup title="Areal" summary={filters.minAreaM2 > 0 ? `${filters.minAreaM2}+ m²` : 'Alle'}>
-        <FilterChoices<number>
+      <FoldingGroup title="Areal" summary={formatRange(filters.areaM2.min, filters.areaM2.max, formatArea)}>
+        <RangeInput
           label="Areal"
-          choices={[0, ...areaOptions].map((m2) => ({
-            value: m2,
-            label: m2 === 0 ? 'Alle' : `${m2}+ m²`,
-            count: countWith({ minAreaM2: m2 }),
-          }))}
-          isSelected={(m2) => filters.minAreaM2 === m2}
-          onPick={(m2) => onChange({ ...filters, minAreaM2: m2 })}
+          unit="m²"
+          value={filters.areaM2}
+          onChange={(areaM2) => onChange({ ...filters, areaM2 })}
+          lowest={areaSpan.lowest}
+          highest={areaSpan.highest}
         />
       </FoldingGroup>
 
