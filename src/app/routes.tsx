@@ -1,9 +1,7 @@
 import type { ReactElement } from 'react'
+import { Navigate } from 'react-router'
 import { ApartmentDetailScreen } from '../screens/apartment-detail-screen'
 import { ApartmentListScreen } from '../screens/apartment-list-screen'
-import { BuildingScreen } from '../screens/building-screen'
-import { FavoritesScreen } from '../screens/favorites-screen'
-import { FilterScreen } from '../screens/filter-screen'
 import { ProjectOverviewScreen } from '../screens/project-overview-screen'
 import { RankingScreen } from '../screens/ranking-screen'
 import { ReceiptScreen } from '../screens/receipt-screen'
@@ -15,16 +13,17 @@ interface AppRoute {
   element: ReactElement
 }
 
-// One line per screen, in the order of the user flow (see DESIGN.md).
+// One line per screen, in the order of the steps (see lib/steps.ts and DESIGN.md).
 export const routes: AppRoute[] = [
-  { path: '/', element: <ProjectOverviewScreen /> },
-  { path: '/bygget', element: <BuildingScreen /> },
-  { path: '/boliger', element: <ApartmentListScreen /> },
-  { path: '/boliger/filter', element: <FilterScreen /> },
-  { path: '/boliger/:apartmentId', element: <ApartmentDetailScreen /> },
-  { path: '/boliger/:apartmentId/sol', element: <SunScreen /> },
-  { path: '/favoritter', element: <FavoritesScreen /> },
-  { path: '/sammenlign', element: <RankingScreen /> },
-  { path: '/send', element: <SubmitScreen /> },
-  { path: '/kvittering', element: <ReceiptScreen /> },
+  { path: '/', element: <ProjectOverviewScreen /> }, // Start
+  { path: '/boliger', element: <ApartmentListScreen /> }, // 1 Utforsk
+  { path: '/boliger/:apartmentId', element: <ApartmentDetailScreen /> }, // side trip in Utforsk
+  { path: '/boliger/:apartmentId/sol', element: <SunScreen /> }, // side trip in Utforsk
+  { path: '/sammenlign', element: <RankingScreen /> }, // 2 Ranger
+  { path: '/send', element: <SubmitScreen /> }, // 3 Send
+  { path: '/kvittering', element: <ReceiptScreen /> }, // 4 Kvittering
+  // Old links from earlier test rounds go to Utforsk.
+  { path: '/bygget', element: <Navigate to="/boliger" replace /> },
+  { path: '/boliger/filter', element: <Navigate to="/boliger" replace /> },
+  { path: '/favoritter', element: <Navigate to="/boliger" replace /> },
 ]

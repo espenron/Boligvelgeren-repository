@@ -2,7 +2,7 @@
 
 Boligvelgeren hjelper boligkjøpere å finne, sammenligne og rangere nye leiligheter, med vekt på **hvor mye sol** hver bolig får. Dette er team Palladium sitt studentprosjekt i PRO203 Smidig prosjekt (Høyskolen Kristiania). Appen er kun frontend, og alle data er eksempeldata.
 
-**Testlenke til prototypen:** https://espenron.github.io/Boligvelgeren-repository/ (oppdateres automatisk etter hver merge til `main`). Lenken kan deles med testpersoner. Siden er merket som prototype og er skjult for søkemotorer (`noindex` og `robots.txt`), så den fremstår ikke som et ekte produkt.
+**Testlenke til prototypen:** https://espenron.github.io/Boligvelgeren-repository/ (oppdateres automatisk etter hver merge til `main`). Lenken kan deles med testpersoner. Siden viser eksempeldata, sier at den er en prototype der valget sendes, og er skjult for søkemotorer (`noindex` og `robots.txt`), så den fremstår ikke som et ekte produkt.
 
 ---
 
@@ -115,6 +115,6 @@ Endrer vi reglene, endrer vi bare AGENTS.md.
 ## 7. Avgrensning
 
 - Kun frontend. Ingen innlogging, database eller ekte soldata.
-- Dette er en prototype, ikke et ekte produkt. Behold prototype-merket og `noindex`, og ikke kjøp eller koble til eget domene.
+- Dette er en prototype, ikke et ekte produkt. Behold `noindex`, `robots.txt` og eksempeldata-tekstene, og ikke kjøp eller koble til eget domene.
 - Noen få boliger med troverdige, oppdiktede tall er nok.
 - All tekst i appen skal være på norsk.

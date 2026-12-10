@@ -1,4 +1,5 @@
 import type { Facing, Outdoor, Room, Season, SunType, ViewType } from '../types/apartment'
+import type { FacingGroup } from '../types/filters'
 
 // Norwegian display text for values in the code. All UI text for enums lives here.
 
@@ -44,4 +45,11 @@ export const seasonLabels: Record<Season, string> = {
   summer: 'Sommer',
   autumn: 'Høst',
   winter: 'Vinter',
+}
+
+export const facingGroupLabels: Record<FacingGroup, string> = {
+  south: 'Sør',
+  west: 'Vest',
+  east: 'Øst',
+  north: 'Nord',
 }

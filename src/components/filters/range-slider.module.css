@@ -1,0 +1,86 @@
+.slider {
+  padding: 0 var(--space-3); /* room for the handles at both ends */
+}
+
+/* One dot per apartment, sitting just above the line. */
+.dots {
+  position: relative;
+  height: 14px;
+  margin-bottom: var(--space-2);
+}
+
+.dot {
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.inside {
+  background: var(--color-primary);
+}
+
+.track {
+  position: relative;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.selected {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+/* Two native sliders on top of each other. Only the handles catch the finger. */
+.handle {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--space-3));
+  width: calc(100% + 2 * var(--space-3));
+  height: 44px;
+  margin: 0;
+  transform: translateY(-50%);
+  background: none;
+  appearance: none;
+  pointer-events: none;
+}
+
+.top {
+  z-index: 1;
+}
+
+.handle::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  cursor: grab;
+  appearance: none;
+  pointer-events: auto;
+}
+
+.handle::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.handle::-moz-range-track {
+  background: none;
+}
+
+.handle:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--color-primary-light);
+}

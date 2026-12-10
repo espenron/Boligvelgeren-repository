@@ -1,30 +1,25 @@
 import { useState, type ReactNode } from 'react'
-import { FavoritesContext, MAX_COMPARE, type FavoritesContextValue } from './favorites-context'
+import { FavoritesContext, MAX_FAVORITES, type FavoritesContextValue } from './favorites-context'
 
-// Favourites and ranking shared by all screens. Kept in memory only (resets on reload).
+// Favourites and their ranking, shared by all screens. Kept in memory only (resets on reload).
+// One list: the order of favoriteIds is the ranking, so there is no separate "choose to compare" step.
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favoriteIds, setFavoriteIds] = useState<string[]>([])
-  const [rankedIds, setRankedIds] = useState<string[]>([])
   const [submittedAt, setSubmittedAt] = useState<Date | null>(null)
 
   const value: FavoritesContextValue = {
     favoriteIds,
     isFavorite: (id) => favoriteIds.includes(id),
-    toggleFavorite: (id) => {
-      setFavoriteIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]))
-      setRankedIds((ids) => ids.filter((x) => x !== id))
-    },
-    rankedIds,
-    isRanked: (id) => rankedIds.includes(id),
-    toggleRanked: (id) =>
-      setRankedIds((ids) =>
-        ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_COMPARE ? [...ids, id] : ids,
+    canAddFavorite: favoriteIds.length < MAX_FAVORITES,
+    toggleFavorite: (id) =>
+      setFavoriteIds((ids) =>
+        ids.includes(id) ? ids.filter((x) => x !== id) : ids.length < MAX_FAVORITES ? [...ids, id] : ids,
       ),
-    moveRanked: (id, direction) =>
-      setRankedIds((ids) => {
+    rankedIds: favoriteIds,
+    moveRankedTo: (id, to) =>
+      setFavoriteIds((ids) => {
         const from = ids.indexOf(id)
-        const to = from + direction
-        if (from < 0 || to < 0 || to >= ids.length) return ids
+        if (from < 0 || to < 0 || to >= ids.length || to === from) return ids
         const next = [...ids]
         next.splice(from, 1)
         next.splice(to, 0, id)

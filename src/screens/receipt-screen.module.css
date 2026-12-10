@@ -1,17 +1,27 @@
 .screen {
-  display: grid;
   gap: var(--space-3);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title h1 {
+  margin: 0;
+  font-size: var(--font-size-lg);
 }
 
 .check {
   display: grid;
+  flex: none;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin-top: var(--space-4);
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-pill);
   background: var(--color-primary-light);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
 }
 
 .muted {
@@ -21,12 +31,4 @@
 .small {
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
-}
-
-.next {
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
 }

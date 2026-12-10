@@ -15,3 +15,8 @@
 .saved {
   color: var(--color-primary);
 }
+
+.heart:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

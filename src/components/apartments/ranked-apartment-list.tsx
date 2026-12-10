@@ -7,7 +7,7 @@ interface RankedApartmentListProps {
   apartments: Apartment[]
 }
 
-// The buyer's choices in order (Figma frames 09 and 10: "Din prioritering").
+// The buyer's choices in order (Figma frames 09 and 10: "Din prioritering"). Compact, so Send and Kvittering fit one screen.
 export function RankedApartmentList({ apartments }: RankedApartmentListProps) {
   return (
     <ol className={styles.list}>
@@ -16,13 +16,11 @@ export function RankedApartmentList({ apartments }: RankedApartmentListProps) {
           <span className={styles.place}>{index + 1}</span>
           <ApartmentPhoto apartment={apartment} size="thumb" />
           <div>
-            <strong className={styles.id}>{apartment.id}</strong>
-            <p className={styles.price}>{formatPrice(apartment.priceNok)}</p>
-            <p>
-              {apartment.bedrooms} soverom · {formatArea(apartment.areaM2)}
-            </p>
-            <p>
-              {apartment.floor}. etasje · {apartment.sunHoursDecember} t sol, des.
+            <strong>
+              {apartment.id} · {formatPrice(apartment.priceNok)}
+            </strong>
+            <p className={styles.facts}>
+              {apartment.bedrooms} soverom · {formatArea(apartment.areaM2)} · {apartment.floor}. etasje
             </p>
           </div>
         </li>
