@@ -2,30 +2,31 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { RoomModel } from '../components/sun/room-model'
 import { TimeControls } from '../components/sun/time-controls'
+import { YearOverview } from '../components/sun/year-overview'
 import { ChipGroup } from '../components/ui/chip-group'
 import { ActionFooter } from '../components/ui/action-footer'
 import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
 import { solarSite } from '../data/solar-site'
-import { facingLabels, outdoorLabels, roomLabels, seasonLabels } from '../lib/labels'
+import { facingLabels, outdoorLabels, roomLabels } from '../lib/labels'
 import { nearestFacing, sunPositionAt, type SunDay } from '../lib/solar-position'
 import {
   apartmentRooms,
   formatClock,
   formatDuration,
-  formatSeasonDate,
+  formatExampleDate,
   getSunDay,
   hasSunAt,
+  monthName,
   roomWindow,
   sunHours,
   sunRange,
+  yearlySunHours,
 } from '../lib/sun'
-import type { Apartment, Room, Season } from '../types/apartment'
-import type { RoomSunState } from '../types/sun'
+import type { Apartment, Room } from '../types/apartment'
+import type { Month, RoomSunState } from '../types/sun'
 import styles from './sun-screen.module.css'
 
-const seasons: Season[] = ['spring', 'summer', 'autumn', 'winter']
-const seasonIcons: Record<Season, string> = { spring: '🌱', summer: '☀', autumn: '🍂', winter: '❄' }
 const quickMinutes = [9, 12, 17, 20].map((hour) => ({ value: hour * 60, label: formatClock(hour * 60) }))
 const lastMinute = 23 * 60 + 55
 const playStepMinutes = 10
@@ -43,12 +44,12 @@ function sunEventsText(sunDay: SunDay): string {
   return `Soloppgang ${rise} · Solnedgang ${set}`
 }
 
-// Step 5 (Figma frame 06): "Følg solen hjem". Season, room and time of day.
-// PBI G1 experiment: sun position from SunCalc for an example location in Oslo.
+// Step 5 (Figma frame 06): "Følg solen hjem". Month, room and time of day.
+// Sun position from SunCalc for an example location in Oslo (PBI G1), per room through the year (PBI D2).
 export function SunScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
-  const [season, setSeason] = useState<Season>('summer')
+  const [month, setMonth] = useState<Month>(6)
   const [room, setRoom] = useState<Room>('livingRoom')
   const [minute, setMinute] = useState(17 * 60)
   const [playing, setPlaying] = useState(false)
@@ -67,18 +68,28 @@ export function SunScreen() {
     return <Link to="/boliger">Fant ikke boligen. Tilbake til lista</Link>
   }
 
-  const sunDay = getSunDay(season)
+  const sunDay = getSunDay(month)
   const sunPosition = sunPositionAt(sunDay.day, minute, solarSite)
   const rooms = apartmentRooms(apartment)
   const roomStates: RoomSunState[] = rooms.map((value) => ({
     room: value,
     label: roomName(apartment, value),
     facing: roomWindow(apartment, value),
-    sunny: hasSunAt(apartment, season, value, minute),
+    sunny: hasSunAt(apartment, month, value, minute),
   }))
   const choosableRooms = rooms.filter((value) => value !== 'bathroom')
   const selected = roomStates.find((item) => item.room === room) ?? roomStates[0]
   const time = formatClock(minute)
+
+  // Same bar scale for every room, so switching rooms compares fairly.
+  const yearByRoom = rooms.map((value) => yearlySunHours(apartment, value))
+  const maxHours = Math.max(...yearByRoom.flat().map((item) => item.hours))
+  const yearBars = yearlySunHours(apartment, selected.room).map((item) => ({
+    ...item,
+    shortLabel: monthName(item.month, 'short'),
+    longLabel: monthName(item.month),
+    valueLabel: formatDuration(item.hours),
+  }))
 
   function changeMinute(value: number) {
     setPlaying(false)
@@ -104,22 +115,15 @@ export function SunScreen() {
       <h1>
         Følg solen hjem <span className={styles.muted}>· {apartment.id}</span>
       </h1>
-      <ChipGroup
-        label="Årstid"
-        value={season}
-        onChange={setSeason}
-        options={seasons.map((value) => ({
-          value,
-          label: (
-            <>
-              <span aria-hidden="true">{seasonIcons[value]}</span>
-              {seasonLabels[value]}
-            </>
-          ),
-        }))}
+      <YearOverview
+        title={`Mulig direkte sol per måned · ${selected.label}`}
+        bars={yearBars}
+        maxHours={maxHours}
+        selectedMonth={month}
+        onSelect={setMonth}
       />
       <p className={styles.note}>
-        Eksempeldag: {formatSeasonDate(season)} · {sunEventsText(sunDay)}
+        Eksempeldag: {formatExampleDate(month)} · {sunEventsText(sunDay)}
       </p>
 
       <RoomModel
@@ -148,12 +152,12 @@ export function SunScreen() {
 
       <div className={styles.status} aria-live="polite">
         <strong>
-          {formatDuration(sunHours(apartment, season, selected.room))} mulig direkte sol · {selected.label},{' '}
-          {seasonLabels[season].toLowerCase()}
+          {formatDuration(sunHours(apartment, month, selected.room))} mulig direkte sol · {selected.label},{' '}
+          {monthName(month)}
         </strong>
         <p>
           {selected.facing ? `Vindu mot ${facingLabels[selected.facing]}. ` : ''}
-          {sunRange(apartment, season, selected.room)}
+          {sunRange(apartment, month, selected.room)}
         </p>
         <p>{nowText}</p>
         {sunPosition.altitude > 0 && (
