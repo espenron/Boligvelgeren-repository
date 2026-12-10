@@ -25,7 +25,7 @@ export function SubmitScreen() {
 
       <div className={styles.header}>
         <h2>Din prioritering</h2>
-        <Link to="/sammenlign">Endre</Link>
+        <Link to="/ranger">Endre</Link>
       </div>
       {ranked.length === 0 ? (
         <p className={styles.muted}>

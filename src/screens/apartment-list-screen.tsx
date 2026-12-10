@@ -94,12 +94,13 @@ export function ApartmentListScreen() {
         )}
       </div>
 
-      <FavoritesBar
+<FavoritesBar
         favoriteIds={favoriteIds}
+        compareCandidates={shown}
         max={MAX_FAVORITES}
         min={MIN_TO_RANK}
         nextLabel="Ranger"
-        nextTo="/sammenlign"
+        nextTo="/ranger"
       />
 
       <FilterSheet

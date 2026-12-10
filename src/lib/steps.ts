@@ -8,7 +8,7 @@ export interface FlowStep {
 export const flowSteps: FlowStep[] = [
   { label: 'Start', path: '/', numbered: false },
   { label: 'Utforsk', path: '/boliger', numbered: true },
-  { label: 'Ranger', path: '/sammenlign', numbered: true },
+  { label: 'Ranger', path: '/ranger', numbered: true },
   { label: 'Send', path: '/send', numbered: true },
   { label: 'Kvittering', path: '/kvittering', numbered: true },
 ]
