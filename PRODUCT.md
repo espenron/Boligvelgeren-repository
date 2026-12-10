@@ -26,7 +26,7 @@ Den som har vært **medlem i EIER lengst** (ansiennitet) får velge først, og f
 ## Det appen ikke skal gjøre
 
 - Ingen backend, innlogging, BankID, betaling eller ekte innsending. «Send valget» er bare en simulering.
-- Ikke et ekte produkt: prototype-merket skal alltid synes, og siden skal ikke kunne finnes i søk.
+- Ikke et ekte produkt: tall merkes som eksempeldata, kvitteringen sier at det er en prototype, og siden skal ikke kunne finnes i søk.
 - Ingen ekte soldata, ekte priser eller ekte personopplysninger. Alt er oppdiktet, men troverdig.
 - Ikke love noe på vegne av EIER (pris, tildeling, frister). Det er et studentprosjekt.
 - Ikke ta med retninger fra caset som vi har satt til senere (AI-assistent, 3D-modell, personlige anbefalinger) uten at produkteier har prioritert det i backloggen.

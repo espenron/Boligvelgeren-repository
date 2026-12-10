@@ -9,7 +9,7 @@ interface ApartmentCardProps {
   apartment: Apartment
 }
 
-// One row in the apartment list: photo, key figures and the heart. Compact, so 4–5 fit on one screen.
+// One row in the apartment list: photo, key figures and the heart. Big enough photo to see the living room; about 4 fit on one screen.
 // The whole row links to the apartment page; the heart is a separate button.
 export function ApartmentCard({ apartment }: ApartmentCardProps) {
   return (

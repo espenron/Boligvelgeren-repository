@@ -1,6 +1,5 @@
 import { HashRouter, Route, Routes } from 'react-router'
 import { TopBar } from '../components/layout/top-bar'
-import { PrototypeBadge } from '../components/ui/prototype-badge'
 import { StepIndicator } from '../components/ui/step-indicator'
 import { FavoritesProvider } from '../state/favorites-provider'
 import { SearchProvider } from '../state/search-provider'
@@ -17,7 +16,6 @@ export function App() {
           <div className={styles.phone}>
             <TopBar />
             <main className={styles.content}>
-              <PrototypeBadge />
               <StepIndicator />
               <Routes>
                 {routes.map((route) => (

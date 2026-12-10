@@ -12,14 +12,14 @@ const livingRoomByBuilding: Record<Building, string> = {
   C: apartmentC,
 }
 
-// Made-up illustrations of the other rooms, one per apartment, e.g. rooms/a-201-kitchen.svg.
-const roomIllustrations = import.meta.glob<string>('../../assets/images/rooms/*.svg', {
+// Made-up photos of the other rooms (AI-generated in Figma), one per apartment, e.g. rooms/a-201-kitchen.jpg.
+const roomIllustrations = import.meta.glob<string>('../../assets/images/rooms/*.jpg', {
   eager: true,
   import: 'default',
 })
 
 function getPhoto(apartment: Apartment, room: Room): string {
-  const key = `../../assets/images/rooms/${apartment.id.toLowerCase()}-${room}.svg`
+  const key = `../../assets/images/rooms/${apartment.id.toLowerCase()}-${room}.jpg`
   return roomIllustrations[key] ?? livingRoomByBuilding[apartment.building]
 }
 

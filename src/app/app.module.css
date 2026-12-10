@@ -1,13 +1,12 @@
-/* On a phone the app fills the screen. On a computer it is shown as a phone in the middle.
-   Top bar, prototype badge and step dots stay at the top; the "Neste" button stays at the bottom.
+/* On a phone the app fills the whole screen, without the phone frame. On a computer
+   (wide screen and a mouse) it is shown as a phone in the middle.
+   Top bar and step dots stay at the top; the "Neste" button stays at the bottom.
    Screens are made to fit without scrolling. They scroll only when the user opens more
    information (InfoPanel), and Utforsk scrolls just its apartment list. */
 .phone {
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  max-width: var(--screen-max-width);
-  margin: 0 auto;
   background: var(--color-background);
 }
 
@@ -32,10 +31,14 @@
   overflow-y: auto;
 }
 
-@media (min-width: 600px) {
+/* Computer only: touch devices (phones, also in landscape) always get the full screen.
+   The transform makes bottom sheets and dialogs (position: fixed) open inside the phone, not the browser window. */
+@media (min-width: 600px) and (pointer: fine) {
   .phone {
     height: 852px;
+    max-width: var(--screen-max-width);
     margin: var(--space-8) auto;
+    transform: translateZ(0);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-phone);
     overflow: hidden;

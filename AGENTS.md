@@ -10,7 +10,7 @@ Sju studenter i team Palladium bygger samme prototype, hver med sitt eget KI-ver
    _Fordi:_ dette er en klikkbar prototype for brukertester. En backend tar tid fra det vi skal teste, og ingen i teamet skal måtte drifte noe.
 2. **Bare eksempeldata** fra `src/data/`. Oppdiktede, men troverdige tall. Aldri ekte soldata eller ekte personopplysninger.
    _Fordi:_ vi kan ikke stå inne for ekte tall, og testpersonene skal ikke tro at dette er et ekte salg.
-3. **Prototype-merket, `noindex` i `index.html` og `public/robots.txt` skal bli værende.**
+3. **`noindex` i `index.html` og `public/robots.txt` skal bli værende**, og «eksempeldata»/«Dette er en prototype» skal stå der tall og innsending vises. Prototype-banneret øverst ble fjernet 10.12 etter ønske fra Espen.
    _Fordi:_ testlenken deles med testpersoner, men skal ikke kunne forveksles med et ekte produkt fra EIER.
 4. **Ingen nye npm-pakker** uten at teamet har avtalt det. Begrunn det i PR-en.
    _Fordi:_ sju KI-verktøy vil ellers hente sju ulike biblioteker for det samme, og koden blir umulig å følge.
@@ -65,7 +65,7 @@ Mangler et ord? Legg det til i tabellen i samme PR.
 src/
   main.tsx                 starter appen (ikke endre)
   app/
-    app.tsx                rammen: prototype-merke, toppfelt og skjermene
+    app.tsx                rammen: toppfelt, stegprikker og skjermene
     routes.tsx             én linje per skjerm (URL → skjerm)
   screens/                 én fil per skjerm i brukerflyten (se DESIGN.md)
   components/
