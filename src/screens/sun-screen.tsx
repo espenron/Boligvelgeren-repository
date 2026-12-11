@@ -65,7 +65,12 @@ export function SunScreen() {
   }, [isPlaying])
 
   if (!apartment) {
-    return <Link to="/boliger">Fant ikke boligen. Tilbake til lista</Link>
+    return (
+      <section>
+        <p>Fant ikke boligen.</p>
+        <Link to="/boliger">Tilbake til lista</Link>
+      </section>
+    )
   }
 
   const sunDay = getSunDay(month)

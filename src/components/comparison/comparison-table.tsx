@@ -32,7 +32,8 @@ const rows: Row[] = [
   { label: 'Bad', value: (a) => a.bathrooms, format: (a) => String(a.bathrooms), best: 'high' },
 ]
 
-// Figma frame 08: key numbers side by side. Green = best value, also when equal.
+// Figma frame 08: key numbers side by side. Green = best value, also when two share it.
+// No green when all are equal, since then none is better.
 export function ComparisonTable({ apartments }: ComparisonTableProps) {
   return (
     <table className={styles.table}>
@@ -48,11 +49,15 @@ export function ComparisonTable({ apartments }: ComparisonTableProps) {
         {rows.map((row) => {
           const values = apartments.map(row.value)
           const best = row.best === 'low' ? Math.min(...values) : Math.max(...values)
+          const allEqual = values.every((value) => value === best)
           return (
             <tr key={row.label}>
               <th scope="row">{row.label}</th>
               {apartments.map((apartment) => (
-                <td key={apartment.id} className={row.value(apartment) === best ? styles.best : undefined}>
+                <td
+                  key={apartment.id}
+                  className={!allEqual && row.value(apartment) === best ? styles.best : undefined}
+                >
                   {row.format(apartment)}
                 </td>
               ))}

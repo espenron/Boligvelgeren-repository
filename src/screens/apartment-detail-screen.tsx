@@ -9,6 +9,7 @@ import { getApartmentById } from '../data/apartments'
 import { areaInfo } from '../data/area'
 import { formatArea, formatPrice } from '../lib/format'
 import { facingLabels, outdoorLabels, roomLabels } from '../lib/labels'
+import { MAX_FAVORITES } from '../state/favorites-context'
 import { useFavorites } from '../state/use-favorites'
 import type { Room } from '../types/apartment'
 import styles from './apartment-detail-screen.module.css'
@@ -19,7 +20,7 @@ const photoRooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom']
 export function ApartmentDetailScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
-  const { isFavorite, toggleFavorite } = useFavorites()
+  const { isFavorite, toggleFavorite, canAddFavorite } = useFavorites()
   const [room, setRoom] = useState<Room>('livingRoom')
 
   if (!apartment) {
@@ -72,6 +73,12 @@ export function ApartmentDetailScreen() {
       <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
         {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
       </PrimaryButton>
+      {/* The button does nothing when the list is full, so say why. */}
+      {!isFavorite(apartment.id) && !canAddFavorite && (
+        <p className={styles.muted} role="status">
+          Du har valgt {MAX_FAVORITES} boliger. Fjern en av dem for å legge til denne.
+        </p>
+      )}
     </section>
   )
 }

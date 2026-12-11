@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Navigate } from 'react-router'
 import { RankedApartmentList } from '../components/apartments/ranked-apartment-list'
 import { ReceiptSentDialog } from '../components/receipt/receipt-sent-dialog'
 import { ActionFooter } from '../components/ui/action-footer'
@@ -16,6 +17,9 @@ export function ReceiptScreen() {
   const [dialogOpen, setDialogOpen] = useState(true)
   const ranked = rankedIds.map(getApartmentById).filter((a): a is Apartment => a !== undefined)
 
+  // Nothing sent yet (e.g. a shared link or a reload): go to Send instead of showing a false receipt.
+  if (!submittedAt) return <Navigate to="/send" replace />
+
   return (
     <section className={styles.screen}>
       <div className={styles.title}>
@@ -27,11 +31,9 @@ export function ReceiptScreen() {
       <p className={styles.muted}>
         Takk! Dine boligønsker i Solhagen er nå lagt inn i prioritert rekkefølge.
       </p>
-      {submittedAt && (
-        <p className={styles.small}>
-          Sendt {submittedAt.toLocaleString('nb-NO', { dateStyle: 'long', timeStyle: 'short' })}
-        </p>
-      )}
+      <p className={styles.small}>
+        Sendt {submittedAt.toLocaleString('nb-NO', { dateStyle: 'long', timeStyle: 'short' })}
+      </p>
 
       {ranked.length > 0 && <RankedApartmentList apartments={ranked} />}
 

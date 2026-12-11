@@ -58,6 +58,10 @@
   border-radius: var(--radius-lg);
   background: var(--color-background);
   font-size: var(--font-size-sm);
+  /* Short phone screens: scroll inside the panel instead of cutting off the top.
+     360px is about the top bar, step dots and the fixed footer; 480px fits the phone frame on a computer. */
+  max-height: min(calc(100dvh - 360px), 480px);
+  overflow-y: auto;
 }
 
 .down {

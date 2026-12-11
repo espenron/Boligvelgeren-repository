@@ -18,6 +18,10 @@
   background: var(--color-background);
 }
 
+.sheet:focus {
+  outline: none;
+}
+
 .header {
   display: flex;
   align-items: center;
