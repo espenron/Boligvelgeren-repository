@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { InfoPanel } from '../components/ui/info-panel'
+import { apartmentVisuals } from '../data/apartment-visuals'
 import { Link, useParams } from 'react-router'
 import { ApartmentInfo } from '../components/apartments/apartment-info'
 import { ApartmentPhoto } from '../components/apartments/apartment-photo'
@@ -66,6 +68,13 @@ export function ApartmentDetailScreen() {
           </div>
         ))}
       </dl>
+      <InfoPanel label="Om bildene og utsikten" variant="link">
+        <p>{apartmentVisuals[apartment.id]?.view}</p>
+        <p>
+          Bildene er illustrasjoner. Kjøkken, soverom og bad er felles for boligtypen. Plantegningene har
+          antatt romplassering. Retningene kan avvike fra eksempeldataene.
+        </p>
+      </InfoPanel>
       <p className={styles.muted}>Sol og energi er eksempeldata.</p>
       <ApartmentInfo summary={apartment.summary} area={areaInfo} />
       <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
