@@ -1,12 +1,11 @@
 .screen {
   gap: var(--space-2);
+  padding-bottom: var(--space-4);
 }
 
-/* The photo shrinks to make room, so the page fits one screen. */
-.screen > img:first-child {
-  flex: 1 1 240px;
-  min-height: 120px;
-  max-height: 240px;
+/* The page scrolls, so the photo, boxes and buttons keep their full size instead of shrinking. */
+.screen > * {
+  flex-shrink: 0;
 }
 
 .screen h1 {
