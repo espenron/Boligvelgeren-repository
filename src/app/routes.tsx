@@ -27,4 +27,5 @@ export const routes: AppRoute[] = [
   { path: '/bygget', element: <Navigate to="/boliger" replace /> },
   { path: '/boliger/filter', element: <Navigate to="/boliger" replace /> },
   { path: '/favoritter', element: <Navigate to="/boliger" replace /> },
+  { path: '*', element: <Navigate to="/" replace /> }, // unknown links go to Start
 ]

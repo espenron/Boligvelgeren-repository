@@ -9,13 +9,11 @@ export function StepIndicator() {
   const { pathname } = useLocation()
   const { submittedAt } = useFavorites()
   const current = getCurrentStep(pathname)
-  let number = 0
-
   return (
     <nav aria-label="Steg i boligvalget">
       <ol className={styles.steps}>
         {flowSteps.map((step, index) => {
-          if (step.numbered) number += 1
+          const number = flowSteps.slice(0, index + 1).filter((item) => item.numbered).length
           const state = index < current ? 'done' : index === current ? 'current' : 'todo'
           const content = (
             <>
