@@ -35,8 +35,7 @@ export function FavoritesBar({
     .map((id) => allApartments.find((a) => a.id === id))
     .filter((a): a is Apartment => a !== undefined)
 
-  const toCompare =
-    favoriteApartments.length >= 2 ? favoriteApartments : compareCandidates.slice(0, max)
+  const toCompare = favoriteApartments.length >= 2 ? favoriteApartments : compareCandidates.slice(0, max)
   const canCompare = toCompare.length >= 2
   const isComparingFavorites = favoriteApartments.length >= 2
 
@@ -50,9 +49,7 @@ export function FavoritesBar({
               : 'Sammenligner første boliger i lista før du velger favoritter. Grønt = best.'}
           </p>
           <ComparisonTable apartments={toCompare} />
-          <p className={styles.help}>
-            Soltimer gjelder stua. Sol, pris, bad og energimerke er eksempeldata.
-          </p>
+          <p className={styles.help}>Soltimer gjelder stua. Sol, pris, bad og energimerke er eksempeldata.</p>
         </InfoPanel>
       )}
       <div className={styles.row}>

@@ -100,7 +100,7 @@ export function ApartmentListScreen() {
         )}
       </div>
 
-<FavoritesBar
+      <FavoritesBar
         favoriteIds={favoriteIds}
         compareCandidates={shown}
         max={MAX_FAVORITES}

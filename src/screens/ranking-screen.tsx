@@ -40,9 +40,7 @@ export function RankingScreen() {
           Se det som en kø
         </button>
       </AllocationSummary>
-      <p className={styles.small}>
-        Dra i ⠿ for å endre rekkefølgen. Nr. 1 er den du helst vil ha.
-      </p>
+      <p className={styles.small}>Dra i ⠿ for å endre rekkefølgen. Nr. 1 er den du helst vil ha.</p>
       <RankingList apartments={ranked} onMoveTo={moveRankedTo} onRemove={toggleFavorite} />
       {ranked.length < MAX_FAVORITES && (
         <Link to="/boliger" className={styles.addLink}>
