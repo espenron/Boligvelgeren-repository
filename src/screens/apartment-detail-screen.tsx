@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ActionFooter } from '../components/ui/action-footer'
 import { Link, useParams } from 'react-router'
 import { ApartmentInfo } from '../components/apartments/apartment-info'
 import { ApartmentPhoto } from '../components/apartments/apartment-photo'
@@ -68,10 +69,12 @@ export function ApartmentDetailScreen() {
       </dl>
       <p className={styles.muted}>Sol og energi er eksempeldata.</p>
       <ApartmentInfo summary={apartment.summary} area={areaInfo} />
-      <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
-      <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
-        {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
-      </PrimaryButton>
+      <ActionFooter>
+        <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
+        <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
+          {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
+        </PrimaryButton>
+      </ActionFooter>
     </section>
   )
 }

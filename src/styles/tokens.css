@@ -1,19 +1,21 @@
-/* Design tokens from the Figma sketch (see DESIGN.md).
+/* Design tokens from the EIER colour guide and Figma layout (see DESIGN.md).
    The ONLY place colours, spacing, font sizes and radii are defined. Components use var(--...).
    Need a new value? Add it here and in DESIGN.md in the same PR. */
 :root {
-  /* Colours (Figma variable name in brackets) */
-  --color-primary: #5041a1; /* primary */
+  /* EIER brand colours; semantic sun, comparison and warning colours stay distinct. */
+  --color-primary: #5041a1; /* dark purple: accessible with white text */
+  --color-accent: #7075dd; /* purple: decorative accents */
   --color-primary-light: #eff0ff; /* active */
   --color-on-primary: #ffffff;
   --color-text: #1a1a1a; /* ink */
   --color-text-muted: #6b6b73; /* muted */
   --color-background: #ffffff; /* white */
-  --color-surface: #f6f6f8; /* surface */
+  --color-surface: #eff0ff; /* light lavender: cards and content */
+  --color-hero: #ffe9e2; /* light peach: project introduction */
   --color-border: #dddee6; /* border */
   --color-sun: #ffe29a; /* sunlight: only for sun */
-  --color-brand-eier: #f26b1d; /* orange EIER line, read from screenshot */
-  --color-desktop-backdrop: #ececf1;
+  --color-brand-eier: #f13a15; /* EIER orange: brand accents */
+  --color-desktop-backdrop: var(--color-hero);
   --color-overlay: rgb(0 0 0 / 40%);
   --color-best: #2e7d4f; /* best value in the comparison table */
   --color-best-light: #e6f4ec;
@@ -31,7 +33,9 @@
   --space-8: 2rem; /* 32 */
 
   /* Typography */
-  --font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --line-height-body: 1.4;
+  --line-height-heading: 1.15;
   --font-size-xs: 0.75rem; /* 12 */
   --font-size-sm: 0.875rem; /* 14: help text */
   --font-size-md: 1rem; /* 16: body */
@@ -45,5 +49,8 @@
   --radius-phone: 40px;
   --button-height: 52px;
   --top-bar-height: 64px;
+  --brand-logo-width: 88px;
+  --brand-symbol-width: 24px;
+  --brand-mascot-size: 32px;
   --screen-max-width: 430px;
 }

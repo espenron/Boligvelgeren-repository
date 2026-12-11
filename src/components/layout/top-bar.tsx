@@ -1,9 +1,10 @@
 import { useLocation, useNavigate } from 'react-router'
+import eierLogo from '../../assets/brand/eier-logo.svg'
+import eierHouse from '../../assets/brand/eier-house.svg'
 import { getBackFallback } from '../../lib/steps'
 import styles from './top-bar.module.css'
 
-// Top bar from the Figma sketch. The front page shows the app name, other screens a back arrow.
-// The orange line under the bar is EIER's brand colour.
+// Original EIER wordmark on Start; the house symbol identifies the remaining screens.
 export function TopBar() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -21,8 +22,13 @@ export function TopBar() {
   if (isFrontPage) {
     return (
       <header className={`${styles.bar} ${styles.front}`}>
-        <span className={styles.appName}>Boligvelgeren</span>
-        <span className={styles.project}>SOLHAGEN</span>
+        <span className={styles.brand}>
+          <img className={styles.logo} src={eierLogo} alt="EIER" width="120" height="31" />
+        </span>
+        <span className={styles.context}>
+          <span className={styles.appName}>Boligvelgeren</span>
+          <span className={styles.project}>Solhagen</span>
+        </span>
       </header>
     )
   }
@@ -33,7 +39,9 @@ export function TopBar() {
         ←
       </button>
       <span className={styles.title}>Solhagen</span>
-      <span />
+      <span className={styles.symbol}>
+        <img src={eierHouse} alt="EIER" width="42" height="31" />
+      </span>
     </header>
   )
 }

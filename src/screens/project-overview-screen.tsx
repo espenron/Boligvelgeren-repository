@@ -1,4 +1,5 @@
 import projectPhoto from '../assets/images/project.jpg'
+import eierPig from '../assets/brand/eier-pig.svg'
 import { AllocationSummary } from '../components/allocation/allocation-summary'
 import { ActionFooter } from '../components/ui/action-footer'
 import { DeadlineNotice } from '../components/ui/deadline-notice'
@@ -31,7 +32,10 @@ export function ProjectOverviewScreen() {
         <img src={projectPhoto} alt="Illustrasjon av Solhagen" />
         <span className={styles.status}>Salget er i gang</span>
       </div>
-      <h1>Solhagen</h1>
+      <div className={styles.intro}>
+        <h1>Solhagen</h1>
+        <img className={styles.mascot} src={eierPig} alt="" width="32" height="32" />
+      </div>
       <dl className={styles.facts}>
         <div>
           <dt>{apartments.length} boliger</dt>

@@ -1,0 +1,14 @@
+EIER brand assets — retrieved 10 December 2026
+
+eier-logo.svg: https://eierbolig.no/forside/svg/eiersvg.svg
+eier-house.svg: original house outline and inset paths extracted from eier-logo.svg; geometry unchanged.
+eier-pig.svg: https://eierbolig.no/forside/svg/pig.svg
+
+Plus Jakarta Sans (Tokotype), variable normal font 200–800:
+https://eierbolig.no/_next/static/media/636a5ac981f94f8b-s.p.woff2 (Latin)
+https://eierbolig.no/_next/static/media/9e7b0a821b9dfcb4-s.woff2 (Latin Extended)
+License: SIL Open Font License 1.1; copy at ../fonts/ofl.txt.
+https://github.com/google/fonts/blob/main/ofl/plusjakartasans/OFL.txt
+
+Original EIER artwork is included for the team's clearly marked student prototype.
+The font license applies to the font, not to the EIER artwork.
