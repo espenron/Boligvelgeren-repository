@@ -28,25 +28,26 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-3);
   margin: var(--space-4) 0 0;
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-border);
 }
 
+/* Bold title with a muted description under it, e.g. «Kollektiv» / «3 min gange …». */
 .row {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  font-size: var(--font-size-sm);
+  display: grid;
+  gap: 2px;
 }
 
 .label {
-  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--color-text);
 }
 
 .value {
-  color: var(--color-text);
   margin: 0;
-  text-align: right;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
 }

@@ -69,7 +69,7 @@ export function ApartmentDetailScreen() {
       <p className={styles.muted}>Sol og energi er eksempeldata.</p>
       <ApartmentInfo summary={apartment.summary} area={areaInfo} />
       <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
-      <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>
+      <PrimaryButton compact onClick={() => toggleFavorite(apartment.id)}>
         {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
       </PrimaryButton>
     </section>

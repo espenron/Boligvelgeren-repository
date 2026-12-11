@@ -7,19 +7,21 @@ interface PrimaryButtonProps {
   to?: string // renders a link when set
   onClick?: () => void
   disabled?: boolean
+  compact?: boolean // lower button with smaller text, for secondary actions on a page
 }
 
 // Full-width purple main button from the Figma sketch.
-export function PrimaryButton({ children, to, onClick, disabled }: PrimaryButtonProps) {
+export function PrimaryButton({ children, to, onClick, disabled, compact = false }: PrimaryButtonProps) {
+  const className = compact ? `${styles.button} ${styles.compact}` : styles.button
   if (to && !disabled) {
     return (
-      <Link to={to} className={styles.button}>
+      <Link to={to} className={className}>
         {children}
       </Link>
     )
   }
   return (
-    <button type="button" className={styles.button} onClick={onClick} disabled={disabled}>
+    <button type="button" className={className} onClick={onClick} disabled={disabled}>
       {children}
     </button>
   )

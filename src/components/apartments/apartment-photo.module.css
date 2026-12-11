@@ -9,8 +9,9 @@
 }
 
 .large {
-  height: 240px;
-  border-radius: var(--radius-lg);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
 }
 
 .thumb {
