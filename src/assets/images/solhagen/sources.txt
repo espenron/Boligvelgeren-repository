@@ -1,0 +1,14 @@
+Illustrasjoner levert av Adrian for lokal C6-test, 10. desember 2026.
+
+Kilder:
+- Solhagen_boligoversikt.docx: 10 stuebilder og 9 rombilder.
+- Solhagen_reviderte_plantegninger.docx: 10 plantegninger.
+- Solhagen_utsikt_fra_vinduene.docx: beskrivelser; samme bildefiler som over.
+
+Originalbildene er hentet uendret fra dokumentenes word/media-mapper.
+Filnavnet angir bolig-ID eller boligtype (2-, 3- eller 4-roms).
+Kjøkken, soverom og bad er felles illustrasjoner for boligtypen.
+Rom utenfor stuebildet har en antatt plassering i plantegningen.
+Retningene i dokumentene er ikke avstemt med solmodellens eksempeldata.
+
+Plantegningene er senere erstattet med de ti ferdige PNG-tegningene i godkjent prospektstil, levert av Adrian.

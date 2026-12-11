@@ -61,3 +61,7 @@ På datamaskin vises appen som en telefon midt på skjermen, på grå bakgrunn (
 - ❌ En glidebryter som eneste måte å velge klokkeslett på → ✅ glidebryter **og** faste knapper (09.00 / 12.00 / 17.00 / 20.00). Testpersonene slet med glidebryteren på mobil
 - ❌ Bunnavigasjon eller lenker som hopper fram i flyten → ✅ stegprikkene og «Neste»-knappen
 - ❌ Ekte bilder fra nettet eller av ekte personer → ✅ genererte eksempelbilder uten personer, merket som eksempeldata
+
+## B4: Plantegninger og galleri
+
+Ti PNG-plantegninger og illustrasjonsbilder fra Solhagen-dokumentene vises per bolig. Galleriet har fem bilder, piler, sveiping, fullskjerm og direkte tilgang til plantegningen. Tegninger vises hele. Hvite bildeknapper har 85 prosent dekkevne og sentrerte SVG-piler. Kjøkken, soverom og bad deles per boligtype. Romplassering er antatt.

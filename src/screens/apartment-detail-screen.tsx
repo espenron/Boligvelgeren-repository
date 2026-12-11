@@ -1,26 +1,27 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { ApartmentInfo } from '../components/apartments/apartment-info'
-import { ApartmentPhoto } from '../components/apartments/apartment-photo'
-import { ChipGroup } from '../components/ui/chip-group'
+import { ApartmentGallery } from '../components/apartments/apartment-gallery'
+import type { GalleryRoom } from '../lib/apartment-gallery'
 import { PrimaryButton } from '../components/ui/primary-button'
 import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
 import { areaInfo } from '../data/area'
 import { formatArea, formatPrice } from '../lib/format'
-import { facingLabels, outdoorLabels, roomLabels } from '../lib/labels'
+import { facingLabels, outdoorLabels } from '../lib/labels'
 import { useFavorites } from '../state/use-favorites'
-import type { Room } from '../types/apartment'
 import styles from './apartment-detail-screen.module.css'
-
-const photoRooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom']
 
 // Step 4 (Figma frame 05): the page for one apartment.
 export function ApartmentDetailScreen() {
   const { apartmentId = '' } = useParams()
   const apartment = getApartmentById(apartmentId)
   const { isFavorite, toggleFavorite } = useFavorites()
-  const [room, setRoom] = useState<Room>('livingRoom')
+  const [selection, setSelection] = useState<{ apartmentId: string; room: GalleryRoom }>({
+    apartmentId,
+    room: 'livingRoom',
+  })
+  const room = selection.apartmentId === apartmentId ? selection.room : 'livingRoom'
 
   if (!apartment) {
     return (
@@ -42,12 +43,11 @@ export function ApartmentDetailScreen() {
 
   return (
     <section className={styles.screen}>
-      <ApartmentPhoto apartment={apartment} room={room} size="large" />
-      <ChipGroup
-        label="Velg rom"
-        value={room}
-        onChange={setRoom}
-        options={photoRooms.map((value) => ({ value, label: roomLabels[value] }))}
+      <ApartmentGallery
+        key={apartment.id}
+        apartment={apartment}
+        room={room}
+        onChange={(nextRoom) => setSelection({ apartmentId, room: nextRoom })}
       />
       <h1>{apartment.id}</h1>
       <p>
@@ -66,7 +66,7 @@ export function ApartmentDetailScreen() {
           </div>
         ))}
       </dl>
-      <p className={styles.muted}>Sol og energi er eksempeldata.</p>
+      <p className={styles.muted}>Bilder, sol og energi er eksempeldata.</p>
       <ApartmentInfo summary={apartment.summary} area={areaInfo} />
       <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
       <PrimaryButton onClick={() => toggleFavorite(apartment.id)}>

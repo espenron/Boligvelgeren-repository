@@ -9,6 +9,7 @@
 }
 
 .large {
+  object-fit: contain;
   height: 240px;
   border-radius: var(--radius-lg);
 }

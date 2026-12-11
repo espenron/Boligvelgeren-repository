@@ -1,0 +1,38 @@
+import { useState } from 'react'
+import type { GalleryRoom } from '../../lib/apartment-gallery'
+import type { Apartment } from '../../types/apartment'
+import { GalleryStage } from './gallery-stage'
+import { ApartmentGalleryDialog } from './apartment-gallery-dialog'
+import styles from './apartment-gallery.module.css'
+
+interface ApartmentGalleryProps {
+  apartment: Apartment
+  room: GalleryRoom
+  onChange: (room: GalleryRoom) => void
+}
+
+export function ApartmentGallery({ apartment, room, onChange }: ApartmentGalleryProps) {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className={styles.gallery}>
+      <GalleryStage
+        apartment={apartment}
+        room={room}
+        onChange={onChange}
+        onActivate={() => setOpen(true)}
+        onShowPlan={() => {
+          onChange('floorPlan')
+          setOpen(true)
+        }}
+      />
+      {open && (
+        <ApartmentGalleryDialog
+          apartment={apartment}
+          room={room}
+          onChange={onChange}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </div>
+  )
+}

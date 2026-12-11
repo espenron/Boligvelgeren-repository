@@ -1,0 +1,5 @@
+.gallery {
+  flex: 1 1 var(--gallery-preview-height);
+  min-height: calc(var(--gallery-preview-height) - 3 * var(--space-8));
+  max-height: var(--gallery-preview-height);
+}
