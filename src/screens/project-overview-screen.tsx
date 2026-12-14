@@ -31,7 +31,9 @@ export function ProjectOverviewScreen() {
         <img src={projectPhoto} alt="Illustrasjon av Solhagen" />
         <span className={styles.status}>Salget er i gang</span>
       </div>
-      <h1>Solhagen</h1>
+      <div className={styles.intro}>
+        <h1>Solhagen</h1>
+      </div>
       <dl className={styles.facts}>
         <div>
           <dt>{apartments.length} boliger</dt>

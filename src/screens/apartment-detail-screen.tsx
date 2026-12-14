@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { InfoPanel } from '../components/ui/info-panel'
 import { apartmentVisuals } from '../data/apartment-visuals'
+import { ActionFooter } from '../components/ui/action-footer'
 import { Link, useParams } from 'react-router'
 import { ApartmentInfo } from '../components/apartments/apartment-info'
 import { ApartmentGallery } from '../components/apartments/apartment-gallery'
@@ -78,16 +79,18 @@ export function ApartmentDetailScreen() {
       </InfoPanel>
       <p className={styles.muted}>Bilder, sol og energi er eksempeldata.</p>
       <ApartmentInfo summary={apartment.summary} area={areaInfo} />
-      <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
-      <PrimaryButton compact onClick={() => toggleFavorite(apartment.id)}>
-        {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
-      </PrimaryButton>
-      {/* The button does nothing when the list is full, so say why. */}
-      {!isFavorite(apartment.id) && !canAddFavorite && (
-        <p className={styles.muted} role="status">
-          Du har valgt {MAX_FAVORITES} boliger. Fjern en av dem for å legge til denne.
-        </p>
-      )}
+      <ActionFooter>
+        <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
+        <PrimaryButton compact onClick={() => toggleFavorite(apartment.id)}>
+          {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
+        </PrimaryButton>
+        {/* The button does nothing when the list is full, so say why. */}
+        {!isFavorite(apartment.id) && !canAddFavorite && (
+          <p className={styles.muted} role="status">
+            Du har valgt {MAX_FAVORITES} boliger. Fjern en av dem for å legge til denne.
+          </p>
+        )}
+      </ActionFooter>
     </section>
   )
 }
