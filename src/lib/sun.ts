@@ -43,7 +43,7 @@ function lightScore(position: SunPosition, direction: number) {
 
 const thresholdCache = new Map<string, number>()
 
-// Use the listing's living room hours as anchors. Keep the strongest five-minute
+// Use the listing's living room hours as anchors. Keep the strongest one-minute
 // samples and apply the same cutoff to all orientations in this apartment.
 function lightThreshold(apartment: Apartment, month: Month) {
   const key = `${apartment.id}:${month}`
@@ -94,7 +94,7 @@ export function formatClock(minute: number): string {
   const rounded = Math.round(minute) % (24 * 60)
   const hours = Math.floor(rounded / 60)
   const minutes = rounded % 60
-  return `${String(hours).padStart(2, '0')}.${String(minutes).padStart(2, '0')}`
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
 }
 
 export function formatDuration(hours: number): string {

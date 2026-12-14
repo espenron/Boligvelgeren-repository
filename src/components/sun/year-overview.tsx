@@ -25,11 +25,7 @@ export function YearOverview({ title, bars, maxHours, selectedMonth, onSelect }:
     <div className={styles.card}>
       <div className={styles.header}>
         <strong>{title}</strong>
-        {selected && (
-          <span className={styles.value}>
-            {selected.longLabel}: {selected.valueLabel}
-          </span>
-        )}
+        {selected && <span className={styles.value}>{selected.valueLabel} sol</span>}
       </div>
       <div className={styles.bars} role="radiogroup" aria-label="Velg måned">
         {bars.map((bar) => {
@@ -46,17 +42,13 @@ export function YearOverview({ title, bars, maxHours, selectedMonth, onSelect }:
               onClick={() => onSelect(bar.month)}
             >
               <span className={styles.track}>
-                <span
-                  className={bar.hours > 0 ? styles.bar : styles.empty}
-                  style={{ height: `${height}%` }}
-                />
+                <span className={styles.bar} style={{ height: `${height}%` }} />
               </span>
-              <span className={styles.label}>{bar.shortLabel}</span>
+              <span>{bar.shortLabel}</span>
             </button>
           )
         })}
       </div>
-      <p className={styles.hint}>Velg måned for å se soltid den 21.</p>
     </div>
   )
 }

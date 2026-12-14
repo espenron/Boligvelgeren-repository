@@ -1,9 +1,29 @@
 .explorer {
   display: grid;
+  width: min(100%, 1152px);
+  margin-inline: auto;
   align-items: center;
   gap: var(--space-3);
   color: var(--color-text);
   background: var(--color-background);
+}
+
+.explorer :focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.explorer input[type='range']:focus-visible {
+  outline-offset: -2px;
+  outline-width: 2px;
+}
+
+.panel {
+  display: contents;
+}
+
+.heading {
+  order: -1;
 }
 
 .plan,
@@ -11,6 +31,10 @@
   min-width: 0;
   display: grid;
   gap: var(--space-1);
+}
+
+.controls {
+  gap: var(--space-3);
 }
 
 .heading,
@@ -32,7 +56,7 @@
   min-height: var(--gallery-control-size);
   max-width: 49%;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-primary);
+  border: 1px solid var(--color-border);
   padding: 0 var(--space-2);
   color: var(--color-primary);
   background: var(--color-background);
@@ -80,14 +104,12 @@
 }
 
 .status {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-primary-light);
   font-size: var(--font-size-sm);
 }
 
 .status p {
-  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
   margin-top: var(--space-1);
 }
 
@@ -102,26 +124,40 @@
   margin-top: var(--space-2);
 }
 
-@container (min-width: 760px) {
+@container (min-width: 680px) {
   .explorer {
-    grid-template-columns: minmax(0, 1fr) minmax(350px, 36%);
+    grid-template-columns: minmax(0, 1fr) clamp(348px, 38%, 432px);
+    gap: clamp(var(--space-6), 5cqi, 72px);
+  }
+
+  .panel {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-6);
+    padding-left: clamp(var(--space-4), 3cqi, 40px);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .plan {
+    gap: var(--space-3);
+  }
+
+  .legend {
+    justify-content: center;
     gap: var(--space-6);
   }
 
   .controls {
-    gap: var(--space-4);
+    gap: var(--space-5);
   }
 
   .legend,
   .events,
-  .note,
-  .status p {
+  .note {
     font-size: var(--font-size-sm);
   }
 
   .status {
-    min-height: calc(3 * var(--line-height-body) * var(--font-size-md));
-    padding: var(--space-4);
     font-size: var(--font-size-md);
   }
 }
