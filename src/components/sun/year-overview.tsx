@@ -56,7 +56,7 @@ export function YearOverview({ title, bars, maxHours, selectedMonth, onSelect }:
           )
         })}
       </div>
-      <p className={styles.hint}>Trykk på en måned. Eksempeldag den 21. i hver måned.</p>
+      <p className={styles.hint}>Velg måned for å se soltid den 21.</p>
     </div>
   )
 }

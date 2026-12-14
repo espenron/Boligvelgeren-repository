@@ -1,0 +1,127 @@
+.explorer {
+  display: grid;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+.plan,
+.controls {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.heading,
+.legend,
+.events {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.heading select {
+  min-height: var(--gallery-control-size);
+  max-width: 49%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-primary);
+  padding: 0 var(--space-2);
+  color: var(--color-primary);
+  background: var(--color-background);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compass {
+  display: flex;
+  align-items: center;
+}
+
+.compass svg {
+  margin-left: var(--space-2);
+  width: var(--space-5);
+  fill: var(--color-primary);
+}
+
+@media (max-width: 380px) {
+  .heading h2 {
+    font-size: var(--font-size-md);
+  }
+  .heading select {
+    font-size: var(--font-size-sm);
+    padding: 0 var(--space-1);
+  }
+}
+
+.legend,
+.events,
+.note {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  vertical-align: middle;
+  margin-right: var(--space-1);
+  background: var(--color-sun);
+  border-radius: var(--space-1);
+}
+
+.status {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  font-size: var(--font-size-sm);
+}
+
+.status p {
+  font-size: var(--font-size-xs);
+  margin-top: var(--space-1);
+}
+
+.note summary {
+  color: var(--color-primary);
+  cursor: pointer;
+  font-weight: 600;
+  padding: var(--space-1) 0;
+}
+
+.note p {
+  margin-top: var(--space-2);
+}
+
+@container (min-width: 760px) {
+  .explorer {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 36%);
+    gap: var(--space-6);
+  }
+
+  .controls {
+    gap: var(--space-4);
+  }
+
+  .legend,
+  .events,
+  .note,
+  .status p {
+    font-size: var(--font-size-sm);
+  }
+
+  .status {
+    min-height: calc(3 * var(--line-height-body) * var(--font-size-md));
+    padding: var(--space-4);
+    font-size: var(--font-size-md);
+  }
+}

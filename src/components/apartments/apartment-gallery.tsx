@@ -12,17 +12,18 @@ interface ApartmentGalleryProps {
 }
 
 export function ApartmentGallery({ apartment, room, onChange }: ApartmentGalleryProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<'photos' | 'sun' | null>(null)
   return (
     <div className={styles.gallery}>
       <GalleryStage
         apartment={apartment}
         room={room}
         onChange={onChange}
-        onActivate={() => setOpen(true)}
+        onActivate={() => setOpen('photos')}
+        onShowSun={() => setOpen('sun')}
         onShowPlan={() => {
           onChange('floorPlan')
-          setOpen(true)
+          setOpen('photos')
         }}
       />
       {open && (
@@ -30,7 +31,8 @@ export function ApartmentGallery({ apartment, room, onChange }: ApartmentGallery
           apartment={apartment}
           room={room}
           onChange={onChange}
-          onClose={() => setOpen(false)}
+          startWithSun={open === 'sun'}
+          onClose={() => setOpen(null)}
         />
       )}
     </div>

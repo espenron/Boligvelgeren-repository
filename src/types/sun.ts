@@ -1,8 +1,24 @@
-// Types for the astronomical sun model on the sun screen (PBI G1, local experiment).
-import type { Facing, Room } from './apartment'
+// Coordinates in the original 2400 × 1800 Solhagen floor plans.
+export interface PlanWindow {
+  side: 'top' | 'left' | 'right' | 'bottom'
+  wall: number
+  start: number
+  end: number
+}
 
-// Which way each room's window faces. A room that is missing has no window.
-export type RoomWindows = Partial<Record<Room, Facing>>
+export interface PlanRoom {
+  label: string
+  center: [x: number, y: number, vertical?: boolean] // printed label on the plan
+  outline: string
+  windows: PlanWindow[]
+  outdoor?: boolean
+}
+
+export interface FloorPlan {
+  bounds: [left: number, top: number, right: number, bottom: number]
+  interiorLeft?: number // when the terrace extends past the left wall
+  rooms: PlanRoom[]
+}
 
 export interface SolarSite {
   latitude: number
@@ -22,14 +38,6 @@ export interface LocalDate {
 export interface SunPosition {
   azimuth: number
   altitude: number
-}
-
-// One room in the room model: its name, window direction and sun right now.
-export interface RoomSunState {
-  room: Room
-  label: string
-  facing?: Facing // undefined = no window
-  sunny: boolean
 }
 
 // Minutes after local midnight. End is exclusive.

@@ -7,7 +7,6 @@ import { ApartmentInfo } from '../components/apartments/apartment-info'
 import { ApartmentGallery } from '../components/apartments/apartment-gallery'
 import type { GalleryRoom } from '../lib/apartment-gallery'
 import { PrimaryButton } from '../components/ui/primary-button'
-import { SecondaryButton } from '../components/ui/secondary-button'
 import { getApartmentById } from '../data/apartments'
 import { areaInfo } from '../data/area'
 import { formatArea, formatPrice } from '../lib/format'
@@ -80,7 +79,6 @@ export function ApartmentDetailScreen() {
       <p className={styles.muted}>Bilder, sol og energi er eksempeldata.</p>
       <ApartmentInfo summary={apartment.summary} area={areaInfo} />
       <ActionFooter>
-        <SecondaryButton to={`/boliger/${apartment.id}/sol`}>☀ Følg solen hjem</SecondaryButton>
         <PrimaryButton compact onClick={() => toggleFavorite(apartment.id)}>
           {isFavorite(apartment.id) ? 'Fjern favorittmerke' : 'Legg til i favoritter'}
         </PrimaryButton>

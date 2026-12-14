@@ -31,5 +31,18 @@
 
 .slider {
   width: 100%;
+  height: var(--space-6);
+  margin: 0;
+  cursor: pointer;
   accent-color: var(--color-primary);
+}
+
+@media (max-width: 359px) {
+  .header,
+  .play {
+    font-size: var(--font-size-xs);
+  }
+  .play {
+    padding: var(--space-1) var(--space-2);
+  }
 }
