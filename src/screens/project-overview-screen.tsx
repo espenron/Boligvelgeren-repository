@@ -20,7 +20,7 @@ const stepHelp: Record<string, string> = {
 }
 
 // Start (Figma frame 01): the project, the deadline, how the steps work and how allocation works.
-// Fits one screen: the photo shrinks to make room, and the details open on request.
+// The photo keeps its full size; the screen scrolls inside the phone if needed.
 export function ProjectOverviewScreen() {
   const lowestPrice = Math.min(...apartments.map((apartment) => apartment.priceNok))
   const areas = apartments.map((apartment) => apartment.areaM2)
