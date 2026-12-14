@@ -15,6 +15,7 @@ interface GalleryStageProps {
   onChange: (room: GalleryRoom) => void
   onActivate: () => void
   onShowPlan?: () => void
+  onShowSun?: () => void
   expanded?: boolean
   zoomed?: boolean
 }
@@ -25,6 +26,7 @@ export function GalleryStage({
   onChange,
   onActivate,
   onShowPlan,
+  onShowSun,
   expanded = false,
   zoomed = false,
 }: GalleryStageProps) {
@@ -158,18 +160,35 @@ export function GalleryStage({
         </>
       )}
       {onShowPlan && (
-        <button
-          type="button"
-          className={styles.planShortcut}
-          onClick={onShowPlan}
-          aria-label="Åpne plantegning"
-          aria-haspopup="dialog"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M8 8h8v8H8z" />
-          </svg>
-          Plantegning
-        </button>
+        <div className={styles.shortcuts}>
+          <button
+            type="button"
+            className={styles.planShortcut}
+            onClick={onShowPlan}
+            aria-label="Åpne plantegning"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6M8 8h8v8H8z" />
+            </svg>
+            Plantegning
+          </button>
+          {onShowSun && (
+            <button
+              type="button"
+              className={styles.planShortcut}
+              onClick={onShowSun}
+              aria-label="Sol – Følg solen hjem"
+              aria-haspopup="dialog"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
+              </svg>
+              Sol
+            </button>
+          )}
+        </div>
       )}
       <span className={styles.counter} aria-hidden="true">
         {galleryRooms.indexOf(room) + 1} / {galleryRooms.length}

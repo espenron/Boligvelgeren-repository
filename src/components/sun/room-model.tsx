@@ -1,160 +1,121 @@
+import { useId } from 'react'
+import { getApartmentImage } from '../../lib/apartment-images'
 import { facingLabels } from '../../lib/labels'
-import { layoutRooms, type PlanSize } from '../../lib/room-layout'
+import { planDirection, sunlightVector, windowEdge } from '../../lib/room-layout'
 import { nearestFacing } from '../../lib/solar-position'
-import type { Facing, Room } from '../../types/apartment'
-import type { RoomSunState, SunPosition } from '../../types/sun'
+import type { Apartment } from '../../types/apartment'
+import type { FloorPlan, PlanRoom, PlanWindow, SunPosition } from '../../types/sun'
 import styles from './room-model.module.css'
 
 interface RoomModelProps {
-  rooms: RoomSunState[]
-  selectedRoom: Room
-  sunPosition: SunPosition
-  sunPath: SunPosition[] // positions through the day, every few minutes
+  apartment: Apartment
+  plan: FloorPlan
+  selected?: PlanRoom
+  sun: SunPosition
+  lit: Set<PlanWindow>
 }
 
-// SVG coordinates: centre (0, 0), north up, east right.
-const horizonRadius = 106 // sun at the horizon
-const zenithRadius = 84 // sun straight overhead (never in Oslo)
-const planSize: PlanSize = { halfWidth: 58, halfHeight: 29, gap: 4, balconyDepth: 16 }
-const windowHalfLength = 7
-const compass = [
-  { label: 'N', azimuth: 0 },
-  { label: 'Ø', azimuth: 90 },
-  { label: 'S', azimuth: 180 },
-  { label: 'V', azimuth: 270 },
-]
-
-function polar(azimuth: number, radius: number): { x: number; y: number } {
-  const radians = (azimuth * Math.PI) / 180
-  return { x: Math.sin(radians) * radius, y: -Math.cos(radians) * radius }
-}
-
-// Higher sun = closer to the plan. Below the horizon it stays on the horizon ring.
-function sunPoint(position: SunPosition): { x: number; y: number } {
-  const altitude = Math.min(Math.max(position.altitude, 0), 90)
-  return polar(position.azimuth, horizonRadius - ((horizonRadius - zenithRadius) * altitude) / 90)
-}
-
-// Separate path segments for each stretch of the day the sun is above the horizon.
-function pathSegments(path: SunPosition[]): string[] {
-  const segments: string[] = []
-  let current: string[] = []
-  for (const position of path) {
-    if (position.altitude > 0) {
-      const { x, y } = sunPoint(position)
-      current.push(`${x.toFixed(1)},${y.toFixed(1)}`)
-    } else if (current.length > 0) {
-      segments.push(current.join(' '))
-      current = []
-    }
-  }
-  if (current.length > 0) segments.push(current.join(' '))
-  return segments
-}
-
-// Figma frame 06, extended: compass, the sun's computed position and path, and each room's window.
-// Illustration only, not the apartment's real floor plan.
-export function RoomModel({ rooms, selectedRoom, sunPosition, sunPath }: RoomModelProps) {
-  const sunUp = sunPosition.altitude > 0
-  const sun = sunPoint(sunPosition)
-  const windows: Partial<Record<Room, Facing>> = {}
-  for (const item of rooms) if (item.facing) windows[item.room] = item.facing
-  const placed = layoutRooms(
-    windows,
-    rooms.map((item) => item.room),
-    planSize,
+export function RoomModel({ apartment, plan, selected, sun, lit }: RoomModelProps) {
+  const id = useId()
+  const [left, top, right, bottom] = plan.bounds
+  const width = right - left
+  const height = bottom - top
+  const padding = 160
+  const viewBox = [left - padding, top - padding, width + 2 * padding, height + 2 * padding].join(' ')
+  const { dx, dy } = sunlightVector(apartment, plan, sun)
+  const direction = planDirection(apartment, sun)
+  // Keep the sun just outside the wall it faces, even on narrower plans.
+  const distance = Math.min(
+    (width / 2 + padding / 2) / Math.abs(direction.x),
+    (height / 2 + padding / 2) / Math.abs(direction.y),
   )
-  const stateOf = (room: Room) => rooms.find((item) => item.room === room)
-
-  const sunnyNames = rooms.filter((item) => item.sunny).map((item) => item.label.toLowerCase())
-  const description = sunUp
-    ? `Solen står i ${facingLabels[nearestFacing(sunPosition.azimuth)]}, ${Math.round(sunPosition.altitude)} grader over horisonten. ${
-        sunnyNames.length > 0 ? `Mulig direkte sol i ${sunnyNames.join(', ')}.` : 'Ingen rom har direkte sol.'
-      }`
-    : 'Solen er under horisonten.'
+  const x = left + width / 2 + distance * direction.x
+  const y = top + height / 2 + distance * direction.y
+  const description =
+    sun.altitude > 0 ? `Sol i ${facingLabels[nearestFacing(sun.azimuth)]}.` : 'Solen er under horisonten.'
 
   return (
     <div className={styles.card}>
-      <p className={styles.title}>Astronomisk beregning uten skygge</p>
-      <svg className={styles.model} viewBox="-125 -120 250 240" role="img" aria-label={description}>
-        <circle r={horizonRadius} className={styles.horizon} />
-        {pathSegments(sunPath).map((points) => (
-          <polyline key={points.slice(0, 20)} points={points} className={styles.path} />
-        ))}
-
-        {placed.map(({ room, box }) => {
-          const state = stateOf(room)
-          const classes = [
-            styles.room,
-            state?.sunny ? styles.sunny : '',
-            state?.facing ? '' : styles.windowless,
-            room === selectedRoom ? styles.selected : '',
-          ]
-          const centreX = box.x + box.width / 2
-          const centreY = box.y + box.height / 2
-          const upright = box.height > box.width
+      <svg
+        className={styles.model}
+        viewBox={viewBox}
+        role="img"
+        aria-label={`Plantegning for ${apartment.id}. ${description}`}
+      >
+        <clipPath id={`${id}-plan`}>
+          <rect x={left} y={top} width={width} height={height} />
+        </clipPath>
+        <image
+          href={getApartmentImage(apartment, 'floorPlan')}
+          width="2400"
+          height="1800"
+          clipPath={`url(#${id}-plan)`}
+        />
+        <rect
+          x={left - 80}
+          y={top - 80}
+          width={width + 160}
+          height={height + 160}
+          rx="80"
+          className={styles.track}
+        />
+        {plan.rooms.map((room, index) => {
+          const muted = selected && room !== selected
+          const [centerX, centerY, vertical] = room.center
+          const coverWidth = vertical ? 104 : room.label.length * 28
+          const openings = room.windows.filter((opening) => lit.has(opening))
+          const clip = `${id}-room-${index}`
           return (
-            <g key={room}>
+            <g key={room.label}>
+              <clipPath id={clip}>
+                <path d={room.outline} />
+              </clipPath>
+              {/* Cover the small print before projecting the light and drawing larger labels. */}
               <rect
-                x={box.x}
-                y={box.y}
-                width={box.width}
-                height={box.height}
-                rx={3}
-                className={classes.join(' ')}
+                className={styles.labelBase}
+                x={centerX - coverWidth / 2}
+                y={centerY - 26}
+                width={coverWidth}
+                height={52}
               />
+              {openings.length > 0 && (
+                <g clipPath={`url(#${clip})`} className={styles.light}>
+                  <path d={room.outline} fillOpacity={room.outdoor ? 0.9 : 0.34} />
+                  {!room.outdoor &&
+                    openings.map((opening) => {
+                      const { x1, y1, x2, y2 } = windowEdge(opening)
+                      return (
+                        <path
+                          key={opening.start}
+                          d={`M${x1} ${y1} L${x2} ${y2} l${dx} ${dy} L${x1 + dx} ${y1 + dy} Z`}
+                        />
+                      )
+                    })}
+                </g>
+              )}
+              {selected && !muted && <path className={styles.selected} d={room.outline} />}
+              {!room.outdoor &&
+                openings.map((opening) => (
+                  <line key={opening.start} {...windowEdge(opening)} className={styles.litWindow} />
+                ))}
               <text
-                x={centreX}
-                y={centreY}
                 className={styles.roomLabel}
-                transform={upright ? `rotate(-90 ${centreX} ${centreY})` : undefined}
+                transform={`translate(${centerX} ${centerY}) rotate(${vertical ? -90 : 0}) scale(4)`}
               >
-                {state?.label}
+                {room.label}
               </text>
+              {muted && <path d={room.outline} className={styles.muted} />}
             </g>
           )
         })}
-
-        {sunUp &&
-          placed
-            .filter(({ room, window }) => window && stateOf(room)?.sunny)
-            .map(({ room, window }) => (
-              <line
-                key={`ray-${room}`}
-                x1={sun.x}
-                y1={sun.y}
-                x2={window?.x}
-                y2={window?.y}
-                className={styles.ray}
-              />
+        {sun.altitude > 0 && (
+          <g className={styles.sun} transform={`translate(${x} ${y})`}>
+            <circle r="37" />
+            {Array.from({ length: 8 }, (_, i) => (
+              <path key={i} transform={`rotate(${i * 45})`} d="M0 -54 V-68" />
             ))}
-
-        {placed.map(({ room, window }) => {
-          if (!window) return null
-          const ends = window.vertical
-            ? { x1: window.x, x2: window.x, y1: window.y - windowHalfLength, y2: window.y + windowHalfLength }
-            : { x1: window.x - windowHalfLength, x2: window.x + windowHalfLength, y1: window.y, y2: window.y }
-          return (
-            <g key={`window-${room}`}>
-              {room === selectedRoom && <line {...ends} className={styles.windowHalo} />}
-              <line {...ends} className={stateOf(room)?.sunny ? styles.windowSunny : styles.window} />
-            </g>
-          )
-        })}
-
-        {compass.map(({ label, azimuth }) => {
-          const { x, y } = polar(azimuth, horizonRadius)
-          return (
-            <g key={label}>
-              <circle cx={x} cy={y} r={8} className={styles.compassBack} />
-              <text x={x} y={y} className={styles.compassLabel}>
-                {label}
-              </text>
-            </g>
-          )
-        })}
-
-        <circle cx={sun.x} cy={sun.y} r={9} className={sunUp ? styles.sun : styles.sunBelow} />
+          </g>
+        )}
       </svg>
     </div>
   )

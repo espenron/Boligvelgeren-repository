@@ -1,119 +1,68 @@
 .card {
-  padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.title {
-  margin: 0;
-  font-weight: 600;
-  font-size: var(--font-size-sm);
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  background: var(--color-background);
+  border-radius: var(--radius-md);
 }
 
 .model {
-  display: block;
   width: 100%;
-  max-width: 300px;
-  margin: 0 auto;
+  display: block;
+  height: clamp(215px, 31dvh, 340px);
 }
 
-.horizon {
-  fill: none;
+.track {
   stroke: var(--color-border);
-  stroke-width: 1.5;
-}
-
-.path {
+  stroke-width: 5;
+  stroke-dasharray: 14 18;
   fill: none;
-  stroke: var(--color-brand-eier);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 3;
 }
 
-.ray {
-  stroke: var(--color-brand-eier);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  opacity: 0.7;
-}
-
-.room {
+.labelBase {
   fill: var(--color-background);
-  stroke: var(--color-border);
-  stroke-width: 1.5;
 }
 
-.sunny {
+.roomLabel {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: var(--color-text);
+}
+
+.sun {
+  stroke: var(--color-brand-eier);
+  stroke-width: 10;
+  stroke-linecap: round;
   fill: var(--color-sun);
 }
 
-.windowless {
-  stroke-dasharray: 3 2;
+.light {
+  fill: var(--color-sun);
+  mix-blend-mode: multiply;
+}
+
+.litWindow {
+  stroke: var(--color-brand-eier);
+  stroke-width: 13;
+}
+
+.muted {
+  fill: var(--color-background);
+  fill-opacity: 0.6;
 }
 
 .selected {
   stroke: var(--color-primary);
-  stroke-width: 2.5;
+  stroke-width: 12;
+  fill: none;
 }
 
-.roomLabel {
-  font-size: 10px;
-  font-weight: 600;
-  fill: var(--color-text);
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-.window,
-.windowSunny,
-.windowHalo {
-  stroke-linecap: round;
-}
-
-.window {
-  stroke: var(--color-text-muted);
-  stroke-width: 4;
-}
-
-.windowSunny {
-  stroke: var(--color-brand-eier);
-  stroke-width: 4;
-}
-
-.windowHalo {
-  stroke: var(--color-primary);
-  stroke-width: 8;
-}
-
-.compassBack {
-  fill: var(--color-surface);
-  stroke: var(--color-border);
-}
-
-.compassLabel {
-  font-size: 9px;
-  font-weight: 700;
-  fill: var(--color-text-muted);
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-
-.sun,
-.sunBelow {
-  transition:
-    cx 0.15s linear,
-    cy 0.15s linear;
-}
-
-.sun {
-  fill: var(--color-sun);
-  stroke: var(--color-brand-eier);
-  stroke-width: 2;
-}
-
-.sunBelow {
-  fill: var(--color-surface);
-  stroke: var(--color-text-muted);
-  stroke-width: 1.5;
-  stroke-dasharray: 2 2;
+@container (min-width: 760px) {
+  .model {
+    height: min(65dvh, 680px);
+    min-height: 360px;
+  }
 }

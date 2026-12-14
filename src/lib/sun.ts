@@ -1,19 +1,17 @@
-import { roomWindows } from '../data/room-windows'
+import { floorPlans } from '../data/room-windows'
 import { monthDates, months, solarSite } from '../data/solar-site'
-import type { Apartment, Facing, Room } from '../types/apartment'
-import type { Month, SunInterval } from '../types/sun'
+import type { Apartment } from '../types/apartment'
+import type { Month, PlanRoom, SunInterval, SunPosition } from '../types/sun'
+import { windowAzimuth } from './room-layout'
 import {
+  angleDifference,
   canSunReachWindow,
   computeSunDay,
-  facingAzimuth,
+  sampleStepMinutes,
   sunIntervals,
-  sunPositionAt,
   totalMinutes,
   type SunDay,
 } from './solar-position'
-
-// "Følg solen hjem": possible direct sun per room, from SunCalc and made-up window directions.
-// Only the sun screen uses this model. Other screens keep sunHoursJune/sunHoursDecember.
 
 const sunDayCache = new Map<Month, SunDay>()
 
@@ -27,44 +25,69 @@ export function getSunDay(month: Month): SunDay {
   return sunDay
 }
 
-// Rooms drawn for this apartment. Balcony only if it has one.
-export function apartmentRooms(apartment: Apartment): Room[] {
-  const rooms: Room[] = ['livingRoom', 'kitchen', 'bedroom', 'bathroom']
-  return apartment.outdoor === 'none' ? rooms : [...rooms, 'balcony']
+export function getSunPlan(apartment: Apartment) {
+  return floorPlans[apartment.id]
 }
 
-// Direction of the room's window, or undefined if it has none.
-export function roomWindow(apartment: Apartment, room: Room): Facing | undefined {
-  if (room === 'balcony' && apartment.outdoor === 'none') return undefined
-  const windows = roomWindows[apartment.id] ?? { livingRoom: apartment.facing }
-  return windows[room]
+export function sunAt(month: Month, minute: number) {
+  return getSunDay(month).samples[minute / sampleStepMinutes]
+}
+
+// Illustration only: favour higher sun and less oblique light through each window.
+function lightScore(position: SunPosition, direction: number) {
+  if (!canSunReachWindow(position, direction)) return 0
+  const radians = Math.PI / 180
+  const angle = angleDifference(position.azimuth, direction) * radians
+  return Math.sin(position.altitude * radians) * Math.cos(angle) ** 2
+}
+
+const thresholdCache = new Map<string, number>()
+
+// Use the listing's living room hours as anchors. Keep the strongest five-minute
+// samples and apply the same cutoff to all orientations in this apartment.
+function lightThreshold(apartment: Apartment, month: Month) {
+  const key = `${apartment.id}:${month}`
+  const cached = thresholdCache.get(key)
+  if (cached !== undefined) return cached
+
+  const summer = (1 + Math.cos(((month - 6) * Math.PI) / 6)) / 2
+  const hours = apartment.sunHoursDecember * (1 - summer) + apartment.sunHoursJune * summer
+  const count = Math.round((hours * 60) / sampleStepMinutes)
+  const living = getSunPlan(apartment).rooms[0]
+  const directions = living.windows.map((opening) => windowAzimuth(apartment, opening))
+  const scores = getSunDay(month)
+    .samples.map((position) => Math.max(...directions.map((direction) => lightScore(position, direction))))
+    .sort((a, b) => b - a)
+  const threshold = count === 0 ? Infinity : Math.max(Number.EPSILON, scores[count - 1])
+  thresholdCache.set(key, threshold)
+  return threshold
+}
+
+export function litWindows(apartment: Apartment, rooms: PlanRoom[], month: Month, position: SunPosition) {
+  const threshold = lightThreshold(apartment, month)
+  return new Set(
+    rooms
+      .flatMap((room) => room.windows)
+      .filter((opening) => lightScore(position, windowAzimuth(apartment, opening)) >= threshold),
+  )
 }
 
 const intervalCache = new Map<string, SunInterval[]>()
 
-export function roomSunIntervals(apartment: Apartment, month: Month, room: Room): SunInterval[] {
-  const facing = roomWindow(apartment, room)
-  if (!facing) return []
-  const key = `${month}:${facing}`
+// The same window directions are used for the floor plan, summary and yearly chart.
+export function roomSunIntervals(apartment: Apartment, month: Month, rooms: PlanRoom[]) {
+  const angles = rooms.flatMap((room) => room.windows.map((opening) => windowAzimuth(apartment, opening)))
+  const directions = [...new Set(angles)].sort((a, b) => a - b)
+  const key = `${apartment.id}:${month}:${directions.join(',')}`
   let intervals = intervalCache.get(key)
   if (!intervals) {
-    intervals = sunIntervals(getSunDay(month).samples, facingAzimuth[facing])
+    const threshold = lightThreshold(apartment, month)
+    intervals = sunIntervals(getSunDay(month).samples, (position) =>
+      directions.some((direction) => lightScore(position, direction) >= threshold),
+    )
     intervalCache.set(key, intervals)
   }
   return intervals
-}
-
-// Estimated hours of possible direct sun through the room's window (decimal, 5-minute steps).
-export function sunHours(apartment: Apartment, month: Month, room: Room = 'livingRoom'): number {
-  return totalMinutes(roomSunIntervals(apartment, month, room)) / 60
-}
-
-// Can the sun reach the room's window at this minute of the local day?
-export function hasSunAt(apartment: Apartment, month: Month, room: Room, minute: number): boolean {
-  const facing = roomWindow(apartment, room)
-  if (!facing) return false
-  const position = sunPositionAt(getSunDay(month).day, minute, solarSite)
-  return canSunReachWindow(position, facingAzimuth[facing])
 }
 
 export function formatClock(minute: number): string {
@@ -82,24 +105,18 @@ export function formatDuration(hours: number): string {
   return rest === 0 ? `${whole} t` : `${whole} t ${rest} min`
 }
 
-export function sunRange(apartment: Apartment, month: Month, room: Room): string {
-  if (!roomWindow(apartment, room)) return 'Ingen vindu, så ingen direkte sol'
-  const intervals = roomSunIntervals(apartment, month, room)
-  if (intervals.length === 0) return 'Ingen mulig direkte sol denne dagen'
-  const parts = intervals.map(
-    (interval) => `${formatClock(interval.startMinute)}–${formatClock(interval.endMinute)}`,
-  )
-  return `Mulig sol ca. kl. ${parts.join(' og ')}`
+export function sunRange(intervals: SunInterval[]): string {
+  if (intervals.length === 0) return 'Ingen direkte sol denne dagen'
+  return intervals
+    .map((interval) => `${formatClock(interval.startMinute)}–${formatClock(interval.endMinute)}`)
+    .join(' og ')
 }
 
-export interface MonthSun {
-  month: Month
-  hours: number
-}
-
-// Hours of possible direct sun through the room's window on each month's example day.
-export function yearlySunHours(apartment: Apartment, room: Room): MonthSun[] {
-  return months.map((month) => ({ month, hours: sunHours(apartment, month, room) }))
+export function yearlySunHours(apartment: Apartment, rooms: PlanRoom[]) {
+  return months.map((month) => ({
+    month,
+    hours: totalMinutes(roomSunIntervals(apartment, month, rooms)) / 60,
+  }))
 }
 
 export function monthName(month: Month, style: 'long' | 'short' = 'long'): string {
@@ -114,7 +131,6 @@ export function formatExampleDate(month: Month): string {
   return new Intl.DateTimeFormat('nb-NO', {
     day: 'numeric',
     month: 'long',
-    year: 'numeric',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year, month - 1, day)))
 }

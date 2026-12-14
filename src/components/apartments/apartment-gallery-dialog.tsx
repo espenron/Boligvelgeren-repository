@@ -6,6 +6,7 @@ import {
   type GalleryRoom,
 } from '../../lib/apartment-gallery'
 import type { Apartment } from '../../types/apartment'
+import { SunExplorer } from '../sun/sun-explorer'
 import { ApartmentPhoto } from './apartment-photo'
 import { GalleryStage } from './gallery-stage'
 import styles from './apartment-gallery-dialog.module.css'
@@ -13,16 +14,24 @@ import styles from './apartment-gallery-dialog.module.css'
 interface ApartmentGalleryDialogProps {
   apartment: Apartment
   room: GalleryRoom
+  startWithSun: boolean
   onChange: (room: GalleryRoom) => void
   onClose: () => void
 }
 
-export function ApartmentGalleryDialog({ apartment, room, onChange, onClose }: ApartmentGalleryDialogProps) {
+export function ApartmentGalleryDialog({
+  apartment,
+  room,
+  startWithSun,
+  onChange,
+  onClose,
+}: ApartmentGalleryDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const thumbnailsRef = useRef<HTMLElement>(null)
   const lastPhoto = useRef<GalleryRoom>(room === 'floorPlan' ? 'livingRoom' : room)
   const [zoomed, setZoomed] = useState(false)
+  const [showSun, setShowSun] = useState(startWithSun)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -42,9 +51,10 @@ export function ApartmentGalleryDialog({ apartment, room, onChange, onClose }: A
     thumbnailsRef.current
       ?.querySelector('[aria-current="true"]')
       ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [room])
+  }, [room, showSun])
 
   function selectRoom(next: GalleryRoom) {
+    setShowSun(false)
     setZoomed(false)
     if (next !== 'floorPlan') lastPhoto.current = next
     onChange(next)
@@ -53,7 +63,7 @@ export function ApartmentGalleryDialog({ apartment, room, onChange, onClose }: A
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={showSun ? `${styles.dialog} ${styles.sunMode}` : styles.dialog}
       aria-label={`Bildegalleri for ${apartment.id}`}
       onCancel={(event) => {
         event.preventDefault()
@@ -61,9 +71,11 @@ export function ApartmentGalleryDialog({ apartment, room, onChange, onClose }: A
       }}
       onKeyDown={(event) => {
         if (event.key === 'Tab') {
-          const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not([disabled])')
-          const first = buttons[0]
-          const last = buttons[buttons.length - 1]
+          const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), select, input, summary',
+          )
+          const first = controls[0]
+          const last = controls[controls.length - 1]
           if (event.shiftKey && document.activeElement === first) {
             event.preventDefault()
             last?.focus()
@@ -72,7 +84,12 @@ export function ApartmentGalleryDialog({ apartment, room, onChange, onClose }: A
             first?.focus()
           }
         }
-        if (!event.defaultPrevented && !zoomed && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+        if (
+          !showSun &&
+          !event.defaultPrevented &&
+          !zoomed &&
+          (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+        ) {
           event.preventDefault()
           selectRoom(getAdjacentGalleryRoom(room, event.key === 'ArrowRight' ? 1 : -1))
         }
@@ -96,50 +113,67 @@ export function ApartmentGalleryDialog({ apartment, room, onChange, onClose }: A
           <div className={styles.tabs} role="group" aria-label="Velg bildevisning">
             <button
               type="button"
-              aria-pressed={room !== 'floorPlan'}
+              aria-pressed={!showSun && room !== 'floorPlan'}
               onClick={() => selectRoom(lastPhoto.current)}
             >
               Galleri
             </button>
-            <button type="button" aria-pressed={room === 'floorPlan'} onClick={() => selectRoom('floorPlan')}>
+            <button
+              type="button"
+              aria-pressed={!showSun && room === 'floorPlan'}
+              onClick={() => selectRoom('floorPlan')}
+            >
               Plantegning
             </button>
+            <button type="button" aria-pressed={showSun} onClick={() => setShowSun(true)}>
+              Sol
+            </button>
           </div>
-          <button
-            type="button"
-            className={styles.zoom}
-            aria-pressed={zoomed}
-            onClick={() => setZoomed(!zoomed)}
-          >
-            {zoomed ? 'Tilpass' : 'Zoom inn'}
-          </button>
+          {!showSun && (
+            <button
+              type="button"
+              className={styles.zoom}
+              aria-pressed={zoomed}
+              onClick={() => setZoomed(!zoomed)}
+            >
+              {zoomed ? 'Tilpass' : 'Zoom inn'}
+            </button>
+          )}
         </div>
       </header>
-      <main className={styles.viewer}>
-        <GalleryStage
-          apartment={apartment}
-          room={room}
-          onChange={selectRoom}
-          onActivate={() => setZoomed(!zoomed)}
-          expanded
-          zoomed={zoomed}
-        />
-      </main>
-      <nav ref={thumbnailsRef} className={styles.thumbnails} aria-label="Velg bilde">
-        {galleryRooms.map((item) => (
-          <button
-            key={item}
-            type="button"
-            className={styles.thumbnail}
-            aria-label={`Vis ${getGalleryLabel(item).toLowerCase()}`}
-            aria-current={item === room ? 'true' : undefined}
-            onClick={() => selectRoom(item)}
-          >
-            <ApartmentPhoto apartment={apartment} room={item} size="thumb" />
-            <span>{getGalleryLabel(item)}</span>
-          </button>
-        ))}
-      </nav>
+      {showSun ? (
+        <div className={styles.sunViewer}>
+          <SunExplorer apartment={apartment} />
+        </div>
+      ) : (
+        <>
+          <main className={styles.viewer}>
+            <GalleryStage
+              apartment={apartment}
+              room={room}
+              onChange={selectRoom}
+              onActivate={() => setZoomed(!zoomed)}
+              expanded
+              zoomed={zoomed}
+            />
+          </main>
+          <nav ref={thumbnailsRef} className={styles.thumbnails} aria-label="Velg bilde">
+            {galleryRooms.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={styles.thumbnail}
+                aria-label={`Vis ${getGalleryLabel(item).toLowerCase()}`}
+                aria-current={item === room ? 'true' : undefined}
+                onClick={() => selectRoom(item)}
+              >
+                <ApartmentPhoto apartment={apartment} room={item} size="thumb" />
+                <span>{getGalleryLabel(item)}</span>
+              </button>
+            ))}
+          </nav>
+        </>
+      )}
     </dialog>
   )
 }

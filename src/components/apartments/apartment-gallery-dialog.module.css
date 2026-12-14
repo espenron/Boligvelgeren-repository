@@ -83,6 +83,18 @@
   font-size: var(--font-size-sm);
 }
 
+@media (max-width: 359px) {
+  .tabs,
+  .toolbar {
+    gap: var(--space-1);
+  }
+
+  .tabs button,
+  .zoom {
+    padding: 0 var(--space-2);
+  }
+}
+
 .tabs button[aria-pressed='true'],
 .zoom[aria-pressed='true'] {
   background: var(--color-primary-light);
@@ -137,12 +149,45 @@
   border-color: var(--color-primary);
   background: var(--color-primary);
 }
-.dialog button:focus-visible {
+.header button:focus-visible,
+.thumbnail:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.dialog.sunMode[open] {
+  grid-template-areas: 'header' 'viewer';
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.sunViewer {
+  grid-area: viewer;
+  container-type: inline-size;
+  min-height: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-text);
+  display: grid;
+  align-items: safe center;
+}
+
+.sunViewer :focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 @media (min-width: 800px) {
+  .sunViewer {
+    padding: var(--space-6);
+  }
+  .sunViewer > * {
+    width: min(100%, 1320px);
+    margin: 0 auto;
+  }
   .dialog[open] {
     grid-template-areas: 'header header' 'thumbnails viewer';
     grid-template-columns: calc(2 * var(--gallery-thumb-width)) minmax(0, 1fr);

@@ -1,3 +1,4 @@
+import { sampleStepMinutes } from '../../lib/solar-position'
 import { ChipGroup } from '../ui/chip-group'
 import styles from './time-controls.module.css'
 
@@ -5,18 +6,20 @@ interface TimeControlsProps {
   minute: number // minutes after local midnight
   timeLabel: string // e.g. "17.00"
   quickMinutes: { value: number; label: string }[]
+  firstMinute: number
   lastMinute: number
   isPlaying: boolean
   onMinuteChange: (minute: number) => void
   onTogglePlay: () => void
 }
 
-// Draggable time slider for the whole day, quick time buttons and play/pause.
+// Draggable time slider, quick time buttons and play/pause.
 // Testers struggled with the slider on mobile, so the quick buttons are always there too.
 export function TimeControls({
   minute,
   timeLabel,
   quickMinutes,
+  firstMinute,
   lastMinute,
   isPlaying,
   onMinuteChange,
@@ -36,9 +39,9 @@ export function TimeControls({
       <input
         className={styles.slider}
         type="range"
-        min={0}
+        min={firstMinute}
         max={lastMinute}
-        step={5}
+        step={sampleStepMinutes}
         value={minute}
         onChange={(event) => onMinuteChange(Number(event.target.value))}
         aria-label="Klokkeslett"

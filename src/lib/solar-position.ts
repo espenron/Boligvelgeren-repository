@@ -83,7 +83,7 @@ export function sunPositionAt(day: LocalDay, minute: number, site: SolarSite): S
 }
 
 export interface SunSample extends SunPosition {
-  minute: number // middle of the sample interval
+  minute: number // start of the interval, matching the slider
 }
 
 export interface SunDay {
@@ -103,8 +103,7 @@ function minuteOfDay(instant: Date | null, day: LocalDay): number | null {
 export function computeSunDay(date: LocalDate, site: SolarSite): SunDay {
   const day = localDay(date, site.timeZone)
   const samples: SunSample[] = []
-  for (let start = 0; start < minutesPerDay; start += sampleStepMinutes) {
-    const minute = start + sampleStepMinutes / 2
+  for (let minute = 0; minute < minutesPerDay; minute += sampleStepMinutes) {
     samples.push({ minute, ...sunPositionAt(day, minute, site) })
   }
   const noon = new Date(day.midnightMs + 12 * 60 * 60_000)
@@ -120,12 +119,15 @@ export function computeSunDay(date: LocalDate, site: SolarSite): SunDay {
   }
 }
 
-// Continuous periods where the sun can reach a window facing `windowAzimuth`.
-export function sunIntervals(samples: SunSample[], windowAzimuth: number): SunInterval[] {
+// Count a time slot once even if several windows receive sunlight at the same time.
+export function sunIntervals(
+  samples: SunSample[],
+  hasLight: (sample: SunPosition) => boolean,
+): SunInterval[] {
   const intervals: SunInterval[] = []
   for (const sample of samples) {
-    if (!canSunReachWindow(sample, windowAzimuth)) continue
-    const startMinute = sample.minute - sampleStepMinutes / 2
+    if (!hasLight(sample)) continue
+    const startMinute = sample.minute
     const last = intervals.at(-1)
     if (last && last.endMinute === startMinute) last.endMinute = startMinute + sampleStepMinutes
     else intervals.push({ startMinute, endMinute: startMinute + sampleStepMinutes })
