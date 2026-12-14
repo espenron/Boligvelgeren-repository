@@ -71,8 +71,13 @@ export function ApartmentGalleryDialog({
       }}
       onKeyDown={(event) => {
         if (event.key === 'Tab') {
-          const controls = event.currentTarget.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), select, input, summary',
+          const controls = Array.from(
+            event.currentTarget.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), select, input, summary',
+            ),
+          ).filter(
+            (element) =>
+              !element.matches('details:not([open]) button') && element.getClientRects().length > 0,
           )
           const first = controls[0]
           const last = controls[controls.length - 1]

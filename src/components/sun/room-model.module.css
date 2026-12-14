@@ -62,7 +62,12 @@
 
 @container (min-width: 680px) {
   .model {
-    height: min(65dvh, 680px);
-    min-height: 360px;
+    height: clamp(220px, 100dvh - 320px, 68dvh);
+  }
+}
+
+@container (min-width: 1080px) {
+  .model {
+    height: clamp(240px, 100dvh - 270px, 68dvh);
   }
 }

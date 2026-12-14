@@ -84,6 +84,17 @@ export function SunExplorer({ apartment }: SunExplorerProps) {
     status = `Sol nå · ${indoors} rom${outdoor ? ` og ${outdoor.label.toLowerCase()}` : ''}`
   } else if (sunny.length) status = `Sol nå · ${sunnyNames}`
 
+  const overview = (
+    <YearOverview
+      title={formatExampleDate(month)}
+      bars={bars}
+      maxHours={maxHours}
+      selectedMonth={month}
+      onSelect={setMonth}
+    />
+  )
+  const period = intervals.length ? `Mulig sol kl. ${sunRange(intervals)}` : 'Ingen direkte sol denne dagen'
+
   return (
     <div className={styles.explorer}>
       <div className={styles.plan}>
@@ -107,6 +118,18 @@ export function SunExplorer({ apartment }: SunExplorerProps) {
       <div className={styles.panel}>
         <div className={styles.heading}>
           <h2>Følg solen hjem</h2>
+          <select
+            className={styles.desktop}
+            aria-label="Velg måned"
+            value={month}
+            onChange={(event) => setMonth(Number(event.target.value) as Month)}
+          >
+            {bars.map((bar) => (
+              <option key={bar.month} value={bar.month}>
+                {formatExampleDate(bar.month)}
+              </option>
+            ))}
+          </select>
           <select aria-label="Velg rom" value={room} onChange={(event) => setRoom(event.target.value)}>
             <option value="all">Alle rom</option>
             {plan.rooms.map((item) => (
@@ -127,41 +150,43 @@ export function SunExplorer({ apartment }: SunExplorerProps) {
           />
           <div className={styles.status} aria-live={isPlaying ? 'off' : 'polite'}>
             <strong title={sunny.length > 2 ? sunnyNames : undefined}>{status}</strong>
-            <p>
-              {intervals.length ? `Mulig sol kl. ${sunRange(intervals)}` : 'Ingen direkte sol denne dagen'}
-            </p>
+            <p className={styles.mobile}>{period}</p>
           </div>
-          <YearOverview
-            title={formatExampleDate(month)}
-            bars={bars}
-            maxHours={maxHours}
-            selectedMonth={month}
-            onSelect={setMonth}
-          />
+          <div className={styles.mobile}>{overview}</div>
           <details className={styles.note}>
-            <summary>Om solvisningen · Eksempeldata</summary>
-            <p className={styles.events}>
-              <span>Soloppgang {day.sunriseMinute === null ? '–' : formatClock(day.sunriseMinute)}</span>
-              <span>Solnedgang {day.sunsetMinute === null ? '–' : formatClock(day.sunsetMinute)}</span>
-            </p>
-            <p>
-              Vi viser hvordan sola kan treffe vinduene på en klar dag i Oslo. Rommene følger plantegningen.
-              Vi bruker himmelretningen og uteplassen fra boliginfoen der tegningen avviker.
-            </p>
-            <p>
-              Soltimene i stua følger boligens eksempeltall for juni og desember. Vi anslår resten av året ut
-              fra disse og solas bane. Modellen tar ikke hensyn til skygge fra terreng eller nabobygg.
-            </p>
-            <p>
-              Med alle rom valgt teller vi tiden med sol minst ett sted. Hvis flere rom får sol samtidig,
-              teller tiden bare én gang.
-            </p>
-            {sun.altitude > 0 && (
-              <p>
-                Kl. {time} står sola i {facingLabels[nearestFacing(sun.azimuth)]}, {Math.round(sun.altitude)}°
-                over horisonten.
+            <summary>
+              <span className={styles.mobile}>Om solvisningen · Eksempeldata</span>
+              <span className={styles.desktop}>Soltider og detaljer</span>
+            </summary>
+            <div className={styles.details}>
+              <div className={styles.desktop}>
+                <strong>{period}</strong>
+                <p>Stue mot {facingLabels[apartment.facing]} · Eksempeldata</p>
+                {overview}
+              </div>
+              <p className={styles.events}>
+                <span>Soloppgang {day.sunriseMinute === null ? '–' : formatClock(day.sunriseMinute)}</span>
+                <span>Solnedgang {day.sunsetMinute === null ? '–' : formatClock(day.sunsetMinute)}</span>
               </p>
-            )}
+              <p>
+                Vi viser hvordan sola kan treffe vinduene på en klar dag i Oslo. Rommene følger plantegningen.
+                Vi bruker himmelretningen og uteplassen fra boliginfoen der tegningen avviker.
+              </p>
+              <p>
+                Soltimene i stua følger boligens eksempeltall for juni og desember. Vi anslår resten av året
+                ut fra disse og solas bane. Modellen tar ikke hensyn til skygge fra terreng eller nabobygg.
+              </p>
+              <p>
+                Med alle rom valgt teller vi tiden med sol minst ett sted. Hvis flere rom får sol samtidig,
+                teller tiden bare én gang.
+              </p>
+              {sun.altitude > 0 && (
+                <p>
+                  Kl. {time} står sola i {facingLabels[nearestFacing(sun.azimuth)]},{' '}
+                  {Math.round(sun.altitude)}° over horisonten.
+                </p>
+              )}
+            </div>
           </details>
         </div>
       </div>
