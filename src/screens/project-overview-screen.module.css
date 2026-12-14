@@ -15,9 +15,8 @@
 
 .photo {
   position: relative;
-  flex: 1 1 200px; /* takes the space that is left, so Start never scrolls */
-  min-height: 88px;
-  max-height: 240px;
+  flex: none; /* full size: the building is the first thing users see; the screen scrolls if needed */
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
