@@ -46,4 +46,11 @@
   --button-height: 52px;
   --top-bar-height: 64px;
   --screen-max-width: 430px;
+
+  /* Gallery controls */
+  --color-gallery-control: rgb(255 255 255 / 85%);
+  --gallery-control-size: 44px;
+  --gallery-radius: 8px;
+  --gallery-thumb-width: 80px;
+  --gallery-preview-height: 280px;
 }

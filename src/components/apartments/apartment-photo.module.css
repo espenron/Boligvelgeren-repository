@@ -11,7 +11,8 @@
 .large {
   height: auto;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
+  object-fit: contain;
+  border-radius: var(--radius-lg);
 }
 
 .thumb {
