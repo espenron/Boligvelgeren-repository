@@ -118,24 +118,25 @@ export function SunExplorer({ apartment }: SunExplorerProps) {
       <div className={styles.panel}>
         <div className={styles.heading}>
           <h2>Følg solen hjem</h2>
-          <select
-            className={styles.desktop}
-            aria-label="Velg måned"
-            value={month}
-            onChange={(event) => setMonth(Number(event.target.value) as Month)}
-          >
-            {bars.map((bar) => (
-              <option key={bar.month} value={bar.month}>
-                {formatExampleDate(bar.month)}
-              </option>
-            ))}
-          </select>
-          <select aria-label="Velg rom" value={room} onChange={(event) => setRoom(event.target.value)}>
-            <option value="all">Alle rom</option>
-            {plan.rooms.map((item) => (
-              <option key={item.label}>{item.label}</option>
-            ))}
-          </select>
+          <div className={styles.pickers}>
+            <select
+              aria-label="Velg måned"
+              value={month}
+              onChange={(event) => setMonth(Number(event.target.value) as Month)}
+            >
+              {bars.map((bar) => (
+                <option key={bar.month} value={bar.month}>
+                  {formatExampleDate(bar.month)}
+                </option>
+              ))}
+            </select>
+            <select aria-label="Velg rom" value={room} onChange={(event) => setRoom(event.target.value)}>
+              <option value="all">Alle rom</option>
+              {plan.rooms.map((item) => (
+                <option key={item.label}>{item.label}</option>
+              ))}
+            </select>
+          </div>
         </div>
         <div className={styles.controls}>
           <TimeControls

@@ -52,9 +52,17 @@
   font-size: var(--font-size-lg);
 }
 
+/* Month and room side by side; the month follows the bars in the year overview. */
+.pickers {
+  display: flex;
+  flex: 1 1 100%;
+  gap: var(--space-2);
+}
+
 .heading select {
+  flex: 1;
+  min-width: 0;
   min-height: var(--gallery-control-size);
-  max-width: 49%;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   padding: 0 var(--space-2);
@@ -155,8 +163,12 @@
     gap: var(--space-4);
   }
 
+  .pickers {
+    flex: none;
+  }
+
   .heading select {
-    max-width: none;
+    flex: none;
   }
 
   .plan {
