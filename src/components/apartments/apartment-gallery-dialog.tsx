@@ -107,7 +107,9 @@ export function ApartmentGalleryDialog({
           aria-label="Lukk bildegalleriet"
           onClick={onClose}
         >
-          ×
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5 19 19M19 5 5 19" />
+          </svg>
         </button>
         <div className={styles.toolbar}>
           <div className={styles.tabs} role="group" aria-label="Velg bildevisning">

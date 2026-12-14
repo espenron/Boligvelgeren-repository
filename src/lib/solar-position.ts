@@ -6,7 +6,7 @@ import type { LocalDate, SolarSite, SunInterval, SunPosition } from '../types/su
 // Says nothing about shadows from buildings, terrain or balconies.
 
 export const minutesPerDay = 24 * 60
-export const sampleStepMinutes = 5
+export const sampleStepMinutes = 1
 
 export const facingAzimuth: Record<Facing, number> = {
   north: 0,
