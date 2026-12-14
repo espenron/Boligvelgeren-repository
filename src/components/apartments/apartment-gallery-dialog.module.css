@@ -171,30 +171,7 @@
   outline-width: 2px;
 }
 
-.dialog.sunMode[open] {
-  grid-template-areas: 'header' 'viewer';
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-}
-
-.sunViewer {
-  grid-area: viewer;
-  container-type: inline-size;
-  min-height: 0;
-  padding: var(--space-3);
-  overflow: auto;
-  overscroll-behavior: contain;
-  border-radius: var(--radius-lg);
-  background: var(--color-background);
-  color: var(--color-text);
-  display: grid;
-  align-items: safe center;
-}
-
 @media (min-width: 800px) {
-  .sunViewer {
-    padding: var(--space-6);
-  }
   .dialog[open] {
     grid-template-areas: 'header header' 'thumbnails viewer';
     grid-template-columns: calc(2 * var(--gallery-thumb-width)) minmax(0, 1fr);
