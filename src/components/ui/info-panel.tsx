@@ -31,7 +31,13 @@ export function InfoPanel({
         onClick={() => setOpen(!open)}
       >
         <span>{label}</span>
-        <span aria-hidden="true">{pointsUp ? '⌃' : '⌄'}</span>
+        <svg
+          className={`${styles.chevron} ${pointsUp ? styles.pointsUp : ''}`}
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </button>
       {open && (
         <div className={expands === 'overlay' ? overlayClass : styles.inline}>

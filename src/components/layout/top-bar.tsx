@@ -2,8 +2,7 @@ import { useLocation, useNavigate } from 'react-router'
 import { getBackFallback } from '../../lib/steps'
 import styles from './top-bar.module.css'
 
-// Top bar from the Figma sketch. The front page shows the app name, other screens a back arrow.
-// The orange line under the bar is EIER's brand colour.
+// Colours are inspired by EIER, but no EIER logo: this is a student prototype.
 export function TopBar() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -22,7 +21,10 @@ export function TopBar() {
     return (
       <header className={`${styles.bar} ${styles.front}`}>
         <span className={styles.appName}>Boligvelgeren</span>
-        <span className={styles.project}>SOLHAGEN</span>
+        <span className={styles.context}>
+          <span className={styles.appName}>Solhagen</span>
+          <span className={styles.project}>Prototype</span>
+        </span>
       </header>
     )
   }
@@ -33,7 +35,7 @@ export function TopBar() {
         ←
       </button>
       <span className={styles.title}>Solhagen</span>
-      <span />
+      <span aria-hidden="true" />
     </header>
   )
 }
