@@ -31,7 +31,12 @@ body {
 }
 
 @media (min-width: 600px) and (pointer: fine) {
+  /* Centre the phone in the window, with no page scroll. */
   body {
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+    overflow: hidden;
     background: var(--color-desktop-backdrop);
   }
 }

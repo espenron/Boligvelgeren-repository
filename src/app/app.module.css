@@ -32,12 +32,14 @@
 }
 
 /* Computer only: touch devices (phones, also in landscape) always get the full screen.
-   The transform makes bottom sheets and dialogs (position: fixed) open inside the phone, not the browser window. */
+   The transform makes bottom sheets and dialogs (position: fixed) open inside the phone, not the browser window.
+   The phone is never taller than the browser window, so the page itself never scrolls; only the screen inside does. */
 @media (min-width: 600px) and (pointer: fine) {
   .phone {
-    height: 852px;
+    box-sizing: border-box;
+    width: 100%;
+    height: min(var(--phone-height), calc(100dvh - 2 * var(--space-4)));
     max-width: var(--screen-max-width);
-    margin: var(--space-8) auto;
     transform: translateZ(0);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-phone);

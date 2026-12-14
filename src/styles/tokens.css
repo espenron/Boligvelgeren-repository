@@ -50,6 +50,7 @@
   --button-height: 52px;
   --top-bar-height: 64px;
   --screen-max-width: 430px;
+  --phone-height: 852px;
 
   /* Gallery controls */
   --color-gallery-control: rgb(255 255 255 / 85%);
