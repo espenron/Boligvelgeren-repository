@@ -11,12 +11,12 @@
   min-height: 44px;
   padding: 0 var(--space-4);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -26,12 +26,18 @@
 }
 
 .selected {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  font-weight: 700;
 }
 
 .selected .count {
-  color: var(--color-on-primary);
+  color: inherit;
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .choice:disabled {

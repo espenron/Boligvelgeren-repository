@@ -37,8 +37,10 @@
   width: 24px;
   height: 24px;
   border-radius: 6px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-primary-light);
+  color: var(--color-text);
+  outline: 1px solid var(--color-primary);
+  outline-offset: -1px;
   font-weight: 700;
 }
 

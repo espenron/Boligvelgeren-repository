@@ -28,7 +28,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--color-primary);
+  color: var(--color-text);
   font: inherit;
   font-weight: 600;
   text-decoration: underline;
@@ -40,11 +40,11 @@
   min-height: 40px;
   padding: 0 var(--space-3);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 

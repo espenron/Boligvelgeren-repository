@@ -28,8 +28,10 @@
   width: 28px;
   height: 28px;
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-primary-light);
+  color: var(--color-text);
+  outline: 1px solid var(--color-primary);
+  outline-offset: -1px;
   font-weight: 700;
 }
 

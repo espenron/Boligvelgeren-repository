@@ -22,8 +22,8 @@
   background: var(--color-border);
 }
 
-.done::before,
-.current::before {
+.step.done::before,
+.step.current::before {
   background: var(--color-accent);
 }
 
@@ -65,7 +65,7 @@
 .current .dot {
   border-color: var(--color-primary);
   background: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--color-text);
   outline: 3px solid var(--color-primary-light);
 }
 

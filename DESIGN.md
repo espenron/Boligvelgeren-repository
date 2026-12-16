@@ -1,5 +1,7 @@
 # Design: slik skal Boligvelgeren se ut
 
+> **Kun lokalt designforsøk, 16. desember.** I denne kopien tester vi oransje toppfelt på alle sider, hvit EIER-logo til venstre (opptil 96 px, kun hussymbolet ved siden av tilbakepilen på smale telefoner) og «Prototype» på mørk oransje (#b01200). Hovedknappene bruker EIER-lilla (#7075dd) med stor, fet tekst. Lyse knapper, filtre, rangeringstall og nedtrekksmenyer har mørk tekst. Teamets opprinnelige retningslinjer for den publiserte versjonen står nedenfor.
+
 **Oppsettet følger Figma-skissen:** https://www.figma.com/design/nEA38oH7QpME5MXIXPAOZ0/Boligvelgeren. Den er **kun til å se på**. Ikke endre, lime inn eller kopiere ting tilbake dit.
 
 Alle verdiene under ligger som variabler i [`src/styles/tokens.css`](src/styles/tokens.css). Bruk alltid variabelen, aldri tallet.

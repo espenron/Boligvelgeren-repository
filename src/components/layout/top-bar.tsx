@@ -1,8 +1,10 @@
 import { useLocation, useNavigate } from 'react-router'
+import eierHouse from '../../assets/brand/eier-house.svg'
+import eierLogo from '../../assets/brand/eier-logo.svg'
 import { getBackFallback } from '../../lib/steps'
 import styles from './top-bar.module.css'
 
-// Colours are inspired by EIER, but no EIER logo: this is a student prototype.
+// Keep the student prototype label visible on every step of this local preview.
 export function TopBar() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -17,25 +19,23 @@ export function TopBar() {
     }
   }
 
-  if (isFrontPage) {
-    return (
-      <header className={`${styles.bar} ${styles.front}`}>
-        <span className={styles.appName}>Boligvelgeren</span>
-        <span className={styles.context}>
-          <span className={styles.appName}>Solhagen</span>
-          <span className={styles.project}>Prototype</span>
-        </span>
-      </header>
-    )
-  }
-
   return (
     <header className={styles.bar}>
-      <button type="button" className={styles.back} onClick={goBack} aria-label="Tilbake">
-        ←
-      </button>
-      <span className={styles.title}>Solhagen</span>
-      <span aria-hidden="true" />
+      <div className={styles.brand}>
+        {!isFrontPage && (
+          <button type="button" className={styles.back} onClick={goBack} aria-label="Tilbake">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 12H4m7-7-7 7 7 7" />
+            </svg>
+          </button>
+        )}
+        <picture className={styles.logo}>
+          {!isFrontPage && <source media="(max-width: 379px)" srcSet={eierHouse} />}
+          <img src={eierLogo} alt="EIER" />
+        </picture>
+      </div>
+      <span className={styles.title}>{isFrontPage ? 'Boligvelgeren' : 'Solhagen'}</span>
+      <span className={styles.badge}>Prototype</span>
     </header>
   )
 }
