@@ -5,21 +5,28 @@
   width: 100%;
   height: var(--button-height);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
   font: inherit;
-  font-weight: 600;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .compact {
-  height: 44px;
-  font-size: var(--font-size-sm);
+  height: var(--gallery-control-size);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  background: var(--color-primary-light);
+  color: var(--color-text);
 }
 
 .button:disabled {
-  opacity: 0.4;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }

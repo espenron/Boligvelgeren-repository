@@ -3,8 +3,8 @@
    Need a new value? Add it here and in DESIGN.md in the same PR. */
 :root {
   /* EIER brand colours; semantic sun, comparison and warning colours stay distinct. */
-  --color-primary: #5041a1; /* dark purple: accessible with white text */
-  --color-accent: #7075dd; /* purple: decorative accents */
+  --color-primary: #7075dd; /* EIER actions, progress and sliders */
+  --color-accent: var(--color-primary);
   --color-primary-light: #eff0ff; /* active */
   --color-on-primary: #ffffff;
   --color-text: #1a1a1a; /* ink */
@@ -15,6 +15,7 @@
   --color-border: #dddee6; /* border */
   --color-sun: #ffe29a; /* sunlight: only for sun */
   --color-brand-eier: #f13a15; /* EIER orange: brand accents */
+  --color-brand-dark: #b01200; /* dark orange behind small white text */
   --color-desktop-backdrop: var(--color-hero);
   --color-overlay: rgb(0 0 0 / 40%);
   --color-best: #2e7d4f; /* best value in the comparison table */
@@ -49,6 +50,7 @@
   --radius-phone: 40px;
   --button-height: 52px;
   --top-bar-height: 64px;
+  --brand-logo-width: 96px;
   --screen-max-width: 430px;
   --phone-height: 852px;
 

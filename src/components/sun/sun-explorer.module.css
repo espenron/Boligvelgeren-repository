@@ -48,7 +48,7 @@
 }
 
 .heading h2 {
-  margin: 0;
+  margin: 0 0 var(--space-1);
   font-size: var(--font-size-lg);
 }
 
@@ -66,11 +66,16 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
   padding: 0 var(--space-2);
-  color: var(--color-primary);
+  color: var(--color-text);
   background: var(--color-background);
   font: inherit;
-  font-weight: 600;
   cursor: pointer;
+}
+
+.heading option {
+  color: var(--color-text);
+  background: var(--color-background);
+  font: inherit;
 }
 
 .compass {
@@ -81,7 +86,7 @@
 .compass svg {
   margin-left: var(--space-2);
   width: var(--space-5);
-  fill: var(--color-primary);
+  fill: currentColor;
 }
 
 @media (max-width: 380px) {
@@ -91,6 +96,12 @@
   .heading select {
     font-size: var(--font-size-sm);
     padding: 0 var(--space-1);
+  }
+}
+
+@media (max-width: 340px) {
+  .heading select {
+    font-size: var(--font-size-xs);
   }
 }
 
@@ -122,7 +133,7 @@
 }
 
 .note summary {
-  color: var(--color-primary);
+  color: var(--color-text);
   cursor: pointer;
   font-weight: 600;
   padding: var(--space-1) 0;

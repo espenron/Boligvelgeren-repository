@@ -109,7 +109,7 @@
 .tabs button[aria-pressed='true'],
 .zoom[aria-pressed='true'] {
   background: var(--color-primary-light);
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .viewer {
@@ -158,7 +158,8 @@
 }
 .thumbnail[aria-current='true'] {
   border-color: var(--color-primary);
-  background: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-text);
 }
 .header button:focus-visible,
 .thumbnail:focus-visible {

@@ -13,6 +13,13 @@
   height: clamp(215px, 31dvh, 340px);
 }
 
+/* Leave room for the time slider above the sticky footer on shorter phones. */
+@media (max-height: 740px) {
+  .model {
+    height: clamp(160px, 100dvh - 515px, 225px);
+  }
+}
+
 .track {
   stroke: var(--color-border);
   stroke-width: 5;
